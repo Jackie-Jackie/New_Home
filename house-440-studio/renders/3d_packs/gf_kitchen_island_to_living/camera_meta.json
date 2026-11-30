@@ -1,0 +1,20 @@
+{
+  "id": "gf_kitchen_island_to_living",
+  "title_he": "קומת קרקע – מבט מהמטבח דרך חצי האי לסלון והוויטרינה",
+  "group": "ground_floor",
+  "pos": [
+    4.15,
+    10.65,
+    1.5
+  ],
+  "target": [
+    1.65,
+    2.8,
+    1.25
+  ],
+  "lens_mm": 21.0,
+  "shift_y": 0.0,
+  "sun_hour": 14.5,
+  "render_evening": true,
+  "matched_site_photo": "20261126_113100.jpg"
+}

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>הבית החדש – פורטל עיצוב המטבח, תלת־מימד וחדרי הרחצה</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #14b8a6;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Heebo', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #1e293b 0%, #0f172a 65%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 28px 18px 56px;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    header {
+      text-align: center;
+      padding: 24px 16px 32px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(20, 184, 166, 0.16);
+      color: #5eead4;
+      border: 1px solid rgba(94, 234, 212, 0.3);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-family: 'Rubik', 'Heebo', sans-serif;
+      font-size: clamp(1.65rem, 4vw, 2.35rem);
+      letter-spacing: -0.02em;
+    }
+    header p {
+      margin: 0 auto;
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.6;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-top: 10px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: inherit;
+      background: rgba(30, 41, 59, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+    }
+    .card.featured {
+      border-color: rgba(20, 184, 166, 0.55);
+      background: linear-gradient(145deg, rgba(15, 118, 110, 0.24) 0%, rgba(30, 41, 59, 0.92) 100%);
+    }
+    .icon {
+      font-size: 1.9rem;
+      margin-bottom: 10px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+      margin-bottom: 10px;
+    }
+    .card.featured .tag {
+      background: rgba(20, 184, 166, 0.22);
+      color: #5eead4;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+      font-family: 'Rubik', 'Heebo', sans-serif;
+    }
+    .card p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #5eead4;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badge">🏡 פרויקט הבית החדש · דגם רקפת</div>
+      <h1>סטודיו הדמיות, תלת־מימד ועיצוב פנים</h1>
+      <p>בחרו את הסטודיו הרצוי לצפייה אינטראקטיבית מהנייד או מהמחשב – כולל סטודיו עיצוב המטבח, מודל תלת־מימד חי של הבית, סימולטור 4 חדרי רחצה ופלטת ריצוף.</p>
+    </header>
+
+    <main class="grid">
+      <a class="card featured" href="../סטודיו_עיצוב_מטבח_בית_440.html">
+        <div>
+          <div class="icon">🍽️</div>
+          <span class="tag">סטודיו מטבח אינטראקטיבי</span>
+          <h2>סטודיו עיצוב המטבח</h2>
+          <p>השוואת סגנונות, גוונים (קשמיר, מרווה, עץ אלון ועוד), מצבי פתיחה/סגירה, קלפות וזוויות מבט מרובות בחלל המטבח והסלון.</p>
+        </div>
+        <span class="cta">פתח סטודיו מטבח ←</span>
+      </a>
+
+      <a class="card featured" href="../סטודיו_תלת_מימד_בית_440.html">
+        <div>
+          <div class="icon">🧊</div>
+          <span class="tag">מודל 3D אינטראקטיבי</span>
+          <h2>סייר תלת־מימד של הבית (Digital Twin)</h2>
+          <p>סיור חופשי במודל התלת־מימדי של שתי הקומות והגג המשופע, סליידר לפני / 3D / אחרי AI וגלריית ביצוע מהשטח.</p>
+        </div>
+        <span class="cta">פתח מודל תלת־מימד ←</span>
+      </a>
+
+      <a class="card" href="../סטודיו_כל_חדרי_הרחצה_גוטשטיין.html">
+        <div>
+          <div class="icon">🚿</div>
+          <span class="tag">4 חדרים רטובים</span>
+          <h2>סטודיו חדרי הרחצה והכביסה</h2>
+          <p>קומפוזיטור שכבות אינטראקטיבי למקלחת הורים, אמבטיית ילדים, מקלחת אורחים וחדר כביסה – בחירת אריחים, נגרות וברזים בזמן אמת.</p>
+        </div>
+        <span class="cta">פתח סטודיו חדרי רחצה ←</span>
+      </a>
+
+      <a class="card" href="../השוואת_העמדות_מטבח_ורד.html">
+        <div>
+          <div class="icon">📐</div>
+          <span class="tag">תכנון והעמדה</span>
+          <h2>השוואת העמדות וחלופות מטבח</h2>
+          <p>בחינה תכנונית של חלופות האי, הארונות הגבוהים, משטחי העבודה והקשר לסלון ולפינת האוכל.</p>
+        </div>
+        <span class="cta">פתח השוואת העמדות ←</span>
+      </a>
+
+      <a class="card" href="../השוואת_ריצוף_ופלטת_הבית_440.html">
+        <div>
+          <div class="icon">🏛️</div>
+          <span class="tag">חומרים וריצוף</span>
+          <h2>השוואת ריצוף ופלטת הבית</h2>
+          <p>בחינת גווני אריחים מרכזיים לקומת הקרקע מול חלופות דמוי־פרקט ופישבון לקומה א' עם תקרת העץ.</p>
+        </div>
+        <span class="cta">פתח השוואת ריצוף ←</span>
+      </a>
+    </main>
+  </div>
+</body>
+</html>

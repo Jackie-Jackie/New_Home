@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>השוואת ריצוף קומות הבית – מגרש 440, דגם רקפת (קדומים)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&family=Rubik:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F7F5F0;
+    --card: #FFFFFF;
+    --border: #E5E0D5;
+    --text: #1E293B;
+    --muted: #64748B;
+    --navy: #1E3A5F;
+    --sage: #0F766E;
+    --sage-soft: #ECFDF5;
+    --amber: #B45309;
+    --amber-soft: #FFFBEB;
+    --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Heebo', 'Segoe UI', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+  }
+  .topbar-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand h1 {
+    margin: 0;
+    font-family: 'Rubik', 'Heebo', sans-serif;
+    font-size: 1.28rem;
+    color: var(--navy);
+  }
+  .brand p {
+    margin: 2px 0 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .top-links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 15px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: #fff;
+    background: var(--navy);
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+  .btn-link.sage { background: var(--sage); }
+  .btn-link:hover { transform: translateY(-1px); opacity: 0.94; }
+
+  .nav-tabs {
+    max-width: 1400px;
+    margin: 18px auto 0;
+    padding: 0 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .tab-btn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 11px 20px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  .tab-btn:hover { color: var(--navy); border-color: #CBD5E1; }
+  .tab-btn.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+    box-shadow: var(--shadow);
+  }
+
+  .container {
+    max-width: 1400px;
+    margin: 18px auto 64px;
+    padding: 0 24px;
+  }
+  .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+  .card h2, .card h3 { margin-top: 0; color: var(--navy); }
+
+  .control-strip {
+    background: linear-gradient(135deg, #FFFFFF 0%, #F1F5F9 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    box-shadow: var(--shadow);
+  }
+  .toggle-group {
+    display: inline-flex;
+    background: #E2E8F0;
+    padding: 4px;
+    border-radius: 12px;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .toggle-btn {
+    border: none;
+    background: transparent;
+    padding: 8px 15px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #334155;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .toggle-btn.active {
+    background: #FFFFFF;
+    color: var(--navy);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
+  }
+  .toggle-btn.night.active {
+    background: #1E293B;
+    color: #FDE68A;
+  }
+
+  .zoom-1v2-box {
+    background: linear-gradient(135deg, #F8FAFC 0%, #FFFDF9 100%);
+    border: 1px solid #CBD5E1;
+    border-right: 5px solid var(--navy);
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+  }
+  .macro-pair {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 12px;
+  }
+  @media (max-width: 820px) { .macro-pair { grid-template-columns: 1fr; } }
+  .macro-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    cursor: zoom-in;
+  }
+  .macro-card img {
+    width: 100%;
+    height: 125px;
+    object-fit: cover;
+    display: block;
+  }
+  .macro-card .mc-txt {
+    padding: 10px 12px;
+    font-size: 0.85rem;
+  }
+  .macro-card a { color: var(--navy); font-weight: 700; text-decoration: none; }
+  .macro-card a:hover { text-decoration: underline; color: var(--sage); }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .grid-5 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 1100px) {
+    .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 820px) {
+    .grid-2, .grid-3, .grid-5 { grid-template-columns: 1fr; }
+  }
+
+  .option-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+  }
+  .option-card.recommended { border: 2px solid var(--sage); }
+  .option-img-wrap {
+    position: relative;
+    background: #0F172A;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    cursor: zoom-in;
+  }
+  .option-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.25s ease;
+  }
+  .option-img-wrap:hover img { transform: scale(1.02); }
+  .img-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(15, 23, 42, 0.84);
+    color: #fff;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    backdrop-filter: blur(6px);
+  }
+  .img-badge.day { background: rgba(255, 255, 255, 0.94); color: #0F172A; }
+  .img-badge.night { background: rgba(30, 41, 59, 0.92); color: #FDE68A; }
+  .rec-ribbon {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--sage);
+    color: #fff;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.77rem;
+    font-weight: 700;
+  }
+  .option-body {
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+  .option-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .option-title-row h3 { margin: 0; font-size: 1.08rem; color: var(--navy); }
+  .swatch-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid #CBD5E1;
+    display: inline-block;
+    vertical-align: middle;
+  }
+  .pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.77rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .pill.free { background: #DCFCE7; color: #166534; }
+  .pill.upgrade { background: #FEF3C7; color: #92400E; }
+  .pill.note { background: #E0F2FE; color: #075985; }
+
+  .swatch-strip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 8px 10px;
+  }
+  .swatch-thumb {
+    width: 78px;
+    height: 54px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #CBD5E1;
+    cursor: zoom-in;
+    flex-shrink: 0;
+  }
+  .sku-list {
+    font-size: 0.85rem;
+    flex: 1;
+  }
+  .sku-list ul { margin: 4px 0 0; padding-right: 16px; }
+  .sku-list li { margin-bottom: 3px; }
+  .sku-list a { color: var(--navy); font-weight: 600; text-decoration: none; }
+  .sku-list a:hover { text-decoration: underline; color: var(--sage); }
+
+  .split-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    padding: 12px 16px;
+    border-radius: 14px;
+    margin-bottom: 18px;
+  }
+  .split-picker label { font-weight: 700; color: var(--navy); font-size: 0.9rem; }
+  .split-picker select {
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: 1px solid #93C5FD;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    background: #fff;
+  }
+
+  /* Interactive Showcase for Upstairs */
+  .stage-box {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 980px) { .stage-box { grid-template-columns: 1fr; } }
+  .stage-img {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    aspect-ratio: 16 / 10;
+    background: #0F172A;
+    cursor: zoom-in;
+  }
+  .stage-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .choice-btn-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .choice-pill-btn {
+    text-align: right;
+    border: 1px solid var(--border);
+    background: #F8FAFC;
+    padding: 11px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .choice-pill-btn:hover { border-color: #94A3B8; background: #fff; }
+  .choice-pill-btn.active {
+    background: #ECFDF5;
+    border: 2px solid var(--sage);
+    color: #064E3B;
+  }
+  .mini-thumb-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .mini-thumb-card:hover { transform: translateY(-2px); border-color: var(--navy); }
+  .mini-thumb-card.active { border: 2px solid var(--sage); box-shadow: 0 4px 12px rgba(15,118,110,0.16); }
+  .mini-thumb-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+  .mini-thumb-card .mt-lbl { padding: 7px 9px; font-size: 0.82rem; font-weight: 700; color: var(--navy); }
+
+  /* Before-After Slider (fixed LTR for physical left-right match) */
+  .compare-box {
+    position: relative;
+    width: 100%;
+    max-width: 980px;
+    margin: 0 auto;
+    aspect-ratio: 16 / 10;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    user-select: none;
+    background: #0F172A;
+    direction: ltr;
+  }
+  .compare-box img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+  .compare-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: auto;
+    overflow: hidden;
+    width: 50%;
+    border-right: 3px solid #FFFFFF;
+    box-shadow: 2px 0 12px rgba(0,0,0,0.45);
+  }
+  .compare-overlay img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    max-width: none;
+  }
+  .compare-handle-pill {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background: #FFFFFF;
+    color: var(--navy);
+    font-weight: 800;
+    font-size: 0.85rem;
+    padding: 7px 12px;
+    border-radius: 999px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+    pointer-events: none;
+    z-index: 10;
+  }
+  .compare-label {
+    position: absolute;
+    bottom: 14px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    background: rgba(15, 23, 42, 0.84);
+    color: #fff;
+    z-index: 5;
+    pointer-events: none;
+  }
+  .compare-label.right { right: 14px; }
+  .compare-label.left { left: 14px; background: rgba(15, 118, 110, 0.9); }
+
+  .range-wrap {
+    max-width: 980px;
+    margin: 12px auto 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .range-wrap input[type="range"] { flex: 1; accent-color: var(--sage); cursor: pointer; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+  th, td { padding: 11px 13px; border-bottom: 1px solid #EFECE6; text-align: right; vertical-align: top; }
+  th { background: #F8FAFC; color: var(--navy); font-weight: 700; }
+  .mono { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .calc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin: 14px 0;
+  }
+  .calc-stat {
+    background: #F8FAFC;
+    border: 1px solid #DCE7F5;
+    border-radius: 14px;
+    padding: 14px 16px;
+  }
+  .calc-stat .lbl { font-size: 0.82rem; color: var(--muted); }
+  .calc-stat .val { font-size: 1.38rem; font-weight: 800; color: var(--navy); margin-top: 4px; }
+  .calc-stat.highlight { background: var(--sage-soft); border-color: #86EFAC; }
+  .calc-stat.highlight .val { color: var(--sage); }
+
+  .alert-box {
+    background: var(--amber-soft);
+    border: 1px solid #FCD34D;
+    border-right: 5px solid var(--amber);
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-top: 16px;
+  }
+  .alert-box h4 { margin: 0 0 6px; color: #92400E; }
+
+  .tip-box {
+    background: var(--sage-soft);
+    border: 1px solid #6EE7B7;
+    border-right: 5px solid var(--sage);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-top: 14px;
+  }
+
+  .modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(15, 23, 42, 0.92);
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .modal.open { display: flex; }
+  .modal-inner { max-width: 1200px; width: 100%; text-align: center; }
+  .modal-inner img {
+    max-width: 100%;
+    max-height: 82vh;
+    border-radius: 14px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+  }
+  .modal-caption { color: #F8FAFC; margin-top: 10px; font-size: 1rem; font-weight: 600; }
+  .modal-close {
+    position: fixed;
+    top: 18px;
+    left: 22px;
+    background: #fff;
+    color: #0F172A;
+    border: none;
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <h1>🏡 השוואת ריצוף הקומות – מגרש 440, דגם רקפת (קדומים)</h1>
+      <p>לנתנאל וורד יעקב • התמקדות בקומות הבית לפני בחירת חדרי הרחצה • כל ההדמיות בחדר נעול 1:1 ובגימור <strong>מט-משי בלבד (ללא טרצו)</strong></p>
+    </div>
+    <div class="top-links">
+      <a class="btn-link" href="./מרכז_שליטה_בית_בקדומים_440.html" target="_blank">📊 מרכז השליטה של הבית</a>
+      <a class="btn-link sage" href="./סטודיו_כל_חדרי_הרחצה_גוטשטיין.html" target="_blank">🚿 סטודיו 4 חדרי הרחצה (לשלב הבא)</a>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-tabs">
+  <button class="tab-btn active" onclick="switchTab('ground', this)">1. קומת קרקע + ממ"ד: 8 אופציות (1 מול 2 בזכוכית מגדלת + גוטשטיין)</button>
+  <button class="tab-btn" onclick="switchTab('size', this)">2. גודל 100×100 מול 120×120 + מחשבון עלות</button>
+  <button class="tab-btn" onclick="switchTab('upstairs', this)">3. קומה ב' בדמוי-פרקט פורצלן: סידור 2 ו-3 + גישור בהיר-כהה + תת-רצפתי</button>
+</nav>
+
+<main class="container">
+
+  <!-- TAB 1: GROUND FLOOR -->
+  <section id="tab-ground" class="tab-panel active">
+    <div class="zoom-1v2-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h3 style="margin:0;">🔍 זכוכית מגדלת לנתנאל וורד: מה ההבדל שורד קלטה בין אופציה 1 לאופציה 2?</h3>
+        <span class="pill note">צילומי המאקרו האמיתיים מתוך אתר גוטשטיין (לחצו להגדלה או לקישור באתר!)</span>
+      </div>
+      <p style="margin:6px 0 0;font-size:0.92rem;color:#334155;">בצדק הרגשתם ששתיהן חלקות ונעימות בלי פסים רועשים — אבל <strong>העין של ורד קלטה את תת-הגוון</strong>: <strong>אופציה 1</strong> נוטה לאפור-כסוף קריר ונקי, ואילו <strong>אופציה 2 (גרייז'-אבן טבעית רכה)</strong> מוסיפה חצי טון של חמימות אדמתית עדינה שמחברת את הבית למדרגות השיש המצרי ומטשטשת אבק! <em>(הטרוורטין המפוספס שהוצג קודם הועבר לאופציה 8 נפרדת למטה.)</em></p>
+      <div class="macro-pair">
+        <div class="macro-card">
+          <img src="./הדמיות_ריצוף_הבית/swatches/gut_2406.jpg" alt="CFR פנינה" onclick="openModal('./הדמיות_ריצוף_הבית/swatches/gut_2406.jpg', 'אופציה 1: דמוי אבן CFR פנינה (אפור-כסוף קריר, מפרט קבלן ₪0)')" />
+          <div class="mc-txt">
+            <strong>אופציה 1: ענן פנינה קריר (CFR פנינה)</strong><br/>
+            אפור-פנינה בהיר ונקי בתת-גוון כסוף-קריר (₪0 קבלן).<br/>
+            <a href="https://gutstein.co.il/product/%d7%93%d7%9e%d7%95%d7%99-%d7%90%d7%91%d7%9f-cfr-%d7%a4%d7%a0%d7%99%d7%a0%d7%94/" target="_blank">לדגם באתר גוטשטיין ↗</a>
+          </div>
+        </div>
+        <div class="macro-card" style="border:2px solid var(--sage);">
+          <img src="./הדמיות_ריצוף_הבית/swatches/gut_1524.jpg" alt="AZTEC גרייז'-אבן רכה" onclick="openModal('./הדמיות_ריצוף_הבית/swatches/gut_1524.jpg', 'אופציה 2 (הבחירה של ורד ⭐): AZTEC גרייז\'-אבן רכה ושקטה ללא פסים')" />
+          <div class="mc-txt">
+            <strong>אופציה 2 (הבחירה של ורד ⭐): AZTEC גרייז'-אבן רכה</strong><br/>
+            אותו מרקם חלק ושקט בלי פסים, אבל בגרייז' חמים שמתחבר למדרגות.<br/>
+            <a href="https://gutstein.co.il/product/aztec-%d7%90%d7%a4%d7%95%d7%a8-%d7%93%d7%9e%d7%95%d7%99-%d7%91%d7%98%d7%95%d7%9f/" target="_blank">לדגם באתר גוטשטיין ↗</a>
+          </div>
+        </div>
+        <div class="macro-card">
+          <img src="./הדמיות_ריצוף_הבית/swatches/gut_2388.jpg" alt="IVORY CFR" onclick="openModal('./הדמיות_ריצוף_הבית/swatches/gut_2388.jpg', 'אופציה 2 (קבלן ₪0): דמוי אבן IVORY CFR (גרייז\'-אבן בהירה חמימה)')" />
+          <div class="mc-txt">
+            <strong>אופציה 2 (מפרט קבלן ₪0!): דמוי אבן IVORY CFR</strong><br/>
+            גרסת הקבלן החמימה-רכה ללא פסים שמונעת צהבהבות.<br/>
+            <a href="https://gutstein.co.il/product/%d7%93%d7%9e%d7%95%d7%99-%d7%90%d7%91%d7%9f-ivory-cfr/" target="_blank">לדגם באתר גוטשטיין ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="border-right:5px solid var(--sage);background:linear-gradient(135deg,#FFFFFF 0%,#F0FDFA 100%);">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <div>
+          <h2 style="margin:0;">🧩 פיצוח התמונה שהעליתם: מה הריצוף מתחת ל-MURAL ICE + הצצה למקלחת ההורים!</h2>
+          <p style="margin:4px 0 0;color:#334155;font-size:0.92rem;">התמונה שהעליתם מאתר גוטשטיין היא של היצרן האיטלקי <strong>Ceramica Rondine – סדרת Murales Ice (120×280)</strong>. <strong>הפתעה:</strong> הרצפה שבתמונה היא <strong>ריבועי בטון-גרייז' רך ומעונן ללא פסים (בדיוק אותה משפחה שורד בחרה באופציה 2!)</strong></p>
+        </div>
+        <span class="pill free">מתכתב בול עם רוז-גולד ותקרת העץ!</span>
+      </div>
+      <div class="grid-2" style="margin-bottom:14px;">
+        <div class="option-card">
+          <div class="option-img-wrap" onclick="openModal('./הדמיות_ריצוף_הבית/mural_ice_catalog_ref.jpg', 'תמונת הקטלוג שהעליתם: Ceramica Rondine Murales Ice על הקיר מעל רצפת בטון-גרייז\' רכה ומעוננת')">
+            <img src="./הדמיות_ריצוף_הבית/mural_ice_catalog_ref.jpg" alt="תמונת קטלוג MURAL ICE שהעליתם" />
+            <span class="img-badge day">📸 התמונה שהעליתם מאתר גוטשטיין</span>
+          </div>
+          <div class="option-body">
+            <h3 style="margin:0 0 4px;">התאמה 1:1 בגוטשטיין לאריח הרצפה שבתמונה:</h3>
+            <div class="sku-list">
+              <ul>
+                <li><a href="https://gutstein.co.il/product/volc-%d7%91%d7%98%d7%95%d7%9f-%d7%90%d7%a4%d7%95%d7%a8/" target="_blank">VOLC בטון אפור (120×120! מופיע בקבלן ₪0) ↗</a> • <a href="https://gutstein.co.il/product/volc-%d7%91%d7%98%d7%95%d7%9f-%d7%9c%d7%91%d7%9f/" target="_blank">VOLC בטון לבן ↗</a> • <a href="https://gutstein.co.il/product/volc-%d7%91%d7%98%d7%95%d7%9f-%d7%91%d7%96/" target="_blank">VOLC בטון בז' ↗</a></li>
+                <li><a href="https://gutstein.co.il/product/aztec-%d7%90%d7%a4%d7%95%d7%a8-%d7%93%d7%9e%d7%95%d7%99-%d7%91%d7%98%d7%95%d7%9f/" target="_blank">AZTEC אפור דמוי בטון (מט משי מעונן רך) ↗</a></li>
+                <li><a href="https://gutstein.co.il/product/%d7%93%d7%9e%d7%95%d7%99-%d7%90%d7%91%d7%9f-cfr-%d7%a4%d7%a0%d7%99%d7%a0%d7%94/" target="_blank">דמוי אבן CFR פנינה (₪0 קבלן) ↗</a> • <a href="https://gutstein.co.il/product/%d7%93%d7%9e%d7%95%d7%99-%d7%90%d7%91%d7%9f-ivory-cfr/" target="_blank">IVORY CFR (₪0 קבלן) ↗</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="option-card recommended">
+          <div class="option-img-wrap" onclick="openModal('./הדמיות_ריצוף_הבית/master_bath_mural_ice_preview.jpg', 'הצצה למקלחת ההורים שלכם: MURAL ICE על קיר כוח + נישה 115×35, רצפה וקירות צד בגרייז\'-בטון חלק ורוז-גולד מוברש')">
+            <img src="./הדמיות_ריצוף_הבית/master_bath_mural_ice_preview.jpg" alt="הדמיית הצצה של MURAL ICE כקיר כוח במקלחת ההורים" />
+            <span class="img-badge night">✨ הצצה למקלחת הורים שלכם</span>
+            <span class="rec-ribbon">קיר כוח + נישה!</span>
+          </div>
+          <div class="option-body">
+            <h3 style="margin:0 0 4px;">למה `MURAL ICE` כ"קיר כוח" במקלחת הורים הוא בול 10/10?</h3>
+            <p style="margin:0;font-size:0.88rem;color:#334155;">נגיעות החול והפטינה החמות ב-<a href="https://gutstein.co.il/product/mural-ice/" target="_blank"><strong>MURAL ICE ↗</strong></a> מחברות בטבעיות את <strong>פרזול הרוז-גולד המוברש</strong> ל<strong>תקרת קורות האגוז</strong>, בעוד שאר הקירות והרצפה בבטון-גרייז' חלק שומרים על חדר שקט, רחב ומואר (לחיצה להגדלה!).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="control-strip">
+      <div>
+        <strong>בחרו מצב צפייה (כל האופציות נעולות על אותו מטבח ומדרגות בדיוק!):</strong>
+        <div style="font-size:0.84rem;color:var(--muted);">אופציה 2 מציגה כעת גם את החדר הנעול 1:1 בגרייז'-אבן חלקה (ללא פסים) וגם קישור ישיר לתמונה המקורית שורד אהבה!</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+        <div class="toggle-group">
+          <button id="btnLightingDay" class="toggle-btn active" onclick="setLighting('day')">☀️ חדר נעול אור יום (כל 8 האופציות)</button>
+          <button id="btnLightingNight" class="toggle-btn night" onclick="setLighting('night')">🌙 תאורת ערב 3000K + וילון (אופציות 1–4)</button>
+        </div>
+        <div class="toggle-group">
+          <button id="btnModeGrid" class="toggle-btn active" onclick="setViewMode('grid')">🖼️ כל 8 האופציות</button>
+          <button id="btnModeSplit" class="toggle-btn" onclick="setViewMode('split')">⚖️ השוואה זוגית ראש-בראש</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="splitPickerBar" class="split-picker" style="display:none;">
+      <label for="splitLeftSel">אופציה ימנית:</label>
+      <select id="splitLeftSel" onchange="renderGroundCards()"></select>
+      <label for="splitRightSel">אופציה שמאלית (ראש-בראש):</label>
+      <select id="splitRightSel" onchange="renderGroundCards()"></select>
+      <span style="font-size:0.84rem;color:var(--muted);">* טיפ: השוו ראש-בראש את אופציה 1 מול אופציה 2 האמיתית (גרייז'-אבן רכה)!</span>
+    </div>
+
+    <div id="groundGrid" class="grid-2"></div>
+  </section>
+
+  <!-- TAB 2: 100x100 vs 120x120 & COST CALCULATOR -->
+  <section id="tab-size" class="tab-panel">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+        <div>
+          <h2 style="margin:0;">השוואת גודל 1:1 מאותה זווית בדיוק: 100×100 ס"מ מול 120×120 ס"מ</h2>
+          <p style="margin:4px 0 0;color:var(--muted);font-size:0.9rem;">גררו את הסמן ימינה ושמאלה או החליפו בלחיצה כדי לראות את כמות הפוגות והפריסה מול האי ומדרגות השיש המצרי.</p>
+        </div>
+        <div class="toggle-group">
+          <button class="toggle-btn active" onclick="setSliderPreset(50)">חצי-חצי (50%)</button>
+          <button class="toggle-btn" onclick="setSliderPreset(100)">100×100 ס"מ מלא</button>
+          <button class="toggle-btn" onclick="setSliderPreset(0)">120×120 ס"מ מלא</button>
+        </div>
+      </div>
+
+      <div class="compare-box" id="compareBox">
+        <img src="./הדמיות_ריצוף_הבית/opt1_pearl_day_120.jpg" alt="120x120 סמ מט משי" />
+        <div class="compare-overlay" id="compareOverlay">
+          <img src="./הדמיות_ריצוף_הבית/opt1_pearl_day_100.jpg" id="compareTopImg" alt="100x100 סמ מט משי" />
+        </div>
+        <div class="compare-handle-pill" id="compareHandle" style="left:50%;">◀ 100×100 | 120×120 ▶</div>
+        <div class="compare-label left">100×100 ס"מ (כלול בסטנדרט ₪0)</div>
+        <div class="compare-label right">120×120 ס"מ (לוחות ענק – שדרוג)</div>
+      </div>
+      <div class="range-wrap" dir="ltr">
+        <span style="font-weight:700;font-size:0.88rem;">100×100</span>
+        <input type="range" id="sizeRange" min="0" max="100" value="50" oninput="updateCompareSlider(this.value)" />
+        <span style="font-weight:700;font-size:0.88rem;">120×120</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🧮 מחשבון ותחשיב מדויק: שדרוג ל-120×120 בקומת הקרקע + ממ"ד בלבד</h2>
+      <p style="margin-top:0;color:#334155;">בזכות ההחלטה שלכם לרצף את <strong>כל הקומה העליונה במראה פרקט</strong>, שטח אריחי ה-<code>120×120</code> נחתך כמעט בחצי (מ-~200 מ"ר ל-<strong>91.8 מ"ר נטו / ~108 מ"ר הזמנה</strong> כולל פחת ופנלים שקועים):</p>
+
+      <div class="calc-grid" style="background:#F8FAFC;padding:14px;border-radius:14px;border:1px solid var(--border);">
+        <div>
+          <label for="tilePriceSlider" style="font-weight:700;display:block;margin-bottom:6px;">מחיר אריח 120×120 נבחר בגוטשטיין (כולל מע"מ): <span id="tilePriceVal" style="color:var(--sage);">₪195 / מ"ר</span></label>
+          <input type="range" id="tilePriceSlider" min="140" max="280" step="5" value="195" style="width:100%;accent-color:var(--sage);" oninput="recalc120()" />
+          <div style="font-size:0.8rem;color:var(--muted);">בניכוי זיכוי חוזי ₪60 + מע"מ = <strong>₪70.80 / מ"ר</strong></div>
+        </div>
+        <div>
+          <label for="contractorFeeSlider" style="font-weight:700;display:block;margin-bottom:6px;">תוספת עבודת רצף באופק ל-120×120 (לברר מחר!): <span id="contractorFeeVal" style="color:var(--amber);">₪60 / מ"ר (לפני מע"מ)</span></label>
+          <input type="range" id="contractorFeeSlider" min="0" max="90" step="5" value="60" style="width:100%;accent-color:var(--amber);" oninput="recalc120()" />
+          <div style="font-size:0.8rem;color:var(--muted);">גררו ל-₪0 אם עדי מאשרת ללא תוספת עבודה!</div>
+        </div>
+      </div>
+
+      <div class="calc-grid">
+        <div class="calc-stat">
+          <div class="lbl">שטח מרוצף נטו (קרקע + ממ"ד)</div>
+          <div class="val">91.8 מ"ר</div>
+          <div style="font-size:0.78rem;color:var(--muted);">סלון/פ.אוכל 37.6 + מטבח 16.7 + מבואה 11.5 + אגף פתוח 15.6 + ממ"ד 10.35</div>
+        </div>
+        <div class="calc-stat">
+          <div class="lbl">כמות להזמנה בגוטשטיין (כולל פחת ופנלים)</div>
+          <div class="val">~108 מ"ר</div>
+          <div style="font-size:0.78rem;color:var(--muted);">כולל ~15% פחת לאריח גדול + חיתוך פנלים שקועים</div>
+        </div>
+        <div class="calc-stat">
+          <div class="lbl">הפרש חומר נטו בגוטשטיין (כולל מע"מ)</div>
+          <div class="val" id="calcMatCost">₪13,414</div>
+          <div style="font-size:0.78rem;color:var(--muted);" id="calcMatBreak">₪124.20/מ"ר נטו × 108 מ"ר</div>
+        </div>
+        <div class="calc-stat highlight">
+          <div class="lbl">סה"כ משוער (חומר + עבודת רצף, כולל מע"מ)</div>
+          <div class="val" id="calcTotalCost">₪19,913</div>
+          <div style="font-size:0.78rem;color:#065F46;" id="calcWorkBreak">כולל ~₪6,499 תוספת רצף</div>
+        </div>
+      </div>
+
+      <div class="alert-box">
+        <h4>💬 שאלת הזהב לשאול את עדי מחר בפגישה (יום ב' 23/11 ב-11:30):</h4>
+        <p style="margin:0;"><em>"עדי, במפרט הטכני כתוב לנו ריצוף <code>100×100</code>. אם נשדרג רק את קומת הקרקע והממ"ד (~92 מ"ר) ל-<code>120×120</code> — האם יש אצלכם תוספת עבודת רצף מעל ה-100×100, ואם כן כמה למ"ר?"</em></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: UPSTAIRS PARQUET (5 LAYOUTS + 5 COLORS + PORCELAIN VS SPC + HEATING) -->
+  <section id="tab-upstairs" class="tab-panel">
+
+    <!-- GOLDEN BRIDGE CARD FOR VERED & NETANEL -->
+    <div class="card" style="border-right:5px solid var(--amber);background:linear-gradient(135deg,#FFFFFF 0%,#FFFBEB 100%);">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <div>
+          <h2 style="margin:0;">🤝 ההכרעה של קומה ב': פישבון 90° / כפול בדמוי-פרקט פורצלן `20×120` + גשרי הזהב בין ורד לנתנאל</h2>
+          <p style="margin:4px 0 0;color:#334155;font-size:0.92rem;"><strong>כן! סידור 2 (פישבון 90°) וסידור 3 (פישבון כפול) רלוונטיים 100% בדמוי-פרקט פורצלן בגוטשטיין</strong> — בזכות קורות <strong><code>20×120 ס"מ</code></strong> (יחס מדויק <code>1:6</code> שמתאים לזוויות 90°) בסדרות האיטלקיות <a href="https://gutstein.co.il/product/%d7%92%d7%a8%d7%a0%d7%99%d7%98-%d7%a4%d7%95%d7%a8%d7%a6%d7%9c%d7%9f-%d7%a4%d7%a8%d7%a7%d7%98-%d7%a4%d7%99%d7%a9%d7%91%d7%95%d7%9f-%d7%95%d7%a9%d7%91%d7%a8%d7%95%d7%9f-%d7%91%d7%9e%d7%92%d7%95%d7%95/" target="_blank"><strong>Ceramica Rondine Timeless ↗</strong></a> ו-<a href="https://gutstein.co.il/product/%d7%a4%d7%a8%d7%a7%d7%98-%d7%a4%d7%99%d7%a9%d7%91%d7%95%d7%9f-%d7%91%d7%9e%d7%92%d7%95%d7%95%d7%9f-%d7%a6%d7%91%d7%a2%d7%99%d7%9d/" target="_blank"><strong>Mirage Izumi / Kao ↗</strong></a>.</p>
+        </div>
+        <span class="pill upgrade">פורצלן 20×120 • ~105 מ"ר הזמנה</span>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div class="option-card recommended">
+          <div class="option-img-wrap" onclick="openModal('./הדמיות_ריצוף_הבית/up_bridge_v3_rondine_hb90.jpg', 'גשר א\' (מומלץ!): סידור 2 פישבון 90° בגווני V3 של Rondine Timeless – 70% בהיר-דבש לורד + 30% ניצוצות אגוז-חמים לנתנאל')">
+            <img src="./הדמיות_ריצוף_הבית/up_bridge_v3_rondine_hb90.jpg" alt="גשר א: פישבון 90 Rondine V3" />
+            <span class="img-badge day">☀️ סידור 2: פישבון 90° • Rondine Timeless V3</span>
+            <span class="rec-ribbon">גשר א': הפייבוריט המאוזן ⭐</span>
+          </div>
+          <div class="option-body">
+            <h3 style="margin:0;">גשר א': משחק גוונים טבעי V3 (`Rondine Timeless Honey-Nut`)</h3>
+            <p style="margin:0;font-size:0.88rem;color:#334155;">~70% קורות <strong>אלון דבש בהיר ומאיר</strong> (שורד רוצה למסדרון ול-4 חדרי הילדים) שזורות עם ~30% קורות <strong>אגוז-קלוי חם</strong> שמתכתבות בול עם קורות העץ הכהות בתקרה (העומק שנתנאל אוהב)!</p>
+          </div>
+        </div>
+        <div class="option-card">
+          <div class="option-img-wrap" onclick="openModal('./הדמיות_ריצוף_הבית/up_bridge_nocciola_doublehb.jpg', 'גשר ב\': סידור 3 פישבון כפול בגוון Mirage Izumi Nocciola (אגוז-לוז מדיום-חם מאוזן 50/50)')">
+            <img src="./הדמיות_ריצוף_הבית/up_bridge_nocciola_doublehb.jpg" alt="גשר ב: פישבון כפול Mirage Izumi Nocciola" />
+            <span class="img-badge day">☀️ סידור 3: פישבון כפול • Mirage Izumi Nocciola</span>
+          </div>
+          <div class="option-body">
+            <h3 style="margin:0;">גשר ב': מדיום-חם אחיד ורגוע (`Mirage Izumi Nocciola 20×120`)</h3>
+            <p style="margin:0;font-size:0.88rem;color:#334155;">גוון אגוז-לוז קלוי באמצע הסקאלה (50/50 מדויק בין בהיר לכהה, בלי כתמתמות) על <strong>פישבון כפול (סידור 3)</strong> שנראה רגוע ואדריכלי מתחת לתקרת הקורות.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="alert-box" style="margin-top:0;">
+        <h4>💬 שאלת חובה נוספת לעדי מחר ב-11:30 (בנוסף לתת-רצפתי ול-120×120):</h4>
+        <p style="margin:0;"><em>"עדי, החלטנו על קומה ב' (~91 מ"ר נטו) בדמוי-פרקט פורצלן מלבני <code>20×120</code> של גוטשטיין בדוגמת <strong>פישבון 90° או פישבון כפול</strong> — מה תוספת עבודת הרצף למ"ר להנחת פישבון?"</em></p>
+      </div>
+    </div>
+
+    <!-- PART A: 5 LAYOUTS FOR VERED -->
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+        <div>
+          <h2 style="margin:0;">א. לורד: 5 דרכים שונות לסדר את האריחים בקומה ב' (כולן על אותו חלל נעול!)</h2>
+          <p style="margin:4px 0 0;color:var(--muted);font-size:0.9rem;">לחצו על כל דרך סידור משמאל או על התמונות הקטנות למטה כדי לראות את ההבדל בזרימה של המסדרון ופינת המשפחה.</p>
+        </div>
+        <span class="pill free">~91 מ"ר נטו / ~105 מ"ר הזמנה</span>
+      </div>
+
+      <div class="stage-box">
+        <div class="stage-img" onclick="openModal(LAYOUT_OPTIONS[activeLayoutIdx].img, LAYOUT_OPTIONS[activeLayoutIdx].title)">
+          <img id="layoutStageImg" src="./הדמיות_ריצוף_הבית/upstairs_parquet_chevron_oak.jpg" alt="סידור פרקט" />
+          <span id="layoutStageBadge" class="img-badge day"></span>
+        </div>
+        <div>
+          <div id="layoutChoiceBtns" class="choice-btn-list"></div>
+          <div id="layoutDetailBox" class="sku-list" style="margin-top:12px;padding:12px 14px;"></div>
+        </div>
+      </div>
+
+      <div id="layoutThumbStrip" class="grid-5" style="margin-top:16px;"></div>
+
+      <div class="tip-box">
+        <strong>💡 סוד החיסכון הענק בגוטשטיין (לשאול ב-13/12):</strong><br/>
+        הדגמים <a href="https://gutstein.co.il/product/tmls-honey-chevron/" target="_blank"><strong>TMLS HONEY CHEVRON ↗</strong></a>, <a href="https://gutstein.co.il/product/tmls-nut-chevron/" target="_blank"><strong>TMLS NUT CHEVRON ↗</strong></a> ודגמי הקסטות <a href="https://gutstein.co.il/product/%d7%a4%d7%a8%d7%a7%d7%98-nnt-natural/" target="_blank"><strong>NNT NATURAL / GRICE / FUOCO ↗</strong></a> מגיעים מראש כ<strong>לוח פורצלן בגודל <code>60×120 ס"מ</code> שהדוגמה כבר בנויה בתוכו</strong>! כלומר: מקבלים מראה פישבון/שברון או קסטות יוקרתי, אבל <strong>הרצף של אופק מניח אריח <code>60×120</code> רגיל בלי תוספת עבודה של הנחת פישבון יחידה-אחר-יחידה!</strong>
+      </div>
+    </div>
+
+    <!-- PART B: 5 COLORS FOR NETANEL -->
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+        <div>
+          <h2 style="margin:0;">ב. לנתנאל ולורד: 7 גווני עץ בפורצלן (כולל 2 גשרי הזהב!) מול תקרת העץ הדו-גוונית</h2>
+          <p style="margin:4px 0 0;color:var(--muted);font-size:0.9rem;">בדיוק אותו חלל ואותה זווית — החליפו בין כל הגוונים (כולל 6–7 החדשים!) וראו גם את צילום האריח האמיתי מגוטשטיין!</p>
+        </div>
+      </div>
+
+      <div class="stage-box">
+        <div class="stage-img" onclick="openModal(COLOR_OPTIONS[activeColorIdx].img, COLOR_OPTIONS[activeColorIdx].title)">
+          <img id="colorStageImg" src="./הדמיות_ריצוף_הבית/upstairs_parquet_chevron_oak.jpg" alt="צבע פרקט" />
+          <span id="colorStageBadge" class="img-badge night"></span>
+        </div>
+        <div>
+          <div id="colorChoiceBtns" class="choice-btn-list"></div>
+          <div id="colorSwatchPanel" class="swatch-strip" style="margin-top:12px;"></div>
+        </div>
+      </div>
+
+      <div id="colorThumbStrip" class="grid-5" style="margin-top:16px;"></div>
+    </div>
+
+    <!-- PART C: SIMPLE GUIDE + UNDERFLOOR HEATING ALERT -->
+    <div class="card">
+      <h2>🪵 מדריך בגובה העיניים: מה זה "דמוי-פרקט" מול "פרקט", ומה עושים עם חימום תת-רצפתי?</h2>
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div style="background:#F8FAFC;border:1px solid var(--border);border-radius:14px;padding:16px;">
+          <h3 style="margin-top:0;color:var(--sage);">1. "דמוי-פרקט פורצלן" (בוחרים בגוטשטיין) ⭐</h3>
+          <p style="margin:0 0 8px;font-size:0.92rem;"><strong>מה זה בעצם?</strong> זה <strong>אריח קרמיקה/גרניט פורצלן אמיתי</strong> (בדיוק מאותו חומר חזק של ריצוף הסלון), רק שצורתו והדפס העץ שלו נראים ומרגישים בטקסטורה כמו פרקט אמיתי.</p>
+          <ul style="margin:0;padding-right:18px;font-size:0.88rem;">
+            <li><strong>עמיד 100% למים ולשריטות:</strong> לא מתנפח מתחת לתחנת <strong>השואב-השוטף</strong> במסדרון קומה ב'.</li>
+            <li><strong>מושלם לחימום תת-רצפתי:</strong> מוליך חום פי ~3 טוב יותר מפרקט רגיל.</li>
+            <li><a href="https://gutstein.co.il/product/%d7%a4%d7%a8%d7%a7%d7%98-%d7%a4%d7%99%d7%a9%d7%91%d7%95%d7%9f-%d7%91%d7%9e%d7%92%d7%95%d7%95%d7%9f-%d7%a6%d7%91%d7%a2%d7%99%d7%9d/" target="_blank">לדמוי פרקט פישבון בגוטשטיין ↗</a> | <a href="https://gutstein.co.il/product/%d7%92%d7%a8%d7%a0%d7%99%d7%98-%d7%a4%d7%95%d7%a8%d7%a6%d7%9c%d7%9f-%d7%a4%d7%a8%d7%a7%d7%98-%d7%a4%d7%99%d7%a9%d7%91%d7%95%d7%9f-%d7%95%d7%a9%d7%91%d7%a8%d7%95%d7%9f-%d7%91%d7%9e%d7%92%d7%95%d7%95/" target="_blank">לסדרת Rondine איטלקית ↗</a></li>
+          </ul>
+        </div>
+        <div style="background:#F8FAFC;border:1px solid var(--border);border-radius:14px;padding:16px;">
+          <h3 style="margin-top:0;color:var(--navy);">2. "פרקט SPC / פולימרי / עץ" (לוקחים בחוץ בזיכוי ₪60/מ"ר)</h3>
+          <p style="margin:0 0 8px;font-size:0.92rem;"><strong>מה זה בעצם?</strong> לוחות פרקט נפרדים שמתקין חיצוני מרכיב ב"קליק" <strong>מעל</strong> ריצוף בסיסי של הקבלן לקראת סוף הבנייה (אינו נבחר בגוטשטיין).</p>
+          <ul style="margin:0;padding-right:18px;font-size:0.88rem;">
+            <li><strong>יתרון:</strong> חמים ונעים יותר לדריכה יחפה כשהחימום כבוי.</li>
+            <li><strong>חיסרון בבית שלכם:</strong> מעכב מעבר חום מחימום תת-רצפתי, והתקנת פישבון ב-SPC עולה ~₪60–₪90/מ"ר עבודה (בנוסף לחומר ~₪110–₪180/מ"ר).</li>
+            <li><a href="https://www.carmelfloor.co.il/" target="_blank">דוגמה לקולקציות פרקט SPC ופישבון באתר כרמל פלור דיזיין ↗</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="alert-box">
+        <h4>🔥 ההבהרה הקריטית ביותר לפגישה עם עדי מחר ב-11:30 ("חימום תת-רצפתי אבל לא ביום הראשון"):</h4>
+        <p style="margin:0;">
+          אי אפשר להתקין חימום תת-רצפתי מבוסס מים אחרי שכבר מרוצף בבית בלי לפרק את כל הרצפה! <strong>הטריק הנכון כדי לא לשלם הכל ביום הראשון הוא לפצל לשני שלבים:</strong><br/>
+          1. <strong>עכשיו (לפני הריצוף – מול עדי):</strong> מבצעים <strong>"הכנה לחימום תת-רצפתי"</strong> (פריסת בידוד, צינורות מים מתחת לריצוף, ארון מרכזייה ונקודת הזנה).<br/>
+          2. <strong>אחרי שנה–שנתיים (כשתרצו!):</strong> קונים ומחברים רק את <strong>משאבת החום החיצונית (~₪16,000–₪22,000)</strong> מבחוץ – והמערכת מתחילה לעבוד מיד בלי לגעת באריח אחד!<br/>
+          <em>* ומכיוון שאתם נוטים לעשות תת-רצפתי – בקומה ב' <strong>דמוי-פרקט פורצלן בגוטשטיין</strong> הוא הבחירה המומלצת הרבה יותר מ-SPC!</em>
+        </p>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<!-- LIGHTBOX -->
+<div id="imgModal" class="modal" onclick="if(event.target===this)closeModal()">
+  <button class="modal-close" onclick="closeModal()">✕ סגור</button>
+  <div class="modal-inner">
+    <img id="modalImg" src="" alt="" />
+    <div id="modalCap" class="modal-caption"></div>
+  </div>
+</div>
+
+<script>
+const GROUND_OPTIONS = [
+  {
+    id: 'opt1',
+    num: 1,
+    badge: 'ענן פנינה חלק',
+    recommended: false,
+    name: 'פנינה-סילבר חלק (Warm Pearl / Soft Silver)',
+    swatch: '#D8D6D0',
+    dayImg: './הדמיות_ריצוף_הבית/opt1_pearl_day_100.jpg',
+    nightImg: './הדמיות_ריצוף_הבית/opt1_pearl_night_120.jpg',
+    hasNight: true,
+    swatchImg: './הדמיות_ריצוף_הבית/swatches/gut_2406.jpg',
+    tierBadge: 'קיים במפרט קבלן ₪0 וגם בשדרוג 120×120',
+    tierClass: 'free',
+    why: 'טקסטורה חלקה של עננים רכים בגוון אפור-פנינה שקט, ללא פסים או גידים. מתאים למי שרוצה רצפה סופר-ניטרלית שתיעלם ברקע.',
+    skus: [
+      { label: 'דמוי אבן CFR פנינה (60×120, מט משי – מפרט קבלן ₪0)', url: 'https://gutstein.co.il/product/%d7%93%d7%9e%d7%95%d7%99-%d7%90%d7%91%d7%9f-cfr-%d7%a4%d7%a0%d7%99%d7%a0%d7%94/' },
+      { label: 'דמוי אבן CFR לבן (בהיר יותר, מפרט קבלן ₪0)', url: 'https://gutstein.co.il/product/%d7%93%d7%9e%d7%95%d7%99-%d7%90%d7%91%d7%9f-cfr-%d7%9c%d7%91%d7%9f/' },
+      { label: 'לבן מט דמוי אבן ALC (120×120, מט – שדרוג)', url: 'https://gutstein.co.il/product/%d7%9c%d7%91%d7%9f-%d7%9e%d7%98-%d7%93%d7%9e%d7%95%d7%99-%d7%90%d7%91%d7%9f-alc/' }
+    ]
+  },
+  {
+    id: 'opt2',
+    num: 2,
+    badge: 'הבחירה של ורד ⭐',
+    recommended: true,
+    name: 'גרייז\'-אבן טבעית עשירה (Light Warm Greige)',
+    swatch: '#CBC3B8',
+    dayImg: './הדמיות_ריצוף_הבית/gf_locked_opt2_true_greige.jpg',
+    nightImg: './הדמיות_ריצוף_הבית/opt2_greige_night_120.jpg',
+    origDayImg: './הדמיות_ריצוף_הבית/opt2_greige_day_100.jpg',
+    hasNight: true,
+    swatchImg: './הדמיות_ריצוף_הבית/swatches/gut_1524.jpg',
+    tierBadge: 'הבחירה של ורד • אבן גרייז\' רכה ללא פסים',
+    tierClass: 'free',
+    why: 'הגרייז\'-אבן טבעית הרכה והחלקה שורד אהבה (ללא פסי טרוורטין)! בדיוק אותו שקט נקי של אופציה 1, אבל עם חמימות גרייז\'-אדמתית עדינה שמחברת למדרגות השיש המצרי ומסתירה אבק.',
+    skus: [
+      { label: 'AZTEC אפור-גרייז\' דמוי בטון/אבן רכה (60×120, מט משי)', url: 'https://gutstein.co.il/product/aztec-%d7%90%d7%a4%d7%95%d7%a8-%d7%93%d7%9e%d7%95%d7%99-%d7%91%d7%98%d7%95%d7%9f/' },
+      { label: 'דמוי אבן IVORY CFR (60×120, מט – מפרט קבלן ₪0!)', url: 'https://gutstein.co.il/product/%d7%93%d7%9e%d7%95%d7%99-%d7%90%d7%91%d7%9f-ivory-cfr/' },
+      { label: 'ALC לבן / אפור מט 120×120 (סדרה שקטה, מט)', url: 'https://gutstein.co.il/product/%d7%9c%d7%91%d7%9f-%d7%9e%d7%98-%d7%93%d7%9e%d7%95%d7%99-%d7%90%d7%91%d7%9f-alc/' }
+    ]
+  },
+  {
+    id: 'opt8',
+    num: 8,
+    badge: 'פסי טרוורטין זורמים',
+    recommended: false,
+    name: 'טרוורטין סילבר-אייבורי מפוספס (Vein-Cut Travertine)',
+    swatch: '#C8BFB2',
+    dayImg: './הדמיות_ריצוף_הבית/gf_locked_opt2_travertine.jpg',
+    nightImg: './הדמיות_ריצוף_הבית/gf_locked_opt2_travertine.jpg',
+    hasNight: false,
+    swatchImg: './הדמיות_ריצוף_הבית/swatches/gut_566.jpg',
+    tierBadge: 'גלי אבן זורמים (לא חלק!)',
+    tierClass: 'note',
+    why: 'הופרד מאופציה 2 לבקשתכם: אריח עם שכבות ופסים טבעיים אורכיים (Vein-Cut Travertine) למי שכן רוצה תנועה ליניארית גלויה של אבן טרוורטין.',
+    skus: [
+      { label: 'TRVRTN דמוי אבן סילבר (60×120, מט משי טבעי)', url: 'https://gutstein.co.il/product/trvrtn-%d7%93%d7%9e%d7%95%d7%99-%d7%90%d7%91%d7%9f-%d7%a1%d7%99%d7%9c%d7%91%d7%a8/' },
+      { label: 'TRVRTN דמוי אבן אייבורי (בהיר וחמים יותר)', url: 'https://gutstein.co.il/product/trvrtn-%d7%93%d7%9e%d7%95%d7%99-%d7%90%d7%91%d7%9f-%d7%90%d7%99%d7%99%d7%91%d7%95%d7%a8%d7%99/' },
+      { label: 'PLTN סילבר אפור / אייבורי (60×120, מט משי)', url: 'https://gutstein.co.il/product/pltn-%d7%a1%d7%99%d7%9c%d7%91%d7%a8/' }
+    ]
+  },
+  {
+    id: 'opt5',
+    num: 5,
+    badge: 'חדש! חם ומאיר',
+    recommended: false,
+    name: 'קוורציט חול-שמפניה חם (Champagne Sandstone / Taj Mahal)',
+    swatch: '#D8C7AE',
+    dayImg: './הדמיות_ריצוף_הבית/gf_locked_opt5_quartzite.jpg',
+    nightImg: './הדמיות_ריצוף_הבית/gf_locked_opt5_quartzite.jpg',
+    hasNight: false,
+    swatchImg: './הדמיות_ריצוף_הבית/swatches/gut_1459.jpg',
+    tierBadge: 'חם יותר מ-1 ו-2 • מתמזג עם השיש המצרי',
+    tierClass: 'upgrade',
+    why: 'אפשרות חדשה ומובחנת: מחליפה את האפרפרות בחמימות אלגנטית של חול-שמפניה בהיר ועורקי קוורץ לבנים. חיה בהרמוניה מושלמת עם מדרגות השיש המצרי ועם עץ הפרקט בקומה ב\'.',
+    skus: [
+      { label: 'MRG דמוי שיש בז\' (120×120, מט משי – שדרוג)', url: 'https://gutstein.co.il/product/mrg-%d7%93%d7%9e%d7%95%d7%99-%d7%a9%d7%99%d7%a9-%d7%91%d7%96/' },
+      { label: 'TRVRTN דמוי אבן נטורל (שדרוג)', url: 'https://gutstein.co.il/product/trvrtn-%d7%93%d7%9e%d7%95%d7%99-%d7%90%d7%91%d7%9f-%d7%a0%d7%98%d7%95%d7%a8%d7%9c/' },
+      { label: 'VOLC בטון בז\' (60×120 – מפרט קבלן ₪0)', url: 'https://gutstein.co.il/product/volc-%d7%91%d7%98%d7%95%d7%9f-%d7%91%d7%96/' }
+    ]
+  },
+  {
+    id: 'opt6',
+    num: 6,
+    badge: 'חדש! נוכחות עמוקה',
+    recommended: false,
+    name: 'אבן מוקה-טאופ עשירה (Medium Warm Mocha-Taupe)',
+    swatch: '#9B8E80',
+    dayImg: './הדמיות_ריצוף_הבית/gf_locked_opt6_mocha_stone.jpg',
+    nightImg: './הדמיות_ריצוף_הבית/gf_locked_opt6_mocha_stone.jpg',
+    hasNight: false,
+    swatchImg: './הדמיות_ריצוף_הבית/swatches/gut_532.jpg',
+    tierBadge: 'שדרוג 120×120 • קונטרסט מול מטבח בהיר',
+    tierClass: 'upgrade',
+    why: 'אם הרגשת ש-1 ו-2 בהירים מדי וחסרה לך נוכחות: אופציה 6 מורידה שתי דרגות של טון למוקה-טאופ עשירה ועמוקה (כמו סדרת ALC מוקה מט), שיוצרת מסגרת חמה מתחת לאי והקירות הלבנים.',
+    skus: [
+      { label: 'מוקה מט דמוי אבן ALC (120×120, מט – שדרוג)', url: 'https://gutstein.co.il/product/%d7%9e%d7%95%d7%a7%d7%94-%d7%9e%d7%98-%d7%93%d7%9e%d7%95%d7%99-%d7%90%d7%91%d7%9f-alc/' }
+    ]
+  },
+  {
+    id: 'opt7',
+    num: 7,
+    badge: 'חדש! פטינה אומנותית',
+    recommended: false,
+    name: 'בטון-פטינה מואר (MURAL ICE – 120×120)',
+    swatch: '#D5D8D9',
+    dayImg: './הדמיות_ריצוף_הבית/gf_locked_opt7_mural_ice.jpg',
+    nightImg: './הדמיות_ריצוף_הבית/gf_locked_opt7_mural_ice.jpg',
+    hasNight: false,
+    swatchImg: './הדמיות_ריצוף_הבית/swatches/gut_1405.jpg',
+    tierBadge: 'דגם 120×120 מקורי מגוטשטיין',
+    tierClass: 'upgrade',
+    why: 'אריח אומנותי ולא שגרתי: בסיס כסף-קרח מואר שמשלב הברשות עדינות של פטינה וחול חמים – נותן מלא אופי וטקסטורה מודרנית בלי לסגור את האור בבית.',
+    skus: [
+      { label: 'MURAL ICE (120×120, מט משי – שדרוג)', url: 'https://gutstein.co.il/product/mural-ice/' }
+    ]
+  },
+  {
+    id: 'opt3',
+    num: 3,
+    badge: 'אורבני ונקי',
+    recommended: false,
+    name: 'אפור בטון מודרני נקי (Crisp Concrete Gray)',
+    swatch: '#B4B7BA',
+    dayImg: './הדמיות_ריצוף_הבית/opt3_concrete_day_100.jpg',
+    nightImg: './הדמיות_ריצוף_הבית/opt3_concrete_night_120.jpg',
+    hasNight: true,
+    swatchImg: './הדמיות_ריצוף_הבית/swatches/gut_1373.jpg',
+    tierBadge: 'VOLC 120×120 מופיע בסדרת קבלן (לבדיקה!)',
+    tierClass: 'note',
+    why: 'מראה בטון אדריכלי חלק בצבע אפור נקי. יוצר קונטרסט מובהק מול מדרגות השיש המצרי החמות.',
+    skus: [
+      { label: 'VOLC בטון אפור (120×120, מט משי – מופיע בקבלן לבדוק!)', url: 'https://gutstein.co.il/product/volc-%d7%91%d7%98%d7%95%d7%9f-%d7%90%d7%a4%d7%95%d7%a8/' },
+      { label: 'MRG דמוי בטון אפור (60×120, מט משי – שדרוג)', url: 'https://gutstein.co.il/product/mrg-%d7%93%d7%9e%d7%95%d7%99-%d7%91%d7%98%d7%95%d7%9f-%d7%90%d7%a4%d7%95%d7%a8/' },
+      { label: 'ALC אפור מט (120×120, מט – שדרוג)', url: 'https://gutstein.co.il/product/alc-%d7%90%d7%a4%d7%95%d7%a8-%d7%9e%d7%98-%d7%93%d7%9e%d7%95%d7%99-%d7%90%d7%91%d7%9f/' }
+    ]
+  },
+  {
+    id: 'opt4',
+    num: 4,
+    badge: 'מלון בוטיק',
+    recommended: false,
+    name: 'דמוי שיש בהיר מט-משי (Soft Matte Marble)',
+    swatch: '#ECEAE6',
+    dayImg: './הדמיות_ריצוף_הבית/opt4_marble_day_100.jpg',
+    nightImg: './הדמיות_ריצוף_הבית/opt4_marble_night_120.jpg',
+    hasNight: true,
+    swatchImg: './הדמיות_ריצוף_הבית/swatches/gut_543.jpg',
+    tierBadge: 'לוחות 120×120 / 60×120 מט-משי (שדרוג)',
+    tierClass: 'upgrade',
+    why: 'לוחות שיש בהירים עם עורקים אפורים-כסופים עדינים בגימור מט-משי לא-מסנוור – מראה מלון בוטיק קלאסי ועדין.',
+    skus: [
+      { label: 'BOUTIQUE דמוי שיש לבן מט (120×120, מט משי)', url: 'https://gutstein.co.il/product/boutique-%d7%93%d7%9e%d7%95%d7%99-%d7%a9%d7%99%d7%a9-%d7%9c%d7%91%d7%9f-%d7%9e%d7%98/' },
+      { label: 'MRG JW16 אפור בהיר דמוי שיש (60×120, מט משי)', url: 'https://gutstein.co.il/product/mrg-jw16-%d7%90%d7%a4%d7%95%d7%a8-%d7%91%d7%94%d7%99%d7%a8-%d7%93%d7%9e%d7%95%d7%99-%d7%a9%d7%99%d7%a9/' }
+    ]
+  }
+];
+
+const LAYOUT_OPTIONS = [
+  {
+    id: 'chevron',
+    title: '1. שברון צרפתי (Chevron 45°)',
+    short: '1. שברון 45°',
+    tag: 'קיים בלוח 60×120 מוכן! ⭐',
+    img: './הדמיות_ריצוף_הבית/upstairs_parquet_chevron_oak.jpg',
+    desc: 'חצים אלכסוניים ישרים ונקיים עם קו תפר חד ומסודר. מראה אלגנטי, יוקרתי וזורם מאוד במסדרון ובפינת המשפחה.',
+    gutsteinNote: 'מופיע בגוטשטיין כלוח מוכן <code>60×120</code> (<a href="https://gutstein.co.il/product/tmls-honey-chevron/" target="_blank">TMLS HONEY CHEVRON ↗</a> ו-<a href="https://gutstein.co.il/product/tmls-nut-chevron/" target="_blank">TMLS NUT CHEVRON ↗</a>) – חוסך תוספת עבודת פישבון!'
+  },
+  {
+    id: 'hb90',
+    title: '2. פישבון קלאסי 90° (Classic Herringbone)',
+    short: '2. פישבון 90°',
+    tag: 'שזור קלאסי 20×120',
+    img: './הדמיות_ריצוף_הבית/up_layout_herringbone90.jpg',
+    desc: 'קורות בודדות שנשזרות זו בזו ב-90 מעלות (ראש קורה פוגש דופן קורה). מעניק תחושת עץ אמיתי, עשיר ובעל אופי אירופי קלאסי.',
+    gutsteinNote: 'בדקו בגוטשטיין את <a href="https://gutstein.co.il/product/%d7%a4%d7%a8%d7%a7%d7%98-%d7%a4%d7%99%d7%a9%d7%91%d7%95%d7%9f-%d7%91%d7%9e%d7%92%d7%95%d7%95%d7%9f-%d7%a6%d7%91%d7%a2%d7%99%d7%9d/" target="_blank">דמוי פרקט פישבון 20×120 ↗</a> או <a href="https://gutstein.co.il/product/%d7%92%d7%a8%d7%a0%d7%99%d7%98-%d7%a4%d7%95%d7%a8%d7%a6%d7%9c%d7%9f-%d7%a4%d7%a8%d7%a7%d7%98-%d7%a4%d7%99%d7%a9%d7%91%d7%95%d7%9f-%d7%95%d7%a9%d7%91%d7%a8%d7%95%d7%9f-%d7%91%d7%9e%d7%92%d7%95%d7%95/" target="_blank">Rondine איטלקי ↗</a> (לברר עלות הנחת פישבון מול עדי).'
+  },
+  {
+    id: 'doublehb',
+    title: '3. פישבון כפול אדריכלי (Double Herringbone 20×120)',
+    short: '3. פישבון כפול',
+    tag: 'מודרני ורגוע יותר (20×120)',
+    img: './הדמיות_ריצוף_הבית/up_layout_double_herringbone.jpg',
+    desc: 'הנחת זוגות של קורות 20×120 זהות צמודות זו לזו בזווית 90°. יוצר דוגמה רחבה ופחות צפופה מהפישבון הקלאסי – פשרה יפהפייה בחללים רחבים.',
+    gutsteinNote: 'זמין בגוטשטיין בפורמט מלבני מדויק <code>20×120</code> (<a href="https://gutstein.co.il/product/%d7%92%d7%a8%d7%a0%d7%99%d7%98-%d7%a4%d7%95%d7%a8%d7%a6%d7%9c%d7%9f-%d7%a4%d7%a8%d7%a7%d7%98-%d7%a4%d7%99%d7%a9%d7%91%d7%95%d7%9f-%d7%95%d7%a9%d7%91%d7%a8%d7%95%d7%9f-%d7%91%d7%9e%d7%92%d7%95%d7%95/" target="_blank">Rondine Timeless ↗</a> ו-<a href="https://gutstein.co.il/product/%d7%a4%d7%a8%d7%a7%d7%98-%d7%a4%d7%99%d7%a9%d7%91%d7%95%d7%9f-%d7%91%d7%9e%d7%92%d7%95%d7%95%d7%9f-%d7%a6%d7%91%d7%a2%d7%99%d7%9d/" target="_blank">Mirage Izumi/Kao ↗</a> – לבדוק תוספת הנחת פישבון מול עדי מחר).'
+  },
+  {
+    id: 'cassette',
+    title: '4. קסטות פרקט גיאומטרי איטלקי (NNT 60×120)',
+    short: '4. קסטות גיאומטריות',
+    tag: 'קיים בלוח 60×120 מוכן! ⭐',
+    img: './הדמיות_ריצוף_הבית/up_layout_cassette_geometric.jpg',
+    desc: 'סגנון איטלקי-ארכיטקטוני מרשים ביותר: משולשים ומלבנים של פסי עץ דקים בכיוונים מתחלפים. עיצוב של מגזין אדריכלות!',
+    gutsteinNote: 'זמין בגוטשטיין כלוח מוכן <code>60×120</code>: <a href="https://gutstein.co.il/product/%d7%a4%d7%a8%d7%a7%d7%98-nnt-natural/" target="_blank">NNT NATURAL ↗</a> • <a href="https://gutstein.co.il/product/%d7%a4%d7%a8%d7%a7%d7%98-nnt-grice/" target="_blank">NNT GRICE ↗</a> • <a href="https://gutstein.co.il/product/nnt-fuoco/" target="_blank">NNT FUOCO ↗</a> (חוסך תוספת עבודת רצף!).'
+  },
+  {
+    id: 'plank',
+    title: '5. קורות ישרות מדורגות (Classic Plank)',
+    short: '5. קורות ישרות',
+    tag: 'שקט וזורם',
+    img: './הדמיות_ריצוף_הבית/upstairs_parquet_plank_oak.jpg',
+    desc: 'קורות ישרות בהנחה קלאסית 1/3–2/3. הכי נקי, מינימליסטי ושקט בעין מתחת לתקרת קורות העץ הדו-גוונית של הבית.',
+    gutsteinNote: 'זמין בגוטשטיין במבחר צבעי <a href="https://gutstein.co.il/product/%d7%a4%d7%a8%d7%a7%d7%98-%d7%98%d7%91%d7%a2%d7%99-honey/" target="_blank">פרקט טבעי 23×120 ↗</a>.'
+  }
+];
+
+const COLOR_OPTIONS = [
+  {
+    id: 'nordic',
+    title: '1. אלון נורדי מולבן בהיר מאוד (HAYA / אפרפר-שמנת)',
+    short: '1. אלון נורדי בהיר',
+    dot: '#E6D6C1',
+    img: './הדמיות_ריצוף_הבית/up_color_nordic_light.jpg',
+    swatchImg: './הדמיות_ריצוף_הבית/swatches/gut_2361.jpg',
+    desc: 'בהיר, סקנדינבי ומאיר מאוד בלי שמץ של צהוב או כתום – נותן מקסימום תאורה למסדרון ולחדרי הילדים.',
+    url: 'https://gutstein.co.il/product/%d7%a4%d7%a8%d7%a7%d7%98-%d7%98%d7%91%d7%a2%d7%99-haya/',
+    skuName: 'פרקט טבעי HAYA (23×120) ↗'
+  },
+  {
+    id: 'honey',
+    title: '2. אלון דבש טבעי חם (HONEY – הקלאסי המוכר)',
+    short: '2. אלון דבש חם',
+    dot: '#C79F6E',
+    img: './הדמיות_ריצוף_הבית/upstairs_parquet_chevron_oak.jpg',
+    swatchImg: './הדמיות_ריצוף_הבית/swatches/gut_1409.jpg',
+    desc: 'עץ אלון טבעי, חי ומזמין – הגוון האהוב ביותר כי הוא חמים במגע ובעין ולא כהה מדי.',
+    url: 'https://gutstein.co.il/product/tmls-honey-chevron/',
+    skuName: 'TMLS HONEY CHEVRON (60×120) ↗'
+  },
+  {
+    id: 'greige',
+    title: '3. אלון גרייז\'-טאופ מעושן (GREY / דמוי פרקט פישבון)',
+    short: '3. אלון גרייז\' מעושן',
+    dot: '#AEA599',
+    img: './הדמיות_ריצוף_הבית/up_color_greige_oak.jpg',
+    swatchImg: './הדמיות_ריצוף_הבית/swatches/gut_3365.jpg',
+    desc: 'מחבר בין עולם האפור-גרייז\' של קומת הקרקע למגע החם של עץ – מודרני בטירוף וללא שום כתמתמות.',
+    url: 'https://gutstein.co.il/product/%d7%a4%d7%a8%d7%a7%d7%98-%d7%a4%d7%99%d7%a9%d7%91%d7%95%d7%9f-%d7%91%d7%9e%d7%92%d7%95%d7%95%d7%9f-%d7%a6%d7%91%d7%a2%d7%99%d7%9d/',
+    skuName: 'דמוי פרקט פישבון (20×120) / GREY ↗'
+  },
+  {
+    id: 'cognac',
+    title: '4. אלון ענבר-קוניאק חם (FUOCO / ערמון קלוי)',
+    short: '4. ענבר-קוניאק חם',
+    dot: '#A76D3C',
+    img: './הדמיות_ריצוף_הבית/up_color_amber_cognac.jpg',
+    swatchImg: './הדמיות_ריצוף_הבית/swatches/gut_2352.jpg',
+    desc: 'גוון עץ עשיר וחמים מאוד עם נוכחות של ערמונים קלויים – עמוק יותר מדבש, אבל חי ומאיר יותר מאגוז כהה.',
+    url: 'https://gutstein.co.il/product/nnt-fuoco/',
+    skuName: 'פרקט NNT FUOCO (60×120) ↗'
+  },
+  {
+    id: 'walnut',
+    title: '5. אגוז מעושן עמוק (NUT – מתכתב עם קורות התקרה!)',
+    short: '5. אגוז מעושן עמוק',
+    dot: '#6F5039',
+    img: './הדמיות_ריצוף_הבית/up_color_smoked_walnut.jpg',
+    swatchImg: './הדמיות_ריצוף_הבית/swatches/gut_1412.jpg',
+    desc: 'אגוז יוקרתי שמייצר שיחה ישירה עם קורות העץ הכהות שבתקרה המשופעת, בעוד הקירות הלבנים שומרים על אור וגובה.',
+    url: 'https://gutstein.co.il/product/tmls-nut-chevron/',
+    skuName: 'TMLS NUT CHEVRON (60×120) ↗'
+  },
+  {
+    id: 'bridge_v3',
+    title: '6. גשר זהב א\': משחק V3 בהיר+חם (Rondine 20×120) ⭐',
+    short: '6. גשר V3 דבש-אגוז',
+    dot: '#BA8F5E',
+    img: './הדמיות_ריצוף_הבית/up_bridge_v3_rondine_hb90.jpg',
+    swatchImg: './הדמיות_ריצוף_הבית/swatches/gut_3471.jpg',
+    desc: 'הפשרה המוארת ביותר: 70% אלון דבש-בהיר לורד + 30% נגיעות אגוז חם לנתנאל על פישבון 90° (20×120).',
+    url: 'https://gutstein.co.il/product/%d7%92%d7%a8%d7%a0%d7%99%d7%98-%d7%a4%d7%95%d7%a8%d7%a6%d7%9c%d7%9f-%d7%a4%d7%a8%d7%a7%d7%98-%d7%a4%d7%99%d7%a9%d7%91%d7%95%d7%9f-%d7%95%d7%a9%d7%91%d7%a8%d7%95%d7%9f-%d7%91%d7%9e%d7%92%d7%95%d7%95/',
+    skuName: 'Ceramica Rondine Timeless 20×120 ↗'
+  },
+  {
+    id: 'bridge_nocciola',
+    title: '7. גשר זהב ב\': אגוז-לוז מדיום (Izumi Nocciola 20×120)',
+    short: '7. גשר Nocciola מדיום',
+    dot: '#8E6B4B',
+    img: './הדמיות_ריצוף_הבית/up_bridge_nocciola_doublehb.jpg',
+    swatchImg: './הדמיות_ריצוף_הבית/swatches/gut_3365.jpg',
+    desc: 'מדיום-חם מאוזן 50/50 בין בהיר לכהה ללא כתמתמות, מוצג בסידור פישבון כפול (20×120).',
+    url: 'https://gutstein.co.il/product/%d7%a4%d7%a8%d7%a7%d7%98-%d7%a4%d7%99%d7%a9%d7%91%d7%95%d7%9f-%d7%91%d7%9e%d7%92%d7%95%d7%95%d7%9f-%d7%a6%d7%91%d7%a2%d7%99%d7%9d/',
+    skuName: 'Mirage Izumi Nocciola 20×120 ↗'
+  }
+];
+
+let currentLighting = 'day';
+let currentViewMode = 'grid';
+let activeLayoutIdx = 0;
+let activeColorIdx = 1;
+
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+  if (id === 'size') setTimeout(syncTopImgSize, 30);
+}
+
+function setLighting(mode) {
+  currentLighting = mode;
+  document.getElementById('btnLightingDay').classList.toggle('active', mode === 'day');
+  document.getElementById('btnLightingNight').classList.toggle('active', mode === 'night');
+  renderGroundCards();
+}
+
+function setViewMode(mode) {
+  currentViewMode = mode;
+  document.getElementById('btnModeGrid').classList.toggle('active', mode === 'grid');
+  document.getElementById('btnModeSplit').classList.toggle('active', mode === 'split');
+  document.getElementById('splitPickerBar').style.display = mode === 'split' ? 'flex' : 'none';
+  renderGroundCards();
+}
+
+function populateSplitPickers() {
+  const left = document.getElementById('splitLeftSel');
+  const right = document.getElementById('splitRightSel');
+  GROUND_OPTIONS.forEach((o, idx) => {
+    left.add(new Option(`אופציה ${o.num}: ${o.name}`, o.id, idx === 0, idx === 0));
+    right.add(new Option(`אופציה ${o.num}: ${o.name}`, o.id, idx === 1, idx === 1));
+  });
+}
+
+function renderGroundCards() {
+  const grid = document.getElementById('groundGrid');
+  let list = GROUND_OPTIONS;
+  if (currentViewMode === 'split') {
+    const lId = document.getElementById('splitLeftSel').value;
+    const rId = document.getElementById('splitRightSel').value;
+    list = [GROUND_OPTIONS.find(x => x.id === lId), GROUND_OPTIONS.find(x => x.id === rId)].filter(Boolean);
+  }
+  grid.innerHTML = list.map(o => {
+    const useNight = currentLighting === 'night' && o.hasNight;
+    const imgUrl = useNight ? o.nightImg : o.dayImg;
+    const lightLbl = useNight
+      ? '🌙 ערב 3000K + וילון • 120×120 מט-משי'
+      : (currentLighting === 'night' && !o.hasNight ? '☀️ חדר נעול אור יום (תצוגת צבע מדויקת)' : '☀️ חדר נעול אור יום • 100/120 מט-משי');
+    const cap = `אופציה ${o.num}: ${o.name} (${lightLbl})`;
+    return `
+      <div class="option-card ${o.recommended ? 'recommended' : ''}">
+        <div class="option-img-wrap" onclick="openModal('${imgUrl}', '${cap.replace(/'/g, "\\'")}')">
+          <img src="${imgUrl}" alt="${o.name}" />
+          <span class="img-badge ${useNight ? 'night' : 'day'}">${lightLbl}</span>
+          ${o.badge ? `<span class="rec-ribbon">${o.badge}</span>` : ''}
+        </div>
+        <div class="option-body">
+          <div class="option-title-row">
+            <h3><span class="swatch-dot" style="background:${o.swatch};"></span> אופציה ${o.num}: ${o.name}</h3>
+            <span class="pill ${o.tierClass}">${o.tierBadge}</span>
+          </div>
+          <p style="margin:0;font-size:0.9rem;color:#334155;">${o.why}${o.origDayImg ? ` <a href="#" onclick="event.preventDefault();openModal('${o.origDayImg}','אופציה 2 – הזווית המקורית שורד אהבה (גרייז\'-אבן טבעית)')" style="color:var(--sage);font-weight:700;">📸 לצפייה גם בזווית המקורית שורד אהבה ↗</a>` : ''}</p>
+          <div class="swatch-strip">
+            <img class="swatch-thumb" src="${o.swatchImg}" alt="תקריב אריח גוטשטיין" onclick="openModal('${o.swatchImg}', 'תקריב אריח גוטשטיין אמיתי: ${o.name.replace(/'/g, "\\'")}')" title="לחצו להגדלת צילום האריח האמיתי מגוטשטיין" />
+            <div class="sku-list">
+              <strong>דגמים תואמים בגוטשטיין (לחצו לאתר):</strong>
+              <ul>
+                ${o.skus.map(s => `<li><a href="${s.url}" target="_blank">${s.label} ↗</a></li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function selectLayout(idx) {
+  activeLayoutIdx = idx;
+  const item = LAYOUT_OPTIONS[idx];
+  document.getElementById('layoutStageImg').src = item.img;
+  document.getElementById('layoutStageBadge').textContent = item.title;
+  document.getElementById('layoutDetailBox').innerHTML = `
+    <strong>${item.title}</strong><br/>
+    <span>${item.desc}</span><br/>
+    <span style="display:inline-block;margin-top:6px;color:#0F766E;"><strong>בגוטשטיין:</strong> ${item.gutsteinNote}</span>`;
+  document.getElementById('layoutChoiceBtns').innerHTML = LAYOUT_OPTIONS.map((x, i) => `
+    <button class="choice-pill-btn ${i === idx ? 'active' : ''}" onclick="selectLayout(${i})">
+      <strong>${x.title}</strong>
+      <span class="pill ${i === 0 || i === 3 ? 'free' : 'note'}">${x.tag}</span>
+    </button>`).join('');
+  document.getElementById('layoutThumbStrip').innerHTML = LAYOUT_OPTIONS.map((x, i) => `
+    <div class="mini-thumb-card ${i === idx ? 'active' : ''}" onclick="selectLayout(${i})">
+      <img src="${x.img}" alt="${x.short}" />
+      <div class="mt-lbl">${x.short}</div>
+    </div>`).join('');
+}
+
+function selectColor(idx) {
+  activeColorIdx = idx;
+  const item = COLOR_OPTIONS[idx];
+  document.getElementById('colorStageImg').src = item.img;
+  document.getElementById('colorStageBadge').textContent = item.title;
+  document.getElementById('colorSwatchPanel').innerHTML = `
+    <img class="swatch-thumb" src="${item.swatchImg}" alt="${item.short}" onclick="openModal('${item.swatchImg}', 'צילום אריח גוטשטיין: ${item.title.replace(/'/g, "\\'")}')" />
+    <div class="sku-list">
+      <strong>${item.title}</strong>
+      <div>${item.desc}</div>
+      <div style="margin-top:4px;"><a href="${item.url}" target="_blank">לצפייה בצבע באתר גוטשטיין: ${item.skuName}</a></div>
+    </div>`;
+  document.getElementById('colorChoiceBtns').innerHTML = COLOR_OPTIONS.map((x, i) => `
+    <button class="choice-pill-btn ${i === idx ? 'active' : ''}" onclick="selectColor(${i})">
+      <span><span class="swatch-dot" style="background:${x.dot};width:18px;height:18px;margin-left:6px;"></span><strong>${x.title}</strong></span>
+    </button>`).join('');
+  document.getElementById('colorThumbStrip').innerHTML = COLOR_OPTIONS.map((x, i) => `
+    <div class="mini-thumb-card ${i === idx ? 'active' : ''}" onclick="selectColor(${i})">
+      <img src="${x.img}" alt="${x.short}" />
+      <div class="mt-lbl"><span class="swatch-dot" style="background:${x.dot};width:14px;height:14px;margin-left:4px;"></span>${x.short}</div>
+    </div>`).join('');
+}
+
+function updateCompareSlider(val) {
+  const pct = Number(val);
+  document.getElementById('compareOverlay').style.width = pct + '%';
+  document.getElementById('compareHandle').style.left = pct + '%';
+  syncTopImgSize();
+}
+
+function setSliderPreset(val) {
+  document.getElementById('sizeRange').value = val;
+  updateCompareSlider(val);
+}
+
+function syncTopImgSize() {
+  const box = document.getElementById('compareBox');
+  const topImg = document.getElementById('compareTopImg');
+  if (box && topImg && box.clientWidth > 0) {
+    topImg.style.width = box.clientWidth + 'px';
+    topImg.style.height = box.clientHeight + 'px';
+  }
+}
+
+function recalc120() {
+  const tilePrice = Number(document.getElementById('tilePriceSlider').value);
+  const feeExVat = Number(document.getElementById('contractorFeeSlider').value);
+  document.getElementById('tilePriceVal').textContent = `₪${tilePrice} / מ"ר`;
+  document.getElementById('contractorFeeVal').textContent = feeExVat === 0 ? '₪0 (ללא תוספת!)' : `₪${feeExVat} / מ"ר (לפני מע"מ)`;
+
+  const creditIncVat = 70.80;
+  const netMatPerSqm = Math.max(0, tilePrice - creditIncVat);
+  const orderSqm = 108;
+  const netSqm = 91.8;
+  const matCost = Math.round(netMatPerSqm * orderSqm);
+  const workCost = Math.round(feeExVat * 1.18 * netSqm);
+  const totalCost = matCost + workCost;
+
+  document.getElementById('calcMatCost').textContent = '₪' + matCost.toLocaleString('he-IL');
+  document.getElementById('calcMatBreak').textContent = `₪${netMatPerSqm.toFixed(1)}/מ"ר נטו × 108 מ"ר`;
+  document.getElementById('calcTotalCost').textContent = '₪' + totalCost.toLocaleString('he-IL');
+  document.getElementById('calcWorkBreak').textContent = workCost === 0 ? 'ללא תוספת עבודה באופק!' : `כולל ~₪${workCost.toLocaleString('he-IL')} תוספת רצף`;
+}
+
+function openModal(src, cap) {
+  document.getElementById('modalImg').src = src;
+  document.getElementById('modalCap').textContent = cap;
+  document.getElementById('imgModal').classList.add('open');
+}
+function closeModal() {
+  document.getElementById('imgModal').classList.remove('open');
+}
+
+window.addEventListener('resize', syncTopImgSize);
+populateSplitPickers();
+renderGroundCards();
+selectLayout(0);
+selectColor(1);
+recalc120();
+setTimeout(syncTopImgSize, 120);
+</script>
+</body>
+</html>

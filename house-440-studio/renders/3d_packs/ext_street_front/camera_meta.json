@@ -1,0 +1,20 @@
+{
+  "id": "ext_street_front",
+  "title_he": "חוץ – חזית קדמית מהרחוב (נסיגת 46 ס\"מ מטבח, חניה וגג 30%)",
+  "group": "exterior",
+  "pos": [
+    -11.5,
+    4.5,
+    1.75
+  ],
+  "target": [
+    2.8,
+    6.0,
+    3.3
+  ],
+  "lens_mm": 24.0,
+  "shift_y": 0.04,
+  "sun_hour": 14.5,
+  "render_evening": false,
+  "matched_site_photo": "20261126_122233.jpg"
+}

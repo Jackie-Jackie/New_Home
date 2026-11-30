@@ -1,0 +1,20 @@
+{
+  "id": "gf_entry_stairwell",
+  "title_he": "קומת קרקע – מבט מהכניסה לבית, מדרגות והחלל המרכזי",
+  "group": "ground_floor",
+  "pos": [
+    6.4,
+    10.2,
+    1.52
+  ],
+  "target": [
+    4.6,
+    2.8,
+    1.5
+  ],
+  "lens_mm": 21.0,
+  "shift_y": 0.01,
+  "sun_hour": 11.5,
+  "render_evening": false,
+  "matched_site_photo": "20261126_113257.jpg"
+}

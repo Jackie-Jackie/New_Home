@@ -1,0 +1,20 @@
+{
+  "id": "ext_garden_patio_hero",
+  "title_he": "חוץ – מרפסת סלון קדמית, פרגולה, ויטרינה וחצר מערבית",
+  "group": "exterior",
+  "pos": [
+    -4.15,
+    -1.65,
+    1.6
+  ],
+  "target": [
+    2.4,
+    4.6,
+    2.4
+  ],
+  "lens_mm": 22.0,
+  "shift_y": 0.04,
+  "sun_hour": 16.5,
+  "render_evening": true,
+  "matched_site_photo": "20261126_121236.jpg"
+}

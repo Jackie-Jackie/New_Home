@@ -1,9 +1,56 @@
-# Deny everything by default (protects .env, private dashboards, design studios & raw files)
+# Deny everything by default (protects .env, private dashboard, tools & raw videos)
 /*
 
-# Allow ONLY anonymized GitHub Pages Control Center & redacted PDF plans/quotes
+# Allow anonymized GitHub Pages Control Center & redacted PDF plans/quotes
 !/.gitignore
 !/.nojekyll
 !/index.html
 !/public_docs/
 !/public_docs/**
+
+# Allow separate Design Portal & 5 Visual Studios
+!/design/
+!/design/index.html
+!/סטודיו_עיצוב_מטבח_בית_440.html
+!/סטודיו_כל_חדרי_הרחצה_גוטשטיין.html
+!/סטודיו_תלת_מימד_בית_440.html
+!/השוואת_העמדות_מטבח_ורד.html
+!/השוואת_ריצוף_ופלטת_הבית_440.html
+
+# Allow Flooring & Palette renders
+!/הדמיות_ריצוף_הבית/
+!/הדמיות_ריצוף_הבית/**
+
+# Allow House 440 Studio web bundles & renders only (exclude tools/, blender/, backups, viewer_src/)
+!/house-440-studio/
+/house-440-studio/*
+!/house-440-studio/viewer_bundles/
+!/house-440-studio/viewer_bundles/**
+!/house-440-studio/media_index/
+/house-440-studio/media_index/*
+!/house-440-studio/media_index/thumbs/
+!/house-440-studio/media_index/thumbs/**
+!/house-440-studio/renders/
+/house-440-studio/renders/*
+!/house-440-studio/renders/3d_packs/
+!/house-440-studio/renders/3d_packs/**
+!/house-440-studio/renders/ai_final/
+!/house-440-studio/renders/ai_final/**
+!/house-440-studio/renders/kitchen_studio/
+!/house-440-studio/renders/kitchen_studio/**
+!/house-440-studio/renders/vered_options/
+!/house-440-studio/renders/vered_options/**
+!/house-440-studio/renders/vered_styles/
+!/house-440-studio/renders/vered_styles/**
+
+# Allow ONLY the 6 specific site reference photos used by Before/After sliders
+!/תמונות/
+/תמונות/*
+!/תמונות/26.11.26/
+/תמונות/26.11.26/*
+!/תמונות/26.11.26/20261126_113030.jpg
+!/תמונות/26.11.26/20261126_113100.jpg
+!/תמונות/26.11.26/20261126_113111.jpg
+!/תמונות/26.11.26/20261126_120856.jpg
+!/תמונות/26.11.26/20261126_121236.jpg
+!/תמונות/26.11.26/20261126_122233.jpg

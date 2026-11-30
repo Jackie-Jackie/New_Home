@@ -1,0 +1,20 @@
+{
+  "id": "ext_side_facade_eaves",
+  "title_he": "חוץ – חצר מזרחית, קיר תמך 7 מ' + מעקה 1.1 מ', חלונות 50x80 וקרניז עץ",
+  "group": "exterior",
+  "pos": [
+    14.8,
+    13.6,
+    1.65
+  ],
+  "target": [
+    13.2,
+    4.5,
+    3.6
+  ],
+  "lens_mm": 18.0,
+  "shift_y": 0.08,
+  "sun_hour": 11.0,
+  "render_evening": false,
+  "matched_site_photo": "20261126_120856.jpg"
+}

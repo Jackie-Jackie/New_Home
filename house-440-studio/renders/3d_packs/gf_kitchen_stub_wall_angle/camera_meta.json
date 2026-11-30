@@ -1,0 +1,20 @@
+{
+  "id": "gf_kitchen_stub_wall_angle",
+  "title_he": "קומת קרקע – מבט מצפון-מערב המטבח על קיר הכנף (75 ס\"מ), מדרגות וסלון",
+  "group": "ground_floor",
+  "pos": [
+    1.15,
+    10.65,
+    1.48
+  ],
+  "target": [
+    5.4,
+    6.2,
+    1.4
+  ],
+  "lens_mm": 19.0,
+  "shift_y": 0.01,
+  "sun_hour": 12.5,
+  "render_evening": false,
+  "matched_site_photo": "20261126_113111.jpg"
+}

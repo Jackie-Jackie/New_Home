@@ -1,0 +1,20 @@
+{
+  "id": "ext_aerial_iso",
+  "title_he": "חוץ – מבט עילי איזומטרי של כל הבית, הגג והמגרש",
+  "group": "exterior",
+  "pos": [
+    -12.5,
+    -10.5,
+    13.5
+  ],
+  "target": [
+    6.0,
+    6.0,
+    2.4
+  ],
+  "lens_mm": 30.0,
+  "shift_y": 0.0,
+  "sun_hour": 14.0,
+  "render_evening": false,
+  "matched_site_photo": ""
+}

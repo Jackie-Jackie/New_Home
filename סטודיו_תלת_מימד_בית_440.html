@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>סטודיו תלת־מימד והדמיות AI – בית 440 קדומים</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --panel2: #162032;
+    --border: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #0ea5e9;
+    --teal: #14b8a6;
+    --amber: #f59e0b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  .topbar {
+    background: #0b1220;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand h1 { margin: 0; font-size: 1.15rem; color: #f8fafc; }
+  .brand p { margin: 2px 0 0; font-size: 0.8rem; color: var(--muted); }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tab-btn {
+    background: var(--panel);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 8px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    font-family: inherit;
+  }
+  .tab-btn.active {
+    background: linear-gradient(135deg, #0284c7, #0d9488);
+    color: #fff;
+    border-color: transparent;
+  }
+  .back-link {
+    color: #cbd5e1;
+    text-decoration: none;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+  }
+  .tab-panel { display: none; flex: 1; }
+  .tab-panel.active { display: flex; flex-direction: column; }
+
+  /* TAB 1: 3D Explorer */
+  .explorer-wrap {
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    flex: 1;
+    min-height: calc(100vh - 68px);
+  }
+  @media (max-width: 900px) { .explorer-wrap { grid-template-columns: 1fr; } }
+  .sidebar {
+    background: var(--panel2);
+    border-left: 1px solid var(--border);
+    padding: 14px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .sec-box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+  }
+  .sec-box h3 { margin: 0 0 8px; font-size: 0.9rem; color: #e2e8f0; }
+  .chk-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    margin: 6px 0;
+    cursor: pointer;
+  }
+  .cam-btn {
+    width: 100%;
+    text-align: right;
+    background: #0f172a;
+    color: #e2e8f0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 10px;
+    margin-bottom: 6px;
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-family: inherit;
+  }
+  .cam-btn:hover, .cam-btn.active { border-color: var(--accent); background: #172554; }
+  .action-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #0d9488, #0284c7);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.88rem;
+  }
+  .canvas-host { position: relative; background: #090e1a; min-height: 540px; }
+  #glCanvas { width: 100%; height: 100%; display: block; }
+  .hud-pill {
+    position: absolute;
+    bottom: 14px;
+    left: 14px;
+    background: rgba(15, 23, 42, 0.84);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    color: #cbd5e1;
+    pointer-events: none;
+  }
+
+  /* TAB 2: AI Gallery + Before/After Slider */
+  .gallery-wrap { padding: 18px 22px; max-width: 1440px; width: 100%; margin: 0 auto; }
+  .gal-cards {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  .gal-card {
+    min-width: 210px;
+    background: var(--panel);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .gal-card.active { border-color: var(--teal); }
+  .gal-card img { width: 100%; height: 112px; object-fit: cover; display: block; }
+  .gal-card .cap { padding: 7px 10px; font-size: 0.8rem; font-weight: 600; }
+  .compare-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .mode-btn {
+    background: var(--panel);
+    color: #e2e8f0;
+    border: 1px solid var(--border);
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.84rem;
+    font-family: inherit;
+  }
+  .mode-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+  .ba-stage {
+    position: relative;
+    width: 100%;
+    max-width: 1280px;
+    aspect-ratio: 16 / 9;
+    margin: 0 auto;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #020617;
+    user-select: none;
+  }
+  .ba-stage img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-orientation: from-image;
+  }
+  .ba-after-clip {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .ba-divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: #38bdf8;
+    box-shadow: 0 0 12px rgba(56,189,248,0.9);
+    cursor: ew-resize;
+    z-index: 5;
+  }
+  .ba-knob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #0284c7;
+    color: #fff;
+    border: 2px solid #fff;
+    border-radius: 999px;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+  .ba-badge {
+    position: absolute;
+    top: 12px;
+    z-index: 4;
+    background: rgba(15, 23, 42, 0.85);
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+  .ba-badge.right { right: 12px; }
+  .ba-badge.left { left: 12px; }
+
+  /* TAB 3: Site Archive & MEP X-Ray */
+  .xray-wrap { padding: 18px 22px; max-width: 1460px; width: 100%; margin: 0 auto; }
+  .xray-filters {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .xray-filters select, .xray-filters input[type="text"] {
+    background: #0f172a;
+    color: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 11px;
+    font-family: inherit;
+    font-size: 0.85rem;
+  }
+  .xray-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 12px;
+  }
+  .xray-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .xray-card img { width: 100%; height: 155px; object-fit: cover; display: block; background: #0b1220; }
+  .xray-card .meta { padding: 8px 10px; font-size: 0.78rem; }
+  .tag-mep {
+    display: inline-block;
+    background: rgba(245, 158, 11, 0.2);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-size: 0.72rem;
+    margin-bottom: 4px;
+  }
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.92);
+    z-index: 99;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 92vw; max-height: 78vh; border-radius: 10px; image-orientation: from-image; }
+  .lightbox .lb-info { margin-top: 12px; text-align: center; max-width: 800px; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <h1>🏠 סטודיו תלת־מימד והדמיות AI – מגרש 440, דגם רקפת (קדומים)</h1>
+    <p>תאום דיגיטלי פרמטרי + הדמיות נעולות גאומטריה + ארכיון רנטגן תשתיות (26.11.26)</p>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="tab3d">🧊 סייר תלת־מימד אינטראקטיבי</button>
+    <button class="tab-btn" data-tab="tabGal">✨ גלריית AI ולפני/אחרי</button>
+    <button class="tab-btn" data-tab="tabXray">⚡ רנטגן תשתיות ומיפוי 26.11.26</button>
+    <a class="back-link" href="./מרכז_שליטה_בית_בקדומים_440.html">↩ מרכז שליטה</a>
+  </div>
+</header>
+
+<section id="tab3d" class="tab-panel active">
+  <div class="explorer-wrap">
+    <aside class="sidebar">
+      <div class="sec-box">
+        <h3>שכבות המודל</h3>
+        <label class="chk-row"><input type="checkbox" checked data-layer="gf" /> קומת קרקע ושלד</label>
+        <label class="chk-row"><input type="checkbox" checked data-layer="f1" /> קומה א' ומרפסת</label>
+        <label class="chk-row"><input type="checkbox" checked data-layer="roof" /> גג משופע 30% וקורות אגוז</label>
+        <label class="chk-row"><input type="checkbox" checked data-layer="stage" /> מטבח, פינת אוכל וסלון</label>
+        <label class="chk-row"><input type="checkbox" checked data-layer="ext" /> חצר, פרגולות, חומה 7 מ' ורחוב</label>
+      </div>
+      <div class="sec-box">
+        <h3>איכות וביצועים</h3>
+        <select id="qualityMode" style="width:100%;background:#0f172a;color:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:6px 8px;font-family:inherit;font-size:0.83rem">
+          <option value="auto" selected>אוטומטי (מומלץ)</option>
+          <option value="high">איכות גבוהה (צללים חדים)</option>
+          <option value="fast">ביצועים מקסימליים (למחשבים חלשים)</option>
+        </select>
+        <label class="chk-row" style="margin-top:6px"><input type="checkbox" id="shadowToggle" checked /> צללי שמש</label>
+        <div id="perfBadge" style="font-size:0.75rem;color:var(--muted);margin-top:6px">טוען מודל...</div>
+      </div>
+      <div class="sec-box">
+        <h3>שעת שמש בקדומים: <span id="sunLbl">12:00</span></h3>
+        <input id="sunSlider" type="range" min="7" max="19" step="0.5" value="12" style="width:100%" />
+      </div>
+      <div class="sec-box">
+        <h3>זוויות מצלמה שמורות</h3>
+        <div id="presetList"></div>
+      </div>
+      <div class="sec-box">
+        <button id="copyCamBtn" class="action-btn">📋 העתק זווית להדמיית AI</button>
+        <div id="copyMsg" style="font-size:0.78rem;color:#34d399;margin-top:6px;min-height:18px"></div>
+      </div>
+    </aside>
+    <div class="canvas-host" id="canvasHost">
+      <canvas id="glCanvas"></canvas>
+      <div class="hud-pill">סיבוב: לחצן שמאלי | הזזה: לחצן ימני | זום: גלגלת | תנועה: WASD / חצים</div>
+    </div>
+  </div>
+</section>
+
+<section id="tabGal" class="tab-panel">
+  <div class="gallery-wrap">
+    <div class="gal-cards" id="galCards"></div>
+    <div class="compare-toolbar">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="mode-btn active" data-compare="3d">🧊 מודל 3D ↔ הדמיית AI</button>
+        <button class="mode-btn" data-compare="site">🏗️ צילום אתר 26.11.26 ↔ הדמיית AI</button>
+        <button class="mode-btn" data-compare="qa">📐 הצג לוח QA נעילת גאומטריה</button>
+      </div>
+      <div id="galTitle" style="font-weight:700;color:#e2e8f0"></div>
+    </div>
+    <div class="ba-stage" id="baStage">
+      <img id="baBeforeImg" alt="Before" />
+      <div class="ba-after-clip" id="baAfterClip">
+        <img id="baAfterImg" alt="After AI" />
+      </div>
+      <div class="ba-divider" id="baDivider"><div class="ba-knob">↔</div></div>
+      <div class="ba-badge right" id="baRightLbl">לפני</div>
+      <div class="ba-badge left" id="baLeftLbl">הדמיית AI</div>
+    </div>
+    <div id="qaBoardHost" style="display:none;max-width:1280px;margin:12px auto 0;text-align:center">
+      <img id="qaBoardImg" style="max-width:100%;border-radius:12px;border:1px solid var(--border)" />
+    </div>
+  </div>
+</section>
+
+<section id="tabXray" class="tab-panel">
+  <div class="xray-wrap">
+    <div class="xray-filters">
+      <span id="xrayStats" style="font-weight:700;color:#38bdf8"></span>
+      <select id="flFilter">
+        <option value="all">כל הקומות</option>
+        <option value="ground_floor">קומת קרקע</option>
+        <option value="floor_1">קומה א'</option>
+        <option value="stairwell">מדרגות</option>
+        <option value="exterior">חוץ וחצר</option>
+      </select>
+      <select id="rzFilter"><option value="all">כל החדרים והחזיתות</option></select>
+      <label class="chk-row" style="margin:0"><input type="checkbox" id="mepOnly" checked /> ⚡ רנטגן תשתיות בלבד</label>
+      <label class="chk-row" style="margin:0"><input type="checkbox" id="heroOnly" /> ⭐ תמונות דגל בלבד</label>
+      <input type="text" id="txtSearch" placeholder="חיפוש חופשי (צנרת, מטבח, מדרגות...)" style="min-width:220px" />
+    </div>
+    <div class="xray-grid" id="xrayGrid"></div>
+    <div style="text-align:center;margin-top:16px">
+      <button id="loadMoreBtn" class="mode-btn" style="display:none">טען עוד תמונות...</button>
+    </div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox">
+  <img id="lbImg" />
+  <div class="lb-info" id="lbInfo"></div>
+  <button class="mode-btn" style="margin-top:12px" onclick="document.getElementById('lightbox').classList.remove('open')">סגור ✕</button>
+</div>
+
+<script src="./house-440-studio/viewer_bundles/three_bundle.js"></script>
+<script src="./house-440-studio/viewer_bundles/house_440_glb_bundle.js"></script>
+<script src="./house-440-studio/viewer_bundles/viewer_data_bundle.js"></script>
+<script src="./house-440-studio/viewer_bundles/media_index_bundle.js"></script>
+<script>
+// Tabs
+window._h440Tab = 'tab3d';
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    const tabId = btn.dataset.tab;
+    window._h440Tab = tabId;
+    document.getElementById(tabId).classList.add('active');
+    if (tabId === 'tab3d') {
+      if (window._h440Resize) window._h440Resize();
+      if (window._h440OnShow3D) window._h440OnShow3D();
+    } else if (tabId === 'tabXray' && window._h440InitXrayOnce) {
+      window._h440InitXrayOnce();
+    }
+  });
+});
+
+// =========================================================
+// TAB 1: THREE.JS 3D DIGITAL TWIN (OPTIMIZED)
+// =========================================================
+(function init3D() {
+  const { THREE, OrbitControls, GLTFLoader, mergeGeometries } = window.H440_THREE;
+  const host = document.getElementById('canvasHost');
+  const canvas = document.getElementById('glCanvas');
+
+  // Pre-probe WebGL renderer string before initializing main renderer (disable MSAA on software GPUs)
+  let gpuStr = '';
+  try {
+    const probeCanvas = document.createElement('canvas');
+    const pgl = probeCanvas.getContext('webgl2') || probeCanvas.getContext('webgl');
+    if (pgl) {
+      const pdbg = pgl.getExtension('WEBGL_debug_renderer_info');
+      gpuStr = pdbg ? String(pgl.getParameter(pdbg.UNMASKED_RENDERER_WEBGL) || '') : String(pgl.getParameter(pgl.RENDERER) || '');
+      const lose = pgl.getExtension('WEBGL_lose_context');
+      if (lose) lose.loseContext();
+    }
+  } catch {}
+  const isSoftware = /swiftshader|llvmpipe|software|basic render/i.test(gpuStr);
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !isSoftware, powerPreference: 'high-performance', stencil: false });
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = isSoftware ? THREE.BasicShadowMap : THREE.PCFShadowMap;
+  renderer.shadowMap.autoUpdate = false;
+  renderer.toneMapping = isSoftware ? THREE.NoToneMapping : THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xdbeafe);
+  scene.fog = new THREE.Fog(0xdbeafe, 35, 110);
+
+  const camera = new THREE.PerspectiveCamera(48, 16/9, 0.05, 200);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.08;
+
+  const hemi = new THREE.HemisphereLight(0xfffbeb, 0x94a3b8, 0.85);
+  scene.add(hemi);
+  const sun = new THREE.DirectionalLight(0xfff7ed, 2.2);
+  sun.castShadow = true;
+  sun.target.position.set(6, 0, -6);
+  scene.add(sun.target);
+  sun.shadow.camera.left = -18;
+  sun.shadow.camera.right = 18;
+  sun.shadow.camera.top = 18;
+  sun.shadow.camera.bottom = -18;
+  sun.shadow.camera.near = 1;
+  sun.shadow.camera.far = 75;
+  sun.shadow.bias = -0.0006;
+  sun.shadow.normalBias = 0.03;
+  scene.add(sun);
+
+  const shadowToggleEl = document.getElementById('shadowToggle');
+  const opaqueMeshes = [];
+  let qualityMode = 'auto';
+  let isDragging = false;
+  let meshesBefore = 0;
+  let meshesAfter = 0;
+  let renderCount = 0;
+  let rafId = null;
+  let settleFrames = 0;
+  let pendingOnShow = false;
+  let lastTickTime = performance.now();
+
+  const _fwd = new THREE.Vector3();
+  const _right = new THREE.Vector3();
+  const _prevPos = new THREE.Vector3();
+  const _prevTarget = new THREE.Vector3();
+
+  function getTargetDpr(mode, dragging) {
+    if (mode === 'fast') {
+      return dragging ? 0.55 : 0.75;
+    }
+    if (mode === 'auto' && isSoftware) {
+      return dragging ? 0.55 : 0.8;
+    }
+    if (mode === 'high') {
+      return Math.min(window.devicePixelRatio || 1, 1.75);
+    }
+    return Math.min(window.devicePixelRatio || 1, 1.5);
+  }
+
+  function getShadowSize(mode) {
+    if (mode === 'high') return 2048;
+    if (mode === 'fast' || (mode === 'auto' && isSoftware)) return 512;
+    return 1024;
+  }
+
+  function updatePerfBadge() {
+    const el = document.getElementById('perfBadge');
+    if (!el) return;
+    const modeLabel = qualityMode === 'high' ? 'איכות גבוהה' : (qualityMode === 'fast' ? 'ביצועים מקסימליים' : (isSoftware ? 'אוטומטי (חיסכון CPU)' : 'אוטומטי (GPU)'));
+    el.textContent = `${meshesAfter || '...'} קבוצות רינדור (במקום ${meshesBefore || 523}) · ${modeLabel}`;
+  }
+
+  function requestRender(extraSettle = 0) {
+    settleFrames = Math.max(settleFrames, extraSettle);
+    if (window._h440Tab !== 'tab3d' || document.hidden) {
+      pendingOnShow = true;
+      return;
+    }
+    if (!rafId) {
+      lastTickTime = performance.now();
+      rafId = requestAnimationFrame(tick);
+    }
+  }
+
+  function markShadowDirty() {
+    if (renderer.shadowMap.enabled) {
+      renderer.shadowMap.needsUpdate = true;
+    }
+    requestRender(1);
+  }
+
+  function applyQuality(mode, updateShadow = true, fromUserSelect = false) {
+    qualityMode = mode;
+    const useFastShading = (mode === 'fast') || (mode === 'auto' && isSoftware);
+    if (fromUserSelect) {
+      shadowToggleEl.checked = (mode !== 'fast');
+    }
+    const shadowsOn = shadowToggleEl.checked;
+
+    renderer.setPixelRatio(getTargetDpr(qualityMode, isDragging));
+    const nextTone = useFastShading ? THREE.NoToneMapping : THREE.ACESFilmicToneMapping;
+    const nextShadowType = useFastShading ? THREE.BasicShadowMap : THREE.PCFShadowMap;
+    const shadowTypeChanged = renderer.shadowMap.type !== nextShadowType;
+    const shadowEnableChanged = renderer.shadowMap.enabled !== shadowsOn;
+
+    renderer.toneMapping = nextTone;
+    renderer.shadowMap.type = nextShadowType;
+    renderer.shadowMap.enabled = shadowsOn;
+    sun.castShadow = shadowsOn;
+
+    opaqueMeshes.forEach(item => {
+      const targetMat = useFastShading ? item.lambertMat : item.pbrMat;
+      if (item.mesh.material !== targetMat) {
+        item.mesh.material = targetMat;
+      }
+      if (shadowTypeChanged || shadowEnableChanged || fromUserSelect) {
+        targetMat.needsUpdate = true;
+      }
+    });
+
+    if (updateShadow) {
+      const sz = getShadowSize(qualityMode);
+      if (sun.shadow.mapSize.x !== sz || sun.shadow.mapSize.y !== sz) {
+        sun.shadow.mapSize.set(sz, sz);
+        if (sun.shadow.map) {
+          sun.shadow.map.dispose();
+          sun.shadow.map = null;
+        }
+      }
+      markShadowDirty();
+    } else {
+      requestRender(1);
+    }
+    updatePerfBadge();
+  }
+
+  function resize() {
+    const w = host.clientWidth || 1000, h = host.clientHeight || 640;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    requestRender(1);
+  }
+  window._h440Resize = resize;
+  window._h440OnShow3D = () => {
+    pendingOnShow = false;
+    requestRender(1);
+  };
+  window.addEventListener('resize', resize);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && pendingOnShow && window._h440Tab === 'tab3d') {
+      pendingOnShow = false;
+      requestRender(1);
+    }
+  });
+
+  function updateSunPosAndSky(hr) {
+    document.getElementById('sunLbl').textContent = `${String(Math.floor(hr)).padStart(2,'0')}:${hr%1?'30':'00'}`;
+    const elev = Math.max(10, 62 - Math.abs(hr - 12.5) * 9) * Math.PI / 180;
+    const azim = (90 + (hr - 8) * 18) * Math.PI / 180;
+    const r = 35;
+    sun.position.set(6 + r*Math.cos(elev)*Math.cos(azim), r*Math.sin(elev), -6 + r*Math.cos(elev)*Math.sin(azim));
+    const isEve = hr >= 17.5 || hr <= 7.5;
+    scene.background.setHex(isEve ? 0x1e293b : 0xdbeafe);
+    if (scene.fog) scene.fog.color.setHex(isEve ? 0x1e293b : 0xdbeafe);
+    sun.intensity = isEve ? 0.6 : 2.2;
+  }
+
+  let sunTimer = null;
+  let lastShadowTick = 0;
+  const sunSlider = document.getElementById('sunSlider');
+  sunSlider.addEventListener('input', e => {
+    updateSunPosAndSky(parseFloat(e.target.value));
+    const now = performance.now();
+    if (now - lastShadowTick > 60) {
+      lastShadowTick = now;
+      markShadowDirty();
+    } else {
+      requestRender(1);
+      clearTimeout(sunTimer);
+      sunTimer = setTimeout(() => { lastShadowTick = performance.now(); markShadowDirty(); }, 65);
+    }
+  });
+  sunSlider.addEventListener('change', e => {
+    clearTimeout(sunTimer);
+    updateSunPosAndSky(parseFloat(e.target.value));
+    markShadowDirty();
+  });
+
+  document.getElementById('qualityMode').addEventListener('change', e => {
+    applyQuality(e.target.value, true, true);
+  });
+
+  shadowToggleEl.addEventListener('change', () => {
+    const on = shadowToggleEl.checked;
+    renderer.shadowMap.enabled = on;
+    sun.castShadow = on;
+    opaqueMeshes.forEach(item => { item.mesh.material.needsUpdate = true; });
+    markShadowDirty();
+  });
+
+  controls.addEventListener('start', () => {
+    isDragging = true;
+    if (qualityMode === 'fast' || (qualityMode === 'auto' && isSoftware)) {
+      renderer.setPixelRatio(0.55);
+    }
+  });
+  controls.addEventListener('end', () => {
+    isDragging = false;
+    renderer.setPixelRatio(getTargetDpr(qualityMode, false));
+    requestRender(3);
+  });
+  controls.addEventListener('change', () => requestRender(2));
+
+  updateSunPosAndSky(12);
+  applyQuality('auto', true);
+  resize();
+
+  const b2t = (p) => new THREE.Vector3(p[0], p[2], -p[1]);
+  const t2b = (v) => [Number(v.x.toFixed(2)), Number((-v.z).toFixed(2)), Number(v.y.toFixed(2))];
+
+  function jumpCam(cam) {
+    camera.position.copy(b2t(cam.pos));
+    controls.target.copy(b2t(cam.target));
+    camera.fov = Math.round(2 * Math.atan(12 / (cam.lens_mm || 24)) * 180 / Math.PI) + 12;
+    camera.updateProjectionMatrix();
+    controls.update();
+    requestRender(4);
+  }
+
+  const cams = (window.H440_VIEWER_DATA && window.H440_VIEWER_DATA.cameras) || [];
+  const pList = document.getElementById('presetList');
+  cams.forEach((c, i) => {
+    const b = document.createElement('button');
+    b.className = 'cam-btn' + (i === 0 ? ' active' : '');
+    b.textContent = c.title_he || c.id;
+    b.onclick = () => {
+      document.querySelectorAll('.cam-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      jumpCam(c);
+    };
+    pList.appendChild(b);
+  });
+  if (cams[0]) jumpCam(cams[0]);
+
+  // Decode Base64 GLB & batch static meshes by (layer, material)
+  const binStr = atob(window.H440_GLB_B64);
+  const bytes = new Uint8Array(binStr.length);
+  for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+
+  const layerBuckets = { gf: [], f1: [], roof: [], stage: [], ext: [] };
+  function classifyLayer(nameLower) {
+    if (nameLower.startsWith('f1_') || nameLower.includes('f1_')) return 'f1';
+    if (nameLower.startsWith('roof_') || nameLower.startsWith('rafter_')) return 'roof';
+    if (nameLower.startsWith('kitchen_') || nameLower.startsWith('dining_') || nameLower.startsWith('living_') || nameLower.startsWith('sofa_') || nameLower.startsWith('barstool_') || nameLower.startsWith('sheer')) return 'stage';
+    if (nameLower.startsWith('lot_') || nameLower.startsWith('patio_') || nameLower.startsWith('pergola_') || nameLower.startsWith('retaining_') || nameLower.startsWith('street_') || nameLower.startsWith('driveway_') || nameLower.startsWith('entry_') || nameLower.startsWith('icosphere')) return 'ext';
+    return 'gf';
+  }
+
+  new GLTFLoader().parse(bytes.buffer, '', (gltf) => {
+    gltf.scene.updateMatrixWorld(true);
+    const matCache = new Map();
+    const groups = new Map();
+    const origMeshes = [];
+
+    function getOptimizedMat(origMat) {
+      if (!origMat) {
+        const pbr = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, side: THREE.FrontSide });
+        const fast = new THREE.MeshLambertMaterial({ color: 0xe2e8f0, side: THREE.FrontSide });
+        return { mat: pbr, lambertMat: fast, isTransparent: false };
+      }
+      if (matCache.has(origMat.uuid)) return matCache.get(origMat.uuid);
+      const mName = (origMat.name || '').toLowerCase();
+      const isSheer = mName.includes('sheer');
+      const isGlass = mName.includes('glass');
+      const hasTransmission = (origMat.transmission && origMat.transmission > 0) || origMat.transparent || isGlass || isSheer;
+      let res;
+      if (hasTransmission) {
+        const m = new THREE.MeshStandardMaterial({
+          name: origMat.name,
+          color: isSheer ? 0xf8fafc : 0xbae6fd,
+          opacity: isSheer ? 0.52 : 0.28,
+          transparent: true,
+          roughness: isSheer ? 0.9 : 0.08,
+          metalness: isSheer ? 0.0 : 0.1,
+          depthWrite: false,
+          side: THREE.DoubleSide,
+        });
+        res = { mat: m, lambertMat: m, isTransparent: true };
+      } else {
+        origMat.side = THREE.FrontSide;
+        origMat.needsUpdate = true;
+        const fast = new THREE.MeshLambertMaterial({
+          name: (origMat.name || 'mat') + '_fast',
+          color: origMat.color ? origMat.color.clone() : new THREE.Color(0xe2e8f0),
+          emissive: origMat.emissive ? origMat.emissive.clone() : new THREE.Color(0x000000),
+          emissiveIntensity: origMat.emissiveIntensity || 1,
+          side: THREE.FrontSide,
+        });
+        res = { mat: origMat, lambertMat: fast, isTransparent: false };
+      }
+      matCache.set(origMat.uuid, res);
+      return res;
+    }
+
+    gltf.scene.traverse(obj => {
+      if (!obj.isMesh || !obj.geometry) return;
+      meshesBefore++;
+      origMeshes.push(obj);
+      const layerKey = classifyLayer((obj.name || '').toLowerCase());
+      const origMat = Array.isArray(obj.material) ? obj.material[0] : obj.material;
+      const { mat, lambertMat, isTransparent } = getOptimizedMat(origMat);
+      const gKey = `${layerKey}::${mat.uuid}`;
+      if (!groups.has(gKey)) {
+        groups.set(gKey, { layerKey, mat, lambertMat, isTransparent, geoms: [], fallbackObjs: [] });
+      }
+      const entry = groups.get(gKey);
+      let g = obj.geometry.index ? obj.geometry.toNonIndexed() : obj.geometry.clone();
+      g.applyMatrix4(obj.matrixWorld);
+      if (!g.attributes.normal) g.computeVertexNormals();
+      for (const attr of Object.keys(g.attributes)) {
+        if (attr !== 'position' && attr !== 'normal') g.deleteAttribute(attr);
+      }
+      entry.geoms.push(g);
+      entry.fallbackObjs.push(obj);
+    });
+
+    const batchedGroup = new THREE.Group();
+    groups.forEach(entry => {
+      let merged = null;
+      try {
+        merged = mergeGeometries(entry.geoms, false);
+      } catch (e) {
+        merged = null;
+      }
+      if (merged) {
+        entry.geoms.forEach(g => g.dispose());
+        const m = new THREE.Mesh(merged, entry.mat);
+        m.castShadow = !entry.isTransparent;
+        m.receiveShadow = !entry.isTransparent;
+        m.matrixAutoUpdate = false;
+        m.updateMatrix();
+        batchedGroup.add(m);
+        layerBuckets[entry.layerKey].push(m);
+        if (!entry.isTransparent) opaqueMeshes.push({ mesh: m, pbrMat: entry.mat, lambertMat: entry.lambertMat });
+        meshesAfter++;
+      } else {
+        entry.geoms.forEach(g => g.dispose());
+        entry.fallbackObjs.forEach(o => {
+          const fm = new THREE.Mesh(o.geometry.clone(), entry.mat);
+          o.getWorldPosition(fm.position);
+          o.getWorldQuaternion(fm.quaternion);
+          o.getWorldScale(fm.scale);
+          fm.castShadow = !entry.isTransparent;
+          fm.receiveShadow = !entry.isTransparent;
+          fm.matrixAutoUpdate = false;
+          fm.updateMatrix();
+          batchedGroup.add(fm);
+          layerBuckets[entry.layerKey].push(fm);
+          if (!entry.isTransparent) opaqueMeshes.push({ mesh: fm, pbrMat: entry.mat, lambertMat: entry.lambertMat });
+          meshesAfter++;
+        });
+      }
+    });
+
+    origMeshes.forEach(o => { if (o.geometry) o.geometry.dispose(); });
+    scene.add(batchedGroup);
+    applyQuality(qualityMode, true, false);
+    requestRender(3);
+  });
+
+  document.querySelectorAll('[data-layer]').forEach(chk => {
+    chk.addEventListener('change', () => {
+      const arr = layerBuckets[chk.dataset.layer] || [];
+      arr.forEach(o => { o.visible = chk.checked; });
+      markShadowDirty();
+    });
+  });
+
+  // WASD movement (demand-driven)
+  const MOVE_KEYS = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']);
+  const keys = {};
+  let activeKeysCount = 0;
+
+  window.addEventListener('keydown', e => {
+    if (!MOVE_KEYS.has(e.code)) return;
+    if (!keys[e.code]) {
+      keys[e.code] = true;
+      activeKeysCount++;
+      requestRender(2);
+    }
+  });
+  window.addEventListener('keyup', e => {
+    if (!MOVE_KEYS.has(e.code)) return;
+    if (keys[e.code]) {
+      keys[e.code] = false;
+      activeKeysCount = Math.max(0, activeKeysCount - 1);
+    }
+  });
+  window.addEventListener('blur', () => {
+    Object.keys(keys).forEach(k => { keys[k] = false; });
+    activeKeysCount = 0;
+  });
+
+  function tick(now) {
+    rafId = null;
+    if (window._h440Tab !== 'tab3d' || document.hidden) {
+      pendingOnShow = true;
+      return;
+    }
+    const dt = Math.min((now - lastTickTime) / 1000, 0.05);
+    lastTickTime = now;
+
+    if (activeKeysCount > 0) {
+      const spd = Math.max(0.04, dt * 4.5);
+      camera.getWorldDirection(_fwd); _fwd.y = 0;
+      if (_fwd.lengthSq() > 1e-6) _fwd.normalize();
+      _right.crossVectors(_fwd, camera.up).normalize();
+      if (keys['KeyW'] || keys['ArrowUp']) { camera.position.addScaledVector(_fwd, spd); controls.target.addScaledVector(_fwd, spd); }
+      if (keys['KeyS'] || keys['ArrowDown']) { camera.position.addScaledVector(_fwd, -spd); controls.target.addScaledVector(_fwd, -spd); }
+      if (keys['KeyD'] || keys['ArrowRight']) { camera.position.addScaledVector(_right, spd); controls.target.addScaledVector(_right, spd); }
+      if (keys['KeyA'] || keys['ArrowLeft']) { camera.position.addScaledVector(_right, -spd); controls.target.addScaledVector(_right, -spd); }
+    }
+
+    _prevPos.copy(camera.position);
+    _prevTarget.copy(controls.target);
+    controls.update();
+    const moved = _prevPos.distanceToSquared(camera.position) > 1e-8 || _prevTarget.distanceToSquared(controls.target) > 1e-8;
+
+    renderer.render(scene, camera);
+    renderCount++;
+
+    if (activeKeysCount > 0 || moved || settleFrames > 0) {
+      if (settleFrames > 0) settleFrames--;
+      rafId = requestAnimationFrame(tick);
+    }
+  }
+
+  window._h440Perf = {
+    get meshesBefore() { return meshesBefore; },
+    get meshesAfter() { return meshesAfter; },
+    get drawCalls() { return renderer.info.render.calls; },
+    get triangles() { return renderer.info.render.triangles; },
+    get renderCount() { return renderCount; },
+    get isSoftware() { return isSoftware; },
+    isLoopActive: () => rafId !== null,
+    forceRender: () => { renderer.render(scene, camera); renderCount++; },
+  };
+
+  document.getElementById('copyCamBtn').onclick = async () => {
+    const payload = { pos: t2b(camera.position), target: t2b(controls.target), lens_mm: 24.0 };
+    const txt = JSON.stringify(payload);
+    try { await navigator.clipboard.writeText(txt); } catch {}
+    document.getElementById('copyMsg').textContent = 'הועתק: ' + txt;
+  };
+})();
+
+// =========================================================
+// TAB 2: AI GALLERY + BEFORE/AFTER SLIDER
+// =========================================================
+(function initGallery() {
+  const gal = (window.H440_VIEWER_DATA && window.H440_VIEWER_DATA.gallery) || [];
+  const cardsEl = document.getElementById('galCards');
+  const afterClipEl = document.getElementById('baAfterClip');
+  const dividerEl = document.getElementById('baDivider');
+  let curItem = gal[0];
+  let compareMode = '3d';
+  let splitPct = 50;
+  let sliderRaf = null;
+  let pendingPct = 50;
+
+  function applySliderPos(pct) {
+    splitPct = Math.max(2, Math.min(98, pct));
+    afterClipEl.style.clipPath = `inset(0 ${100 - splitPct}% 0 0)`;
+    dividerEl.style.left = `${splitPct}%`;
+  }
+
+  function updateSliderPos(pct) {
+    pendingPct = pct;
+    if (!sliderRaf) {
+      sliderRaf = requestAnimationFrame(() => {
+        sliderRaf = null;
+        applySliderPos(pendingPct);
+      });
+    }
+  }
+
+  function renderStage() {
+    if (!curItem) return;
+    document.getElementById('galTitle').textContent = curItem.title_he;
+    const baStage = document.getElementById('baStage');
+    const qaHost = document.getElementById('qaBoardHost');
+    if (compareMode === 'qa') {
+      baStage.style.display = 'none';
+      qaHost.style.display = 'block';
+      document.getElementById('qaBoardImg').src = curItem.qa_board_rel || curItem.ai_rel;
+      return;
+    }
+    baStage.style.display = 'block';
+    qaHost.style.display = 'none';
+    const useSite = (compareMode === 'site' && curItem.site_rel);
+    document.getElementById('baBeforeImg').src = useSite ? curItem.site_rel : curItem.model3d_rel;
+    document.getElementById('baAfterImg').src = curItem.ai_rel;
+    document.getElementById('baRightLbl').textContent = useSite ? 'צילום אתר 26.11.26' : 'מודל 3D Blender';
+    document.getElementById('baLeftLbl').textContent = 'הדמיית AI סופית';
+    applySliderPos(50);
+  }
+
+  gal.forEach((item, idx) => {
+    const c = document.createElement('div');
+    c.className = 'gal-card' + (idx === 0 ? ' active' : '');
+    c.innerHTML = `<img loading="lazy" decoding="async" src="${item.ai_rel}" /><div class="cap">${item.title_he}</div>`;
+    c.onclick = () => {
+      document.querySelectorAll('.gal-card').forEach(x => x.classList.remove('active'));
+      c.classList.add('active');
+      curItem = item;
+      renderStage();
+    };
+    cardsEl.appendChild(c);
+  });
+
+  document.querySelectorAll('[data-compare]').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('[data-compare]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      compareMode = btn.dataset.compare;
+      renderStage();
+    };
+  });
+
+  const stage = document.getElementById('baStage');
+  let dragging = false;
+  const move = (clientX) => {
+    const r = stage.getBoundingClientRect();
+    updateSliderPos(((clientX - r.left) / r.width) * 100);
+  };
+  stage.addEventListener('pointerdown', e => { dragging = true; move(e.clientX); });
+  window.addEventListener('pointermove', e => { if (dragging) move(e.clientX); });
+  window.addEventListener('pointerup', () => { dragging = false; });
+  renderStage();
+})();
+
+// =========================================================
+// TAB 3: SITE ARCHIVE & MEP X-RAY (LAZY INITIALIZATION)
+// =========================================================
+(function initXray() {
+  const mdata = window.H440_MEDIA_INDEX || { items: [], summary: {} };
+  const items = mdata.items || [];
+  const rzSel = document.getElementById('rzFilter');
+  const zones = [...new Set(items.map(i => i.rz))].sort();
+  zones.forEach(z => {
+    const o = document.createElement('option');
+    o.value = z; o.textContent = z;
+    rzSel.appendChild(o);
+  });
+
+  let limit = 60;
+  let initialized = false;
+  function renderGrid(resetLimit = true) {
+    if (resetLimit) limit = 60;
+    const fl = document.getElementById('flFilter').value;
+    const rz = rzSel.value;
+    const mepOnly = document.getElementById('mepOnly').checked;
+    const heroOnly = document.getElementById('heroOnly').checked;
+    const q = document.getElementById('txtSearch').value.trim().toLowerCase();
+
+    const filtered = items.filter(it => {
+      if (fl !== 'all' && it.fl !== fl) return false;
+      if (rz !== 'all' && it.rz !== rz) return false;
+      if (mepOnly && !it.mep) return false;
+      if (heroOnly && !it.hero) return false;
+      if (q && !(it.lbl + ' ' + it.mep_txt + ' ' + it.fn + ' ' + it.rz).toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    document.getElementById('xrayStats').textContent = `מציג ${Math.min(limit, filtered.length)} מתוך ${filtered.length} פריטים (סה"כ ${items.length} בארכיון 26.11.26)`;
+    const grid = document.getElementById('xrayGrid');
+    const frag = document.createDocumentFragment();
+    filtered.slice(0, limit).forEach(it => {
+      const card = document.createElement('div');
+      card.className = 'xray-card';
+      card.innerHTML = `<img loading="lazy" decoding="async" src="${it.thumb}" /><div class="meta">${it.mep ? '<span class="tag-mep">⚡ רנטגן תשתיות</span><br>' : ''}<strong dir="ltr">${it.fn}</strong><div style="color:#94a3b8;margin-top:2px">${it.lbl}</div>${it.mep_txt ? `<div style="color:#fcd34d;margin-top:3px">${it.mep_txt}</div>` : ''}</div>`;
+      card.onclick = () => {
+        document.getElementById('lbImg').src = it.full;
+        document.getElementById('lbInfo').innerHTML = `<strong dir="ltr">${it.fn}</strong> (${it.t}) — ${it.lbl}<br><span style="color:#fbbf24">${it.mep_txt}</span>`;
+        document.getElementById('lightbox').classList.add('open');
+      };
+      frag.appendChild(card);
+    });
+    grid.innerHTML = '';
+    grid.appendChild(frag);
+    const moreBtn = document.getElementById('loadMoreBtn');
+    moreBtn.style.display = filtered.length > limit ? 'inline-block' : 'none';
+  }
+
+  let searchTimer = null;
+  ['flFilter', 'rzFilter', 'mepOnly', 'heroOnly'].forEach(id => document.getElementById(id).addEventListener('change', () => renderGrid(true)));
+  document.getElementById('txtSearch').addEventListener('input', () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => renderGrid(true), 120);
+  });
+  document.getElementById('loadMoreBtn').onclick = () => { limit += 60; renderGrid(false); };
+  window._h440InitXrayOnce = () => {
+    if (!initialized) {
+      initialized = true;
+      renderGrid(true);
+    }
+  };
+})();
+</script>
+</body>
+</html>

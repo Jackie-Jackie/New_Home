@@ -1,0 +1,20 @@
+{
+  "id": "gf_living_to_kitchen_stairs",
+  "title_he": "קומת קרקע – סלון לכיוון מטבח, קיר הכנף, מדרגות ופינת אוכל",
+  "group": "ground_floor",
+  "pos": [
+    0.75,
+    1.25,
+    1.48
+  ],
+  "target": [
+    5.8,
+    6.6,
+    1.45
+  ],
+  "lens_mm": 19.0,
+  "shift_y": 0.02,
+  "sun_hour": 11.5,
+  "render_evening": true,
+  "matched_site_photo": "20261126_113030.jpg"
+}

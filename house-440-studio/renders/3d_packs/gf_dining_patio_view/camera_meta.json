@@ -1,0 +1,20 @@
+{
+  "id": "gf_dining_patio_view",
+  "title_he": "קומת קרקע – פינת אוכל, מחיצת עץ וחלל פתוח",
+  "group": "ground_floor",
+  "pos": [
+    10.65,
+    10.75,
+    1.5
+  ],
+  "target": [
+    2.8,
+    3.8,
+    1.35
+  ],
+  "lens_mm": 22.0,
+  "shift_y": 0.0,
+  "sun_hour": 12.0,
+  "render_evening": false,
+  "matched_site_photo": "20261126_113147.jpg"
+}
