@@ -1,0 +1,9 @@
+# Deny everything by default (protects .env, private dashboards, design studios & raw files)
+/*
+
+# Allow ONLY anonymized GitHub Pages Control Center & redacted PDF plans/quotes
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/public_docs/
+!/public_docs/**

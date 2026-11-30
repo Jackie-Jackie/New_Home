@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>מרכז שליטה – תכנון כלכלי, תקציב, תזרים ותוכניות ביצוע</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&family=Rubik:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAF8F5;
+    --card: #FFFFFF;
+    --border: #E7E2D8;
+    --text: #1E293B;
+    --muted: #64748B;
+    --sage: #0F766E;
+    --sage-soft: #ECFDF5;
+    --navy: #1E3A5F;
+    --navy-soft: #EFF6FF;
+    --amber: #B45309;
+    --amber-soft: #FFFBEB;
+    --rose: #991B1B;
+    --rose-soft: #FEF2F2;
+    --shadow: 0 4px 18px rgba(30, 58, 95, 0.06);
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Heebo', 'Segoe UI', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+  }
+  .topbar-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand h1 {
+    margin: 0;
+    font-family: 'Rubik', 'Heebo', sans-serif;
+    font-size: 1.28rem;
+    color: var(--navy);
+  }
+  .brand p {
+    margin: 2px 0 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .btn-primary, .btn-outline-sm {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+  }
+  .btn-primary {
+    background: var(--sage);
+    color: #fff;
+    padding: 9px 15px;
+    font-size: 0.9rem;
+  }
+  .btn-outline-sm {
+    background: #F8FAFC;
+    color: var(--navy);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    font-size: 0.82rem;
+  }
+  .nav-tabs {
+    max-width: 1320px;
+    margin: 16px auto 0;
+    padding: 0 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tab-btn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  .tab-btn:hover { color: var(--navy); border-color: #CBD5E1; }
+  .tab-btn.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+    box-shadow: var(--shadow);
+  }
+  .container {
+    max-width: 1320px;
+    margin: 18px auto 60px;
+    padding: 0 20px;
+  }
+  .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .calm-banner {
+    background: linear-gradient(135deg, #ECFDF5 0%, #F0F9FF 100%);
+    border: 1px solid #BCE3D8;
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .calm-banner h2 { margin: 0 0 4px; font-size: 1.12rem; color: var(--sage); }
+  .calm-banner p { margin: 0; color: #334155; font-size: 0.92rem; }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+  }
+  .kpi .lbl { font-size: 0.84rem; color: var(--muted); font-weight: 500; }
+  .kpi .val { font-family: 'Rubik', 'Heebo', sans-serif; font-size: 1.52rem; font-weight: 700; color: var(--navy); margin: 4px 0; }
+  .kpi .sub { font-size: 0.81rem; color: var(--muted); }
+  .kpi.sage .val { color: var(--sage); }
+  .kpi.amber .val { color: var(--amber); }
+  .kpi.rose .val { color: var(--rose); }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+  .card h2, .card h3 { margin-top: 0; color: var(--navy); }
+
+  .progress-track {
+    height: 14px;
+    background: #E2E8F0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 12px 0 8px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--sage), #14B8A6);
+    border-radius: 999px;
+  }
+  .split-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 18px;
+  }
+  .focus-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .focus-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: #FCFBF9;
+  }
+  .focus-num {
+    min-width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+  .focus-item.urgent { background: #FFF8F6; border-color: #FECACA; }
+  .focus-item.urgent .focus-num { background: var(--rose); }
+  .focus-item strong { display: block; color: var(--text); font-size: 0.95rem; }
+  .focus-item span { font-size: 0.85rem; color: #475569; }
+
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid #EFECE6; text-align: right; vertical-align: top; }
+  th { background: #F8FAFC; color: var(--navy); font-weight: 700; white-space: nowrap; }
+  tr:hover td { background: #FAF9F5; }
+  .mono { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .doc-name a { color: var(--navy); font-weight: 600; text-decoration: none; }
+  .doc-name a:hover { color: var(--sage); text-decoration: underline; }
+
+  .sim-box {
+    background: linear-gradient(135deg, #EFF6FF 0%, #ECFDF5 100%);
+    border: 1px solid #BFDBFE;
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .sim-slider { width: 100%; accent-color: var(--sage); margin: 10px 0; cursor: pointer; }
+  .sim-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .sim-stat { background: #fff; padding: 12px 14px; border-radius: 10px; border: 1px solid #DCE7F5; }
+  .sim-stat .s-lbl { font-size: 0.8rem; color: var(--muted); }
+  .sim-stat .s-val { font-size: 1.25rem; font-weight: 800; color: var(--navy); }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .filter-bar select, .filter-bar input {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-family: inherit;
+    font-size: 0.9rem;
+    background: #fff;
+  }
+  .toggle-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #F1F5F9;
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .phase-block { margin-bottom: 16px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .phase-hdr {
+    background: #F8FAFC;
+    padding: 12px 16px;
+    font-weight: 700;
+    color: var(--navy);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .task-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 11px 16px;
+    border-bottom: 1px solid #F1EFEA;
+    background: #fff;
+  }
+  .task-row:last-child { border-bottom: none; }
+  .task-row.done { background: #FAFCFB; color: var(--muted); }
+  .task-row.done .task-title { text-decoration: line-through; }
+  .task-row input[type="checkbox"] { width: 19px; height: 19px; margin-top: 3px; accent-color: var(--sage); cursor: pointer; }
+  .task-meta { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+  .doc-group-hdr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .doc-group-hdr h3 { margin: 0; font-size: 1.05rem; }
+  .doc-group-actions { display: flex; gap: 8px; align-items: center; }
+  .rights-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .right-card {
+    background: #FCFBF9;
+    border: 1px solid var(--border);
+    border-right: 4px solid var(--sage);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .right-card h4 { margin: 0 0 6px; color: var(--navy); }
+  .right-card p { margin: 0; font-size: 0.88rem; color: #334155; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <h1>🏡 מרכז שליטה – פרויקט בניית בית פרטי (דגם רקפת, 2 קומות)</h1>
+      <p>תכנון כלכלי, תזרים מזומנים, סימולטור מדד, לו"ז ותוכניות ביצוע · מעודכן לנובמבר 2026 (גרסת תצוגה ללא פרטים מזהים)</p>
+    </div>
+    <div>
+      <button class="btn-primary" onclick="switchTabById('docs')">📐 צפייה בתוכניות והצעות המחיר</button>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-tabs">
+  <button id="btn-overview" class="tab-btn active" onclick="switchTab('overview', this)">🧭 תמונת מצב ותזרים קרוב</button>
+  <button id="btn-finance" class="tab-btn" onclick="switchTab('finance', this)">💰 תשלומים, תקציב וסימולטור מדד</button>
+  <button id="btn-docs" class="tab-btn" onclick="switchTab('docs', this)">📐 תוכניות ביצוע והצעות מחיר</button>
+  <button id="btn-schedule" class="tab-btn" onclick="switchTab('schedule', this)">📅 לו"ז וצ'ק-ליסט פעולות</button>
+  <button id="btn-rights" class="tab-btn" onclick="switchTab('rights', this)">🛡️ הגנות חוזיות וזכאויות מפרט</button>
+</nav>
+
+<main class="container">
+
+  <!-- TAB 1: OVERVIEW -->
+  <section id="tab-overview" class="tab-panel active">
+    <div class="calm-banner">
+      <div>
+        <h2>תמונת מצב כוללת: הבית בשלב טיח, כל תוכניות המערכות והתת-רצפתי חתומות, ותכנון המימון מסודר!</h2>
+        <p>נחתמו הצעות בינוי (<strong>₪17,679</strong>), חשמל ואינסטלציה (<strong>₪44,275</strong>) וחימום תת-רצפתי מלא ל-2 קומות (<strong>₪66,402</strong>), לצד מערכת מיזוג VRF פרטית שחוסכת מעל <strong>₪30,000</strong>. התכנון התזרימי מפריד בצורה חכמה בין כספי משכנתא לקבלן לבין מימון נזיל/קה"ש לספקי הגמר.</p>
+      </div>
+      <span class="pill" style="background:#0F766E;color:#fff;font-size:0.86rem;padding:6px 14px;">שולם עד כה בפועל: ₪1,196,012</span>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="lbl">מחיר חוזה בסיס (כולל מע"מ)</div>
+        <div class="val">₪4,350,000</div>
+        <div class="sub">שולם: ₪1,165,000 (26.8%) | נותר: ₪3,185,000</div>
+      </div>
+      <div class="kpi sage">
+        <div class="lbl">עלות בית מלאה משוערת (ללא ריהוט)</div>
+        <div class="val">₪4,922,760</div>
+        <div class="sub">כולל תת-רצפתי מלא (66.4K), VRF+צנרת (49.2K), מטבח, קרמיקה ותאורה (40K)</div>
+      </div>
+      <div class="kpi amber">
+        <div class="lbl">שינויי דיירים חתומים לקבלן (נטו צפוי)</div>
+        <div class="val">₪123,688</div>
+        <div class="sub">₪128,357 ברוטו בניכוי זיכוי משטח חוץ שבוטל (-₪4,669)</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">עלות פרויקט כוללת (כולל ריהוט ₪190K)</div>
+        <div class="val">₪5,112,760</div>
+        <div class="sub">כולל רזרבת מדד שמרנית (₪35K) ומקררי בילד-אין</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h3 style="margin:0;">התקדמות תשלומי קרן החוזה לקבלן</h3>
+        <span class="pill" style="background:#DCFCE7;color:#166534;">שולם עד כה: ₪1,165,000 מתוך ₪4,350,000 (26.8%)</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:26.8%;"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:0.83rem;color:var(--muted);flex-wrap:wrap;gap:6px;">
+        <span>✅ ₪15K רצינות + ₪100K חתימה + ₪1.05M תשלום אוגוסט 2026</span>
+        <span>🕒 הבא בתור: ₪1,350,000 ב-26/07/2027 (גרייס מדד עד 26/03/2027)</span>
+        <span>🏡 סופי: ₪1,835,000 בטופס 4 / מסירה</span>
+      </div>
+    </div>
+
+    <div class="card" style="border-right:5px solid #B45309;background:linear-gradient(135deg,#FFFBEB 0%,#FFFFFF 100%);">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h3 style="margin:0;color:#92400E;">⚡ אסטרטגיית תזרים מזומנים קרובה (הפרדת מקורות מימון: משכנתא מול ספקי גמר)</h3>
+        <span class="pill" style="background:#FEF3C7;color:#92400E;">תכנון דצמבר 2026 – מרץ 2027</span>
+      </div>
+      <p style="font-size:0.9rem;color:#334155;margin:8px 0 12px;"><strong>עיקרון המפתח:</strong> כספי משכנתא בנקאית משולמים ישירות לחשבון הקבלן המבצע ואינם יכולים לעבור ישירות לספקי שדרוג חיצוניים (קרמיקה, מטבחים, מיזוג או תאורה). לכן שומרים את ההון הנזיל והלוואת גישור ע"ח קרן השתלמות לטובת הספקים, ופורסים את תשלומי השינויים מול הקבלן.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>מועד צפוי</th><th>יעד התשלום</th><th>סכום צפוי</th><th>משכנתא ישירה?</th><th>אסטרטגיית מימון מומלצת</th></tr></thead>
+          <tbody>
+            <tr><td><strong>שבוע נוכחי (תחילת דצמבר)</strong></td><td><strong>קבלן מיזוג VRF</strong> (תליית מאיידים וצנרת) + <strong>אגרת אדמת בניין</strong></td><td class="mono"><strong>₪14,728</strong></td><td>❌ לא (ספק פרטי)</td><td>תשלום מנזילות שוטפת עם שמירת כרית ביטחון נזילה</td></tr>
+            <tr><td><strong>הסדר פריסה מול הקבלן</strong></td><td><strong>שינויי דיירים חתומים</strong> (בינוי + חשמל/אינסטלציה + תת-רצפתי מלא)</td><td class="mono"><strong>~₪123,688</strong></td><td>✅ לחשבון קבלן</td><td>פריסה בצ'קים דחויים לינואר–מרץ לפי שלבי הביצוע / שילוב בפעימת משכנתא מוקדמת</td></tr>
+            <tr><td><strong>מחצית שנייה של דצמבר</strong></td><td><strong>ספק קרמיקה וסניטריה</strong> (שדרוג ריצוף כלל הבית ו-4 חדרי רחצה)</td><td class="mono"><strong>~₪50,000</strong></td><td>❌ לא (ספק ישיר)</td><td>תשלום בעת נעילת ההזמנה בפריסה ל-8–12 תשלומים ללא ריבית + גיבוי קה"ש</td></tr>
+            <tr><td><strong>דצמבר 2026 – ינואר 2027</strong></td><td><strong>חברת מטבחים</strong> (מקדמת 50% בעת הזמנה מתוך ~₪100K)</td><td class="mono"><strong>~₪50,000</strong></td><td>❌ לא (ספק ישיר)</td><td>הלוואת בלון/גרייס על חשבון קרן השתלמות (ריבית ~P-0.5% תוך שמירת פטור ממס רווחי הון)</td></tr>
+            <tr><td><strong>לפני סגירת גבס / טופס 4</strong></td><td><strong>תאורה שלב א' (טכנית חובה)</strong> + מעבה VRF</td><td class="mono"><strong>~₪31,000</strong></td><td>❌ לא (ספקים פרטיים)</td><td>פיצול רכש: הזמנת תאורה טכנית חובה בלבד (~₪22K) ודחיית הדקורטיבית (~₪18K) לכניסה</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="split-2">
+      <div class="card">
+        <h3>🔥 החלטות ביצוע ותכנון מרכזיות על השולחן</h3>
+        <ul class="focus-list">
+          <li class="focus-item urgent">
+            <div class="focus-num">1</div>
+            <div>
+              <strong>חימום תת-רצפתי מים ל-2 קומות (בשלב הטיח הנוכחי)</strong>
+              <span>הפרדת בקרה קומתית (קומת קרקע פתוחה מול קומה א' עם תקרת עץ משופעת גבוהה) באמצעות 2 תרמוסטטים קוויים, מעגל נפרד ומסומן לכל חדר בחנוכייה, ומיקום חנוכיית קומה א' בחדר הכביסה.</span>
+            </div>
+          </li>
+          <li class="focus-item urgent">
+            <div class="focus-num">2</div>
+            <div>
+              <strong>בחירת ריצוף וכלים סניטריים (13/12/2026)</strong>
+              <span>בחירה אצל ספק יחיד לכל הבית: הכרעה בקומה א' (~70 מ"ר) בין גרניט פורצלן דמוי-פרקט בהנחה ישרה (עבודה ₪25+מע"מ/מ"ר) לבין הנחת פישבון (₪59+מע"מ/מ"ר + פחת מוגבר), לצד 4 חדרי הרחצה.</span>
+            </div>
+          </li>
+          <li class="focus-item">
+            <div class="focus-num">3</div>
+            <div>
+              <strong>סגירת תוכנית מטבח ופיתוח חוץ</strong>
+              <span>השלמת תוכנית מערכות למטבח (נישת מקררי קו-אפס 122×70 ואי מרכזי) והכרעה על יועץ אדריכלות נוף ופיתוח חוץ.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card" style="border-top:4px solid var(--navy);">
+        <h3>💡 תכנון תקציב התאורה (₪40,000) – חלוקה חכמה לשני שלבים</h3>
+        <p style="font-size:0.9rem;color:#475569;margin-top:0;">בבית פרטי של 2 קומות + חצר תאורה היא הוצאה מהותית. פיצול מראש מונע לחץ תזרימי מיותר לפני המסירה:</p>
+        <div style="display:grid;gap:12px;">
+          <div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:12px;padding:12px 14px;">
+            <span class="pill" style="background:#1E3A5F;color:#fff;">שלב א' – תאורה טכנית והכנות חובה (~₪22,000)</span>
+            <p style="margin:6px 0 0;font-size:0.86rem;color:#1E293B;"><strong>חובה לתכנן ולהזמין לפני גבס / טופס 4:</strong> פרופילים שקועים/צמודים, ספוטים מוגני מים ל-4 מקלחות, תאורת מדרגות, גופי חוץ להיקף הבית (נדרש לטופס 4), ושנאי לד + פסים לפרט מסתור וילון בסלון/הורים ולמראות.</p>
+          </div>
+          <div style="background:#ECFDF5;border:1px solid #A7F3D0;border-radius:12px;padding:12px 14px;">
+            <span class="pill" style="background:#0F766E;color:#fff;">שלב ב' – תאורה דקורטיבית ותלויה (~₪18,000)</span>
+            <p style="margin:6px 0 0;font-size:0.86rem;color:#1E293B;"><strong>ניתן לדחות ולפרוס סמוך לכניסה או אחריה:</strong> גוף מרכזי תלוי בסלון/פינת אוכל, תלויים מעל האי במטבח, מנורות קריאה בחדר הורים וגופי עיצוב לחדרי הילדים.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: FINANCE & SIMULATOR -->
+  <section id="tab-finance" class="tab-panel">
+    <div class="card">
+      <h3>לוח תשלומים חוזי לקבלן (₪4,350,000 כולל מע"מ)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>#</th><th>אבן דרך חוזית</th><th>אחוז</th><th>סכום</th><th>מועד פירעון</th><th>חשיפה למדד</th><th>סטטוס</th><th>הערות</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>דמי רצינות</td><td class="mono">0.3%</td><td class="mono"><strong>₪15,000</strong></td><td>יולי 2026</td><td>0%</td><td><span class="pill" style="background:#DCFCE7;color:#166534;">שולם ✅</span></td><td>במעמד שריון העסקה</td></tr>
+            <tr><td>2</td><td>מעמד חתימת הסכם</td><td class="mono">2.3%</td><td class="mono"><strong>₪100,000</strong></td><td>27/07/2026</td><td>0%</td><td><span class="pill" style="background:#DCFCE7;color:#166534;">שולם ✅</span></td><td>שולם ותועד בחשבונית מס/קבלה</td></tr>
+            <tr><td>3</td><td>תשלום אוגוסט (#1)</td><td class="mono">24.1%</td><td class="mono"><strong>₪1,050,000</strong></td><td>08/2026</td><td>0%</td><td><span class="pill" style="background:#DCFCE7;color:#166534;">שולם ✅</span></td><td>שולם ותועד בחשבוניות מס/קבלה</td></tr>
+            <tr><td>4</td><td>תשלום דחוי (#2)</td><td class="mono">31.0%</td><td class="mono"><strong>₪1,350,000</strong></td><td><strong>26/07/2027</strong></td><td>50% (מעל מדד 03/27)</td><td><span class="pill" style="background:#DBEAFE;color:#1E40AF;">שיק דחוי</span></td><td>זכות הקדמה חד-צדדית בהתראת 7 ימים (סעיף 34)</td></tr>
+            <tr><td>5</td><td>יתרת התמורה – מסירה</td><td class="mono">42.2%</td><td class="mono"><strong>₪1,835,000</strong></td><td>טופס 4 / מסירה</td><td>50% (מעל מדד 03/27)</td><td><span class="pill" style="background:#F1F5F9;color:#475569;">עתידי</span></td><td>כולל פטור מ-₪50,000 הראשונים של הפרשי המדד</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card sim-box">
+      <h3>🧮 סימולטור הגנת מדד תשומות הבנייה (הגנה חוזית משולשת)</h3>
+      <p style="margin-top:0;font-size:0.9rem;color:#334155;">על יתרת ה-₪3,185,000 קיימת <strong>הגנה משולשת</strong>: (1) מדד הבסיס מוקפא עד <strong>26/03/2027</strong>, (2) רק <strong>50%</strong> מוצמד (₪1,592,500 לפי תיקון 9), ו-(3) <strong>פטור מלא מ-₪50,000 הראשונים</strong> של הפרשי ההצמדה! הזיזו את הסרגל לבדיקת תרחישים:</p>
+      <label for="indexSlider" style="font-weight:700;color:var(--navy);">שיעור עליית מדד מצטברת מ-26/03/2027 עד המסירה: <span id="sliderPct" style="color:var(--sage);font-size:1.15rem;">3.5%</span></label>
+      <input id="indexSlider" class="sim-slider" type="range" min="0" max="10" step="0.2" value="3.5" oninput="updateIndexSim(this.value)" />
+      <div class="sim-results">
+        <div class="sim-stat">
+          <div class="s-lbl">ללא הגנות חוזה (הצמדה מלאה)</div>
+          <div class="s-val" id="simRaw" style="color:#991B1B;">₪111,475</div>
+        </div>
+        <div class="sim-stat">
+          <div class="s-lbl">אחרי תיקון 9 (50% מהיתרה)</div>
+          <div class="s-val" id="simHalf">₪55,738</div>
+        </div>
+        <div class="sim-stat">
+          <div class="s-lbl">בניכוי פטור ₪50,000 (תשלום נטו!)</div>
+          <div class="s-val" id="simNet" style="color:#0F766E;">₪5,738</div>
+        </div>
+        <div class="sim-stat">
+          <div class="s-lbl">חיסכון מצטבר בזכות ההגנות</div>
+          <div class="s-val" id="simSaved" style="color:#1E3A5F;">₪105,738</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="filter-bar">
+        <h3 style="margin:0;">פירוט תקציב מלא: נלוות, שינויי דיירים, מיזוג, תאורה, גמר וריהוט</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <select id="catFilter" onchange="renderBudget()">
+            <option value="ALL">כל הקבוצות</option>
+            <option value="משפטי, מיסים ואגרות">משפטי, מיסים ואגרות</option>
+            <option value="שינויי דיירים (קבלן)">שינויי דיירים (קבלן)</option>
+            <option value="מיזוג אוויר">מיזוג אוויר</option>
+            <option value="גמר, מטבח, סניטריה, תאורה וחוץ">גמר, מטבח, סניטריה, תאורה וחוץ</option>
+            <option value='מדד ובלת"ם'>מדד ובלת"ם</option>
+            <option value="ריהוט ומכשירי חשמל">ריהוט ומכשירי חשמל</option>
+          </select>
+          <label class="toggle-wrap">
+            <input type="checkbox" id="includeFurniture" checked onchange="renderBudget()" />
+            כלול ריהוט ומקררים (₪190,000)
+          </label>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>קבוצה</th><th>סעיף</th><th>תקציב מעודכן</th><th>שולם בפועל</th><th>יתרה צפויה</th><th>סטטוס</th><th>הערות</th></tr></thead>
+          <tbody id="budgetBody"></tbody>
+          <tfoot id="budgetFoot"></tfoot>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: DOCS & PLANS -->
+  <section id="tab-docs" class="tab-panel">
+    <div class="calm-banner" style="background:linear-gradient(135deg,#EFF6FF 0%,#F8FAFC 100%);border-color:#BFDBFE;">
+      <div>
+        <h2 style="color:var(--navy);">📐 תוכניות ביצוע והצעות מחיר – פתיחה ישירה מכל מכשיר</h2>
+        <p>כל תוכניות הבינוי, החשמל, האינסטלציה, פיתוח החוץ והצעות המחיר לשינויי דיירים זמינות בלחיצה ישירה (ללא פרטים אישיים מזהים).</p>
+      </div>
+    </div>
+    
+    <div class="card doc-group">
+      <div class="doc-group-hdr">
+        <div><h3>01. תוכניות ביצוע מאושרות (לצפייה ישירה בנייד ובמחשב)</h3></div>
+        <div class="doc-group-actions">
+          <span class="pill" style="background:#DBEAFE;color:#1E40AF;">7 תוכניות ביצוע ופיתוח (גרסה נקייה מפרטים מזהים)</span>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>תוכנית / הצעה (לחיצה פותחת PDF)</th><th>תאריך</th><th>פירוט מרכזי</th><th>סטטוס</th></tr></thead>
+          <tbody>
+        <tr>
+          <td class="doc-name"><a href="./public_docs/plan_01_binui_ground.pdf" target="_blank" rel="noopener">תוכנית בינוי – קומת קרקע ↗</a></td>
+          <td class="mono">04/10/2026</td>
+          <td>חלוקת פנים קומת קרקע, מטבח, סלון, ממ"ד וחדר רחצה אורחים</td>
+          <td><span class="pill" style="background:#DBEAFE;color:#1E40AF;">חתום לביצוע ✅</span></td>
+        </tr>
+        <tr>
+          <td class="doc-name"><a href="./public_docs/plan_02_binui_floor1.pdf" target="_blank" rel="noopener">תוכנית בינוי – קומה א' ↗</a></td>
+          <td class="mono">06/10/2026</td>
+          <td>יחידת הורים (קיר 210 ס"מ), חדרי ילדים, אמבטיה וחדר כביסה</td>
+          <td><span class="pill" style="background:#DBEAFE;color:#1E40AF;">חתום לביצוע ✅</span></td>
+        </tr>
+        <tr>
+          <td class="doc-name"><a href="./public_docs/plan_03_elec_ground.pdf" target="_blank" rel="noopener">תוכנית חשמל ותקשורת – קומת קרקע ↗</a></td>
+          <td class="mono">18/11/2026</td>
+          <td>כולל הכנה לעמדת טעינה 50×4, רכזת מצלמות והפרדת שעון שבת</td>
+          <td><span class="pill" style="background:#DBEAFE;color:#1E40AF;">חתום עדכני ✅</span></td>
+        </tr>
+        <tr>
+          <td class="doc-name"><a href="./public_docs/plan_04_elec_floor1.pdf" target="_blank" rel="noopener">תוכנית חשמל ותקשורת – קומה א' ↗</a></td>
+          <td class="mono">17/11/2026</td>
+          <td>תאורה, שקעים, מאווררי תקרה, מדרגות והפרדת שעון שבת</td>
+          <td><span class="pill" style="background:#DBEAFE;color:#1E40AF;">חתום עדכני ✅</span></td>
+        </tr>
+        <tr>
+          <td class="doc-name"><a href="./public_docs/plan_05_plumb_ground.pdf" target="_blank" rel="noopener">תוכנית אינסטלציה – קומת קרקע ↗</a></td>
+          <td class="mono">21/10/2026</td>
+          <td>נקודות מים/ניקוז, הכנה למטבח חוץ, ברזי גן וניקוז שואב רובוטי</td>
+          <td><span class="pill" style="background:#DBEAFE;color:#1E40AF;">חתום לביצוע ✅</span></td>
+        </tr>
+        <tr>
+          <td class="doc-name"><a href="./public_docs/plan_06_plumb_floor1.pdf" target="_blank" rel="noopener">תוכנית אינסטלציה – קומה א' ↗</a></td>
+          <td class="mono">17/11/2026</td>
+          <td>ניאגרה משוקעת בקיר הורים, אינטרפוצים 3/4 דרך, כביסה וניקוז שואב</td>
+          <td><span class="pill" style="background:#DBEAFE;color:#1E40AF;">חתום עדכני ✅</span></td>
+        </tr>
+        <tr>
+          <td class="doc-name"><a href="./public_docs/plan_07_site_outdoor.pdf" target="_blank" rel="noopener">תוכנית פיתוח חוץ ומגרש ↗</a></td>
+          <td class="mono">15/10/2026</td>
+          <td>מפת גבהים, חניות, משטחים מרוצפים, שבילים וקירות תמך</td>
+          <td><span class="pill" style="background:#DBEAFE;color:#1E40AF;">תוכנית פעילה</span></td>
+        </tr></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card doc-group">
+      <div class="doc-group-hdr">
+        <div><h3>02. הצעות מחיר חתומות לשינויי דיירים (מחירון דקל)</h3></div>
+        <div class="doc-group-actions">
+          <span class="pill" style="background:#CCFBF1;color:#0F766E;">₪128,357 ברוטו חתום (₪123,688 נטו אחרי זיכוי משטח חוץ)</span>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>תוכנית / הצעה (לחיצה פותחת PDF)</th><th>תאריך</th><th>פירוט מרכזי</th><th>סטטוס</th></tr></thead>
+          <tbody>
+        <tr>
+          <td class="doc-name"><a href="./public_docs/quote_01_binui.pdf" target="_blank" rel="noopener">הצעת מחיר בינוי וקירות (חתומה) ↗</a></td>
+          <td class="mono">05/10/2026</td>
+          <td>₪17,679.49 כולל מע"מ – מחיצות בלוקים, נישות ודלת חלל מדרגות (לפני זיכוי משטח חוץ -₪4,669)</td>
+          <td><span class="pill" style="background:#CCFBF1;color:#0F766E;">חתום ✅</span></td>
+        </tr>
+        <tr>
+          <td class="doc-name"><a href="./public_docs/quote_02_elec_plumb.pdf" target="_blank" rel="noopener">הצעת מחיר חשמל, תקשורת, גז ואינסטלציה (חתומה) ↗</a></td>
+          <td class="mono">25/11/2026</td>
+          <td>₪44,275.25 כולל מע"מ – נקודות מים/כיורים, שקעים מוגני מים, תלת-פאזי, גז ושינויי מיקום</td>
+          <td><span class="pill" style="background:#CCFBF1;color:#0F766E;">חתום ✅</span></td>
+        </tr>
+        <tr>
+          <td class="doc-name"><a href="./public_docs/quote_03_underfloor.pdf" target="_blank" rel="noopener">הצעת מחיר חימום תת-רצפתי מים מלא ל-2 קומות (חתומה) ↗</a></td>
+          <td class="mono">26/11/2026</td>
+          <td>₪66,402.14 כולל מע"מ – מערכת מלאה + משאבת חום 16KW + מילוי שומשום דו-שלבי</td>
+          <td><span class="pill" style="background:#CCFBF1;color:#0F766E;">חתום ✅</span></td>
+        </tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: SCHEDULE & CHECKLIST -->
+  <section id="tab-schedule" class="tab-panel">
+    <div class="card">
+      <div class="filter-bar">
+        <div>
+          <h3 style="margin:0;">📅 לו"ז וצ'ק-ליסט פעולות לפי שלבים</h3>
+          <span id="taskCounter" style="font-size:0.86rem;color:var(--muted);"></span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-outline-sm" onclick="exportTasksCSV()">ייצוא CSV ⬇</button>
+        </div>
+      </div>
+      <div id="tasksContainer"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: RIGHTS -->
+  <section id="tab-rights" class="tab-panel">
+    <div class="card">
+      <h3>🛡️ עיקרי הזכויות וההגנות החוזיות שהושגו בנספח השינויים</h3>
+      <div class="rights-grid">
+        <div class="right-card">
+          <h4>הקדמת תשלומים חד-צדדית (סעיף 34)</h4>
+          <p>זכות מלאה להקדים כל תשלום או חלק ממנו בהודעה מראש של <strong>7 ימים בכתב</strong>, ללא צורך באישור הקבלן.</p>
+        </div>
+        <div class="right-card">
+          <h4>הגנה משולשת ממדד תשומות הבנייה</h4>
+          <p>מדד בסיס מוקפא עד <strong>26/03/2027</strong> (8 חודשי גרייס מלא), הצמדה ל-<strong>50%</strong> בלבד, ו<strong>פטור מ-₪50,000 הראשונים</strong> של הפרשי ההצמדה.</p>
+        </div>
+        <div class="right-card">
+          <h4>פטור מאגרות והוצאות משפטיות (חיסכון ₪23,666)</h4>
+          <p>הוצאות משפטיות לקבלן (₪5,800) + שכ"ט אגודה (₪4,500) + שדרוג תשתיות מועצה (₪13,366) גולמו במלואם במחיר החוזה.</p>
+        </div>
+        <div class="right-card">
+          <h4>הטבת שינויי דיירים ₪60,000</h4>
+          <p>מימנה במלואה את ליווי עיצוב הפנים ותיאום תוכניות שינויי הדיירים לאורך כל הפרויקט (ללא עלות מעצבת חיצונית נפרדת).</p>
+        </div>
+        <div class="right-card">
+          <h4>זכאויות מפרט טכני עשירות</h4>
+          <p><strong>6 מזגנים עיליים בחדרי השינה והממ"ד</strong>, מטבח תחתון ושיש עד 8 מ', ריצוף 60/120 או 100/100 (זיכוי ₪60/מ"ר), ארונות אמבטיה 100/80 ס"מ (זיכוי ₪800), אינטרפוצים 4 דרך (זיכוי ₪250).</p>
+        </div>
+        <div class="right-card">
+          <h4>בדק בית + פירוק רהיטים לתיקון</h4>
+          <p>זכות חוזית להביא חברת בדק בית לפרוטוקול המסירה ולחייב תיקון ממצאים; פירוק והרכבת נגרות לצורך תיקון ליקוי – על חשבון הקבלן.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+const BUDGET_ITEMS = [
+  {
+    "cat": "משפטי, מיסים ואגרות",
+    "name": "שכ\"ט עו\"ד מייצג (ייצוג הסכם בנייה)",
+    "amount": 8850,
+    "paid": 8850,
+    "status": "שולם",
+    "fur": false,
+    "note": "שולם במלואו (כולל נספח שינויים והגנות מדד)"
+  },
+  {
+    "cat": "משפטי, מיסים ואגרות",
+    "name": "אגרת אדמת בניין – תקופה 1 (יולי–אוקטובר 2026)",
+    "amount": 1642,
+    "paid": 1642,
+    "status": "שולם",
+    "fur": false,
+    "note": "שולם במלואו"
+  },
+  {
+    "cat": "משפטי, מיסים ואגרות",
+    "name": "אגרת אדמת בניין – דרישה נוכחית (נוב'–דצמ' 2026)",
+    "amount": 1047.6,
+    "paid": 0,
+    "status": "לתשלום השבוע",
+    "fur": false,
+    "note": "תשלום דו-חודשי שוטף"
+  },
+  {
+    "cat": "משפטי, מיסים ואגרות",
+    "name": "אגרת אדמת בניין – אומדן שוטף עד מסירה",
+    "amount": 8952.4,
+    "paid": 0,
+    "status": "אומדן",
+    "fur": false,
+    "note": "כ-₪1,048 דו-חודשי עד מסירה (משלים ל-₪10,000)"
+  },
+  {
+    "cat": "משפטי, מיסים ואגרות",
+    "name": "מס רכישה (דיווח שומה עצמית)",
+    "amount": 0,
+    "paid": 0,
+    "status": "לבדיקה",
+    "fur": false,
+    "note": "הוגש ₪0 – באימות מול עו\"ד מייצג"
+  },
+  {
+    "cat": "משפטי, מיסים ואגרות",
+    "name": "חברת בדק בית (לפרוטוקול מסירה)",
+    "amount": 3500,
+    "paid": 0,
+    "status": "אומדן",
+    "fur": false,
+    "note": "זכות חוזית מפורשת בנספח השינויים"
+  },
+  {
+    "cat": "משפטי, מיסים ואגרות",
+    "name": "ייעוץ משכנתאות, שמאות ועמלות הקמה",
+    "amount": 10000,
+    "paid": 0,
+    "status": "בתהליך",
+    "fur": false,
+    "note": "תכנון הקדמת מימון לקבלן ומסגרת אשראי לספקים"
+  },
+  {
+    "cat": "משפטי, מיסים ואגרות",
+    "name": "עיצוב פנים ותיאום שינויי דיירים (כוסה מהטבת חוזה 60K)",
+    "amount": 0,
+    "paid": 0,
+    "status": "כלול",
+    "fur": false,
+    "note": "שולם במלואו באמצעות הטבת ה-₪60,000 החוזית"
+  },
+  {
+    "cat": "שינויי דיירים (קבלן)",
+    "name": "בינוי וקירות – הצעה חתומה",
+    "amount": 17679.49,
+    "paid": 0,
+    "status": "חתום – לפריסה",
+    "fur": false,
+    "note": "מחיצות פנים, נישות ודלת מתחת למדרגות"
+  },
+  {
+    "cat": "שינויי דיירים (קבלן)",
+    "name": "חשמל ואינסטלציה – הצעה מעודכנת חתומה",
+    "amount": 44275.25,
+    "paid": 0,
+    "status": "חתום – לפריסה",
+    "fur": false,
+    "note": "לאחר קיזוז נקודות תאורה שבוטלו (-₪1,132.80)"
+  },
+  {
+    "cat": "שינויי דיירים (קבלן)",
+    "name": "חימום תת-רצפתי מים מלא ל-2 קומות + משאבת חום 16KW",
+    "amount": 66402.14,
+    "paid": 0,
+    "status": "חתום – לפריסה",
+    "fur": false,
+    "note": "מערכת מלאה כולל שומשום דו-שלבי (+60 ימי מסירה)"
+  },
+  {
+    "cat": "שינויי דיירים (קבלן)",
+    "name": "זיכוי צפוי – משטח ריצוף חוץ מעל שוחת ביוב שבוטל",
+    "amount": -4669.17,
+    "paid": 0,
+    "status": "זיכוי",
+    "fur": false,
+    "note": "₪3,956.92 + מע\"מ לקיזוז מהחשבון"
+  },
+  {
+    "cat": "שינויי דיירים (קבלן)",
+    "name": "תוספות פתוחות לסיכום: תרמוסטט קומה א', עבודת פרקט/פישבון ונק' מטבח",
+    "amount": 7000,
+    "paid": 0,
+    "status": "אומדן",
+    "fur": false,
+    "note": "חלון שקוף קבוע בק\"ק סוכם ללא תוספת! עבודת פישבון ₪59+מע\"מ/מ\"ר או ישר ₪25+מע\"מ/מ\"ר"
+  },
+  {
+    "cat": "מיזוג אוויר",
+    "name": "מערכת VRF קומת קרקע (4 מאיידים נסתרים + גבס) + צנרות ~60 מ'",
+    "amount": 49200,
+    "paid": 20520,
+    "status": "שולם חלקית",
+    "fur": false,
+    "note": "קבלן מיזוג פרטי (חיסכון של ₪30,429 מול הצעת קבלן של ₪79,629!) · השבוע ₪13,680 + המשך ₪15,000"
+  },
+  {
+    "cat": "מיזוג אוויר",
+    "name": "6 מזגנים עיליים בחדרי השינה + ממ\"ד",
+    "amount": 0,
+    "paid": 0,
+    "status": "כלול",
+    "fur": false,
+    "note": "כלול במפרט הטכני של הקבלן ללא תוספת"
+  },
+  {
+    "cat": "גמר, מטבח, סניטריה, תאורה וחוץ",
+    "name": "שדרוג מטבח + שיש + כיור (מעבר למפרט בסיסי)",
+    "amount": 100000,
+    "paid": 0,
+    "status": "אומדן",
+    "fur": false,
+    "note": "כ-50% מקדמה נדרשת בסמוך לסגירת ההזמנה"
+  },
+  {
+    "cat": "גמר, מטבח, סניטריה, תאורה וחוץ",
+    "name": "שדרוג ריצוף כלל הבית, חיפוי, כלים סניטריים וארונות רחצה",
+    "amount": 50000,
+    "paid": 0,
+    "status": "אומדן",
+    "fur": false,
+    "note": "בחירה מרוכזת בספק הקרמיקה (זיכוי ₪60/מ\"ר ו-₪800 לארון)"
+  },
+  {
+    "cat": "גמר, מטבח, סניטריה, תאורה וחוץ",
+    "name": "תאורה – שלב א' (טכנית וחובה לפני גבס/טופס 4)",
+    "amount": 22000,
+    "paid": 0,
+    "status": "לתכנון מוקדם!",
+    "fur": false,
+    "note": "פרופילים שקועים/צמודים, ספוטים מוגני מים, מדרגות, חוץ ושנאי לד למסתור וילון"
+  },
+  {
+    "cat": "גמר, מטבח, סניטריה, תאורה וחוץ",
+    "name": "תאורה – שלב ב' (דקורטיבית ותלויה)",
+    "amount": 18000,
+    "paid": 0,
+    "status": "אומדן",
+    "fur": false,
+    "note": "משלים לתקציב תאורה כולל של ₪40,000 – ניתן לרכוש ולפרוס סמוך/לאחר הכניסה"
+  },
+  {
+    "cat": "גמר, מטבח, סניטריה, תאורה וחוץ",
+    "name": "מקלחוני זכוכית בהתאמה אישית (4 חדרי רחצה)",
+    "amount": 20000,
+    "paid": 0,
+    "status": "אומדן",
+    "fur": false,
+    "note": "מדידה לאחר ריצוף ורובה"
+  },
+  {
+    "cat": "גמר, מטבח, סניטריה, תאורה וחוץ",
+    "name": "סורגים ורשתות",
+    "amount": 25000,
+    "paid": 0,
+    "status": "אומדן",
+    "fur": false,
+    "note": "לא כלול במפרט הקבלן"
+  },
+  {
+    "cat": "גמר, מטבח, סניטריה, תאורה וחוץ",
+    "name": "אדריכלות נוף ותכנון פיתוח חוץ",
+    "amount": 18880,
+    "paid": 0,
+    "status": "להחלטה",
+    "fur": false,
+    "note": "השוואה בין שתי הצעות מחיר (₪14,160–₪24,780)"
+  },
+  {
+    "cat": "גמר, מטבח, סניטריה, תאורה וחוץ",
+    "name": "ביצוע גינון, פרגולה, דשא ופיתוח חוץ משלים",
+    "amount": 70000,
+    "paid": 0,
+    "status": "אומדן",
+    "fur": false,
+    "note": "ניתן לדחות ולבצע בשלבים עד שנה לאחר הכניסה"
+  },
+  {
+    "cat": "מדד ובלת\"ם",
+    "name": "רזרבת הפרשי הצמדה למדד תשומות הבנייה (מעבר לפטור 50K)",
+    "amount": 35000,
+    "paid": 0,
+    "status": "אומדן",
+    "fur": false,
+    "note": "גרייס עד 26/03/2027 + הצמדה ל-50% בלבד + פטור מ-₪50,000 הראשונים"
+  },
+  {
+    "cat": "ריהוט ומכשירי חשמל",
+    "name": "ריהוט מלא לבית (חדרי ילדים, הורים, סלון, עבודה)",
+    "amount": 175000,
+    "paid": 0,
+    "status": "ריהוט",
+    "fur": true,
+    "note": "מופרד מעלויות הבנייה"
+  },
+  {
+    "cat": "ריהוט ומכשירי חשמל",
+    "name": "מקרר בילד-אין (2 יחידות קו-אפס 120 ס\"מ)",
+    "amount": 15000,
+    "paid": 0,
+    "status": "ריהוט",
+    "fur": true,
+    "note": "מותאם לנישת המטבח 122×70"
+  }
+];
+const DEFAULT_TASKS = [
+  {
+    "id": "p1",
+    "phase": "0. הושלם ✅",
+    "title": "חתימת הסכם שירותי בנייה + נספח שינויים (₪4.35M) וזכויות במגרש",
+    "who": "בעלי הבית + עו\"ד",
+    "due": "07–09/2026",
+    "done": true
+  },
+  {
+    "id": "p2",
+    "phase": "0. הושלם ✅",
+    "title": "תשלום 3 אבני הדרך הראשונות לקבלן (₪1,165,000 – 26.8%)",
+    "who": "בעלי הבית",
+    "due": "07–08/2026",
+    "done": true
+  },
+  {
+    "id": "p3",
+    "phase": "0. הושלם ✅",
+    "title": "חתימת תוכניות והצעות בינוי (₪17,679), חשמל/אינסטלציה (₪44,275) ותת-רצפתי מלא (₪66,402)",
+    "who": "בעלי הבית",
+    "due": "אוק'–נוב' 2026",
+    "done": true
+  },
+  {
+    "id": "p4",
+    "phase": "0. הושלם ✅",
+    "title": "סיור תשתיות בשטח לפני סגירת טיח + תשלום 60% שלב א' למיזוג VRF (₪20,520)",
+    "who": "בעלי הבית + קבלן מיזוג",
+    "due": "26/11/2026",
+    "done": true
+  },
+  {
+    "id": "p10",
+    "phase": "1א. דחוף לשלב הנוכחי (טיח, תזרים ומימון)",
+    "title": "הסדרת לוח תשלומים מדורג מול הקבלן על שינויי הדיירים החתומים (~₪123.7K נטו אחרי זיכוי משטח)",
+    "who": "בעלי הבית",
+    "due": "שבוע נוכחי",
+    "done": false
+  },
+  {
+    "id": "p11",
+    "phase": "1א. דחוף לשלב הנוכחי (טיח, תזרים ומימון)",
+    "title": "סגירה טכנית לתת-רצפתי באמצע הטיח: 2 תרמוסטטים קוויים להפרדת קומות ומיקום חנוכיית קומה א' בחדר כביסה",
+    "who": "בעלי הבית + מתקין תת-רצפתי",
+    "due": "מיידי – לפני סגירת טיח",
+    "done": false
+  },
+  {
+    "id": "p12",
+    "phase": "1א. דחוף לשלב הנוכחי (טיח, תזרים ומימון)",
+    "title": "פגישת תכנון משכנתא ומימון: הקדמת פעימה לקבלן + בחינת הלוואת בלון על קרן השתלמות (P-0.5%) למימון ספקים",
+    "who": "בעלי הבית + יועצת משכנתאות",
+    "due": "שבוע נוכחי",
+    "done": false
+  },
+  {
+    "id": "p13",
+    "phase": "1א. דחוף לשלב הנוכחי (טיח, תזרים ומימון)",
+    "title": "תליית 4 מאיידי VRF וצנרת בשטח + השלמת תשלום שלב א' (₪13,680) ואגרת אדמת בניין (₪1,048)",
+    "who": "קבלן מיזוג + בעלי הבית",
+    "due": "01–04/12/2026",
+    "done": false
+  },
+  {
+    "id": "p20",
+    "phase": "1ב. בחירות גמר ותכנון בדצמבר",
+    "title": "פגישת בחירה מרוכזת לקרמיקה וסניטריה (ריצוף כלל הבית, קומה א', מרפסות, 4 מקלחות וארונות)",
+    "who": "בעלי הבית + מעצבת",
+    "due": "13/12/2026",
+    "done": false
+  },
+  {
+    "id": "p21",
+    "phase": "1ב. בחירות גמר ותכנון בדצמבר",
+    "title": "הכרעה על ריצוף קומה א' (~70 מ\"ר): דמוי-פרקט ישר (עבודה ₪25+מע\"מ/מ\"ר) מול פישבון (₪59+מע\"מ/מ\"ר + פחת)",
+    "who": "בעלי הבית",
+    "due": "עד 10/12/2026",
+    "done": false
+  },
+  {
+    "id": "p22",
+    "phase": "1ב. בחירות גמר ותכנון בדצמבר",
+    "title": "סגירת תוכנית מטבח סופית (נישה 122×70, אי, שיש וכיור) והעברת תוכנית מערכות לביצוע",
+    "who": "בעלי הבית",
+    "due": "דצמבר 2026",
+    "done": false
+  },
+  {
+    "id": "p23",
+    "phase": "1ב. בחירות גמר ותכנון בדצמבר",
+    "title": "תכנון תאורה מוקדם וכתב כמויות: שלב א' טכני (~₪22K לפני גבס/טופס 4) מול שלב ב' דקורטיבי (~₪18K לכניסה)",
+    "who": "בעלי הבית + מעצבת",
+    "due": "דצמ' 26 – ינו' 27",
+    "done": false
+  },
+  {
+    "id": "p24",
+    "phase": "1ב. בחירות גמר ותכנון בדצמבר",
+    "title": "הכרעה על מתכנן פיתוח חוץ ואדריכלות נוף + תכנון הרחבת משטח מרוצף בחזית",
+    "who": "בעלי הבית",
+    "due": "דצמבר 2026",
+    "done": false
+  },
+  {
+    "id": "p30",
+    "phase": "2. שלב הגמר",
+    "title": "הזמנת גופי תאורה טכניים, שנאי לד למסתור וילון/מראות ותאורת חוץ + בחירת שיש מדרגות",
+    "who": "בעלי הבית",
+    "due": "לפני גבס וצבע",
+    "done": false
+  },
+  {
+    "id": "p31",
+    "phase": "2. שלב הגמר",
+    "title": "מדידה והזמנת מקלחוני זכוכית פרטיים + הזמנת מעבה ותריסי VRF (₪9,000 + ₪6,000 בגמר)",
+    "who": "בעלי הבית",
+    "due": "אחרי ריצוף / לקראת גמר",
+    "done": false
+  },
+  {
+    "id": "p40",
+    "phase": "3. לקראת מרץ–יולי 2027",
+    "title": "סיום גרייס מדד (26/03/2027) – בחינת הקדמת תשלום נוסף בהתראת 7 ימים (סעיף 34)",
+    "who": "בעלי הבית",
+    "due": "מרץ 2027",
+    "done": false
+  },
+  {
+    "id": "p41",
+    "phase": "3. לקראת מרץ–יולי 2027",
+    "title": "פירעון אבן דרך #4 בסך ₪1,350,000 (26/07/2027)",
+    "who": "בעלי הבית",
+    "due": "26/07/2027",
+    "done": false
+  },
+  {
+    "id": "p50",
+    "phase": "4. טופס 4 ומסירה",
+    "title": "בדיקת חברת בדק בית בפרוטוקול מסירה + תשלום יתרת חוזה (₪1,835,000) והתקנת גבס מיזוג ותאורה דקורטיבית",
+    "who": "בעלי הבית",
+    "due": "טופס 4 / מסירה",
+    "done": false
+  }
+];
+const STORAGE_KEY = "public_house_control_v1";
+
+function switchTab(id, btn) {
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("tab-" + id).classList.add("active");
+  btn.classList.add("active");
+}
+
+function switchTabById(id) {
+  switchTab(id, document.getElementById("btn-" + id));
+}
+
+function fmtNIS(n) {
+  const sign = n < 0 ? "-" : "";
+  return sign + "₪" + Math.round(Math.abs(n)).toLocaleString("he-IL");
+}
+
+function updateIndexSim(pctStr) {
+  const pct = parseFloat(pctStr) / 100.0;
+  document.getElementById("sliderPct").textContent = parseFloat(pctStr).toFixed(1) + "%";
+  const remaining = 3185000;
+  const raw = remaining * pct;
+  const half = (remaining * 0.5) * pct;
+  const net = Math.max(0, half - 50000);
+  const saved = raw - net;
+  document.getElementById("simRaw").textContent = fmtNIS(raw);
+  document.getElementById("simHalf").textContent = fmtNIS(half);
+  document.getElementById("simNet").textContent = fmtNIS(net);
+  document.getElementById("simSaved").textContent = fmtNIS(saved);
+}
+
+function statusBadge(st) {
+  const map = {
+    "שולם": "background:#DCFCE7;color:#166534;",
+    "לתשלום השבוע": "background:#FEE2E2;color:#991B1B;",
+    "חתום – לפריסה": "background:#DBEAFE;color:#1E40AF;",
+    "שולם חלקית": "background:#FEF9C3;color:#854D0E;",
+    "בתהליך": "background:#E0F2FE;color:#075985;",
+    "לתכנון מוקדם!": "background:#FCE7F3;color:#9D174D;",
+    "להחלטה": "background:#EDE9FE;color:#5B21B6;",
+    "זיכוי": "background:#D1FAE5;color:#065F46;",
+    "כלול": "background:#E0F2FE;color:#075985;",
+    "לבדיקה": "background:#FEE2E2;color:#991B1B;",
+    "אומדן": "background:#FEF3C7;color:#92400E;",
+    "ריהוט": "background:#F3E8FF;color:#6B21A8;"
+  };
+  return `<span class="pill" style="${map[st] || 'background:#F1F5F9;color:#475569;'}">${st}</span>`;
+}
+
+function renderBudget() {
+  const cat = document.getElementById("catFilter").value;
+  const incFur = document.getElementById("includeFurniture").checked;
+  const tbody = document.getElementById("budgetBody");
+  const tfoot = document.getElementById("budgetFoot");
+  let sumAmt = 0, sumPaid = 0, sumRem = 0;
+  const rows = BUDGET_ITEMS.filter(it => (cat === "ALL" || it.cat === cat) && (incFur || !it.fur));
+  tbody.innerHTML = rows.map(it => {
+    const rem = it.amount - it.paid;
+    sumAmt += it.amount; sumPaid += it.paid; sumRem += rem;
+    return `<tr>
+      <td>${it.cat}</td>
+      <td><strong>${it.name}</strong></td>
+      <td class="mono">${fmtNIS(it.amount)}</td>
+      <td class="mono">${fmtNIS(it.paid)}</td>
+      <td class="mono"><strong>${fmtNIS(rem)}</strong></td>
+      <td>${statusBadge(it.status)}</td>
+      <td style="font-size:0.84rem;color:#475569;">${it.note}</td>
+    </tr>`;
+  }).join("");
+
+  const contractTotal = cat === "ALL" ? 4350000 : 0;
+  const contractPaid = cat === "ALL" ? 1165000 : 0;
+  tfoot.innerHTML = `
+    <tr style="background:#F1F5F9;font-weight:700;">
+      <td colspan="2">סה"כ מסונן (נלוות ושדרוגים${incFur ? " + ריהוט" : " בלבד"})</td>
+      <td class="mono">${fmtNIS(sumAmt)}</td>
+      <td class="mono">${fmtNIS(sumPaid)}</td>
+      <td class="mono">${fmtNIS(sumRem)}</td>
+      <td colspan="2"></td>
+    </tr>
+    ${cat === "ALL" ? `<tr style="background:#ECFDF5;font-weight:800;color:#065F46;">
+      <td colspan="2">סה"כ פרויקט כולל חוזה קבלן (₪4,350,000)</td>
+      <td class="mono">${fmtNIS(contractTotal + sumAmt)}</td>
+      <td class="mono">${fmtNIS(contractPaid + sumPaid)}</td>
+      <td class="mono">${fmtNIS((contractTotal - contractPaid) + sumRem)}</td>
+      <td colspan="2">${incFur ? "כולל ריהוט ומקררים (₪190K)" : "עלות בנייה ושדרוגים נטו (ללא ריהוט)"}</td>
+    </tr>` : ""}`;
+}
+
+let tasks = DEFAULT_TASKS.map(t => ({ ...t }));
+
+function toggleTask(id) {
+  tasks = tasks.map(t => t.id === id ? { ...t, done: !t.done } : t);
+  renderTasks();
+}
+
+function renderTasks() {
+  const container = document.getElementById("tasksContainer");
+  const phases = [
+    "1א. דחוף לשלב הנוכחי (טיח, תזרים ומימון)",
+    "1ב. בחירות גמר ותכנון בדצמבר",
+    "2. שלב הגמר",
+    "3. לקראת מרץ–יולי 2027",
+    "4. טופס 4 ומסירה",
+    "0. הושלם ✅"
+  ];
+  const doneCount = tasks.filter(t => t.done).length;
+  document.getElementById("taskCounter").textContent = `הושלמו ${doneCount} מתוך ${tasks.length} משימות`;
+
+  container.innerHTML = phases.map(ph => {
+    const list = tasks.filter(t => t.phase === ph);
+    if (!list.length) return "";
+    const rows = list.map(t => `
+      <div class="task-row ${t.done ? 'done' : ''}">
+        <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask('${t.id}')" />
+        <div style="flex:1;">
+          <div class="task-title"><strong>${t.title}</strong></div>
+          <div class="task-meta">אחראי: ${t.who} | יעד: ${t.due}</div>
+        </div>
+      </div>`).join("");
+    return `<div class="phase-block">
+      <div class="phase-hdr"><span>${ph}</span><span class="pill" style="background:#E2E8F0;color:#334155;">${list.filter(x=>!x.done).length} פתוחות</span></div>
+      ${rows}
+    </div>`;
+  }).join("");
+}
+
+function exportTasksCSV() {
+  const lines = [["שלב", "משימה", "אחראי", "יעד", "בוצע"].join(",")];
+  tasks.forEach(t => {
+    const row = [t.phase, t.title, t.who, t.due, t.done ? "כן" : "לא"].map(v => `"${String(v).replace(/"/g,'""')}"`).join(",");
+    lines.push(row);
+  });
+  const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "project_checklist.csv";
+  a.click();
+}
+
+updateIndexSim(3.5);
+renderBudget();
+renderTasks();
+</script>
+</body>
+</html>
