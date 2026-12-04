@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>השראות ורד מהוואטסאפ + גלריית בתים אמיתיים · בית 440 קדומים</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --border: rgba(148,163,184,0.18);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #f59e0b;
+    --sky: #38bdf8;
+    --emerald: #34d399;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.52;
+  }
+  header {
+    padding: 18px 24px;
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: space-between;
+    align-items: center;
+  }
+  h1 { margin: 0 0 4px; font-size: 1.3rem; }
+  .sub { margin: 0; color: var(--muted); font-size: 0.87rem; }
+  .header-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .back-btn {
+    background: #0284c7;
+    color: #fff;
+    text-decoration: none;
+    padding: 9px 15px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.88rem;
+  }
+  .sync-pill {
+    background: rgba(15,23,42,0.75);
+    color: #cbd5e1;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+  .sync-pill.cloud-ok {
+    border-color: rgba(52,211,153,0.45);
+    color: #6ee7b7;
+  }
+  main { max-width: 1440px; margin: 0 auto; padding: 20px 22px 48px; }
+
+  .decisions-box {
+    background: linear-gradient(135deg, rgba(245,158,11,0.10), rgba(14,165,233,0.06));
+    border: 1px solid rgba(245,158,11,0.34);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+  }
+  .decisions-box h2 { margin: 0 0 8px; font-size: 1.02rem; color: #fcd34d; }
+  .decisions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 10px;
+    font-size: 0.84rem;
+  }
+  .dec-card {
+    background: rgba(15,23,42,0.68);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 13px;
+  }
+  .dec-card b { color: #fde68a; }
+
+  .sec-title {
+    font-size: 1.15rem;
+    margin: 24px 0 12px;
+    border-right: 4px solid var(--accent);
+    padding-right: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .sec-sub { font-size: 0.84rem; color: var(--muted); font-weight: 400; }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 12px 0 18px;
+    background: rgba(30,41,59,0.58);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 11px 14px;
+  }
+  .fbtn, .rbtn {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 7px 13px;
+    cursor: pointer;
+    font-size: 0.83rem;
+    transition: all .12s;
+  }
+  .fbtn:hover, .rbtn:hover { border-color: var(--sky); }
+  .fbtn.active, .rbtn.active {
+    background: var(--sky);
+    color: #082f49;
+    font-weight: 700;
+    border-color: var(--sky);
+  }
+  .fav-pill.active {
+    background: var(--accent) !important;
+    color: #1e293b !important;
+    border-color: var(--accent) !important;
+  }
+  .note-pill.active {
+    background: #fbbf24 !important;
+    color: #1e293b !important;
+    border-color: #fbbf24 !important;
+  }
+  .search-inp {
+    background: #0f172a;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 7px 14px;
+    min-width: 210px;
+    font-size: 0.84rem;
+  }
+  .copy-btn {
+    margin-right: auto;
+    background: linear-gradient(135deg, #0ea5e9, #0284c7);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-weight: 700;
+    font-size: 0.84rem;
+    cursor: pointer;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+    gap: 16px;
+  }
+  .item-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .item-card.is-fav {
+    border-color: rgba(245,158,11,0.78);
+    box-shadow: 0 0 0 1px rgba(245,158,11,0.28);
+  }
+  .item-card.has-note {
+    border-color: rgba(251,191,36,0.88);
+    box-shadow: 0 0 0 1px rgba(251,191,36,0.35);
+  }
+  .item-card.is-fav.has-note {
+    border-color: #fbbf24;
+    box-shadow: 0 0 0 2px rgba(251,191,36,0.4);
+  }
+
+  .thumb-box {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    background: #020617;
+    cursor: zoom-in;
+    overflow: hidden;
+  }
+  .thumb-box.real-ratio {
+    aspect-ratio: 4 / 3;
+  }
+  .thumb-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .25s;
+  }
+  .thumb-box:hover img { transform: scale(1.03); }
+
+  .no-thumb {
+    aspect-ratio: 4 / 3;
+    background: linear-gradient(135deg, #172554, #0f172a);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.84rem;
+    position: relative;
+  }
+
+  .badge-tr {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(15,23,42,0.88);
+    color: #fde68a;
+    border: 1px solid rgba(245,158,11,0.38);
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+  .badge-tl {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: rgba(2,6,23,0.84);
+    color: #7dd3fc;
+  }
+  .badge-tl.instagram { color: #f9a8d4; border: 1px solid rgba(236,72,153,0.35); }
+  .badge-tl.pinterest { color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
+  .badge-tl.whatsapp { color: #6ee7b7; border: 1px solid rgba(52,211,153,0.35); }
+
+  .badge-note-ind {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: rgba(245,158,11,0.95);
+    color: #0f172a;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .card-body {
+    padding: 13px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex: 1;
+  }
+  .card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  .card-title {
+    margin: 0;
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: #f8fafc;
+  }
+  .card-desc {
+    margin: 0;
+    font-size: 0.82rem;
+    color: #cbd5e1;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .real-why { margin: 0; font-size: 0.83rem; color: #e2e8f0; }
+  .real-tip {
+    margin: 0;
+    font-size: 0.79rem;
+    color: #a7f3d0;
+    background: rgba(16,185,129,0.09);
+    border: 1px solid rgba(52,211,153,0.22);
+    border-radius: 8px;
+    padding: 7px 10px;
+  }
+
+  .card-actions {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .act-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .fav-btn {
+    background: rgba(15,23,42,0.85);
+    color: #e2e8f0;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 0.81rem;
+    font-weight: 600;
+  }
+  .fav-btn.active {
+    background: rgba(245,158,11,0.2);
+    color: #fcd34d;
+    border-color: var(--accent);
+  }
+  .src-link {
+    font-size: 0.78rem;
+    color: var(--sky);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .src-link:hover { text-decoration: underline; }
+
+  .note-inp {
+    width: 100%;
+    background: #0f172a;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 0.81rem;
+    font-family: inherit;
+    resize: vertical;
+    min-height: 44px;
+  }
+  .note-inp:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .sec-divider {
+    margin-top: 42px;
+    padding-top: 22px;
+    border-top: 2px dashed var(--border);
+  }
+
+  .lb {
+    position: fixed;
+    inset: 0;
+    background: rgba(2,6,23,0.93);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 24px;
+    z-index: 99;
+  }
+  .lb.open { display: flex; }
+  .lb img { max-width: 92vw; max-height: 74vh; border-radius: 12px; object-fit: contain; }
+  .lb p { color: #e2e8f0; max-width: 780px; text-align: center; margin-top: 12px; font-size: 0.92rem; }
+  .lb a { color: var(--sky); font-size: 0.86rem; margin-top: 4px; font-weight: 600; }
+  .lb-close {
+    position: fixed;
+    top: 16px;
+    left: 20px;
+    background: #334155;
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0f172a;
+    color: #6ee7b7;
+    border: 1px solid rgba(52,211,153,0.5);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    z-index: 120;
+    display: none;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>📷 השראות ורד מהוואטסאפ + בתים מודרניים עם נגיעה כפרית</h1>
+    <p class="sub">46 ההשראות מהקבוצה (43 עם תמונות תצוגה מהפרויקטים) + 16 בתים מודרניים־כפריים · ⭐ והערות מסונכרנים בענן</p>
+  </div>
+  <div class="header-right">
+    <button type="button" class="sync-pill" id="cloudSyncBtn" title="רענון מועדפים והערות מהענן">☁️ בודק סנכרון...</button>
+  <a class="back-btn" href="../index.html">🛁 חזרה לסטודיו חדרי הרחצה</a>
+  </div>
+</header>
+
+<main>
+  <section class="decisions-box">
+    <h2>🧭 סמנו ⭐ וכתבו מה אהבתם בכל השראה — והכל נשמר אוטומטית בענן</h2>
+    <div class="decisions-grid">
+      <div class="dec-card">
+        <b>איך עובדים עם העמוד:</b><br>
+        פתחנו כאן את כל הסרטונים והתמונות שורד שלחה בקבוצת הוואטסאפ (38 מתוך 41 קישורי אינסטגרם ופינטרסט כבר כוללים תמונת תצוגה מלאה מהסרטון!). כתבו מתחת לתמונה מה בדיוק אהבתם (למשל <i>"הכיור", "גוון הפליז", "פמוטי הקיר"</i>).
+      </div>
+      <div class="dec-card">
+        <b>חדר כביסה (<code>lr_03</code>) — בהמתנה:</b><br>
+        לא שונה כלום במודל הכביסה — מחכים שורד ואתה תסגרו ביניכם אם להשאיר משטח קיפול H=100 או להגביה ל־60 ס"מ.
+      </div>
+      <div class="dec-card">
+        <b>נטילת ידיים + תאורה:</b><br>
+        כאן למטה יש גם את הכיוונים ל־<code>hw_01</code> (מראה מעוגלת וחום עץ) וגם פתרונות תאורה לצד מראה ללא תלויים.
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: Vered's WhatsApp Photos & Instagram/Pinterest Links -->
+  <h2 class="sec-title">
+    <span>📱 ההשראות שורד שלחה בקבוצת הוואטסאפ (46 פריטים: 5 תמונות + 41 קישורים ייחודיים)</span>
+    <span class="sec-sub" id="waCounter">מציג 46 מתוך 46</span>
+  </h2>
+
+  <div class="toolbar" id="waToolbar">
+    <button type="button" class="fbtn active" data-wacat="all">הכל (46)</button>
+    <button type="button" class="fbtn" data-wacat="bath">🛁 חדרי רחצה וכביסה</button>
+    <button type="button" class="fbtn" data-wacat="kitchen">🍳 מטבח ואחסון</button>
+    <button type="button" class="fbtn" data-wacat="general">✨ עיצוב ואווירה</button>
+    <button type="button" class="fbtn fav-pill" id="waOnlyFavsBtn">⭐ מועדפים (0)</button>
+    <button type="button" class="fbtn note-pill" id="waOnlyNotesBtn">📝 עם הערות (0)</button>
+    <input type="search" id="waSearchBox" class="search-inp" placeholder="חיפוש בשליחות של ורד (רוז גולד, מראה, אגוז...)" />
+    <button type="button" class="copy-btn" id="copySummaryBtn">📋 העתק סיכום כל הבחירות וההערות</button>
+  </div>
+
+  <section class="cards-grid" id="waGrid"></section>
+
+  <!-- SECTION 2: 16 Curated Modern with Soft Rustic Touch Real Bathrooms -->
+  <section class="sec-divider">
+    <h2 class="sec-title">
+      <span>🪵 עוד 16 בתים אמיתיים בסגנון מודרני עם נגיעה כפרית (Becki Owens · ללא AI)</span>
+      <span class="sec-sub" id="realCounter">מציג 16 מתוך 16</span>
+    </h2>
+
+    <div class="toolbar" id="realToolbar">
+      <button type="button" class="rbtn active" data-rcat="all">הכל (16)</button>
+      <button type="button" class="rbtn" data-rcat="master_warm">🪵 מודרני-כפרי להורים</button>
+      <button type="button" class="rbtn" data-rcat="modern_rustic_wink">✨ קריצה עיצובית מעודנת</button>
+      <button type="button" class="rbtn" data-rcat="kids_practical">🛁 אמבטיית ילדים בוגרת</button>
+      <button type="button" class="rbtn" data-rcat="lighting_sconces">💡 פמוטי קיר ותאורה (ללא תלויים)</button>
+      <button type="button" class="rbtn" data-rcat="hallway_powder">🌿 נטילת ידיים בחזית (hw_01)</button>
+      <button type="button" class="rbtn fav-pill" id="realOnlyFavsBtn">⭐ מועדפים</button>
+      <button type="button" class="rbtn note-pill" id="realOnlyNotesBtn">📝 עם הערות</button>
+      <input type="search" id="realSearchBox" class="search-inp" placeholder="חיפוש בבתים (אלון, פמוט, סף, פליז...)" />
+    </div>
+
+    <section class="cards-grid" id="realGrid"></section>
+  </section>
+</main>
+
+<div class="lb" id="lb" onclick="if(event.target===this)closeLb()">
+  <button class="lb-close" onclick="closeLb()">✕</button>
+  <img id="lbImg" src="" alt="" />
+  <p id="lbCap"></p>
+  <a id="lbLink" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">פתיחת הפוסט / הפרויקט במקור ↗</a>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const WA_ITEMS = [
+  {
+    "id": "wa_photo_01",
+    "numLabel": "תמונת וואטסאפ #01",
+    "platform": "whatsapp",
+    "cat": "bath",
+    "creator": "קבוצת הוואטסאפ (ורד)",
+    "title": "אריח אבן/טרוורטין מחורץ אנכית (Fluted)",
+    "caption": "אשמח לדעת אם יש לגוטשטיין אריחים מחורצים שאין בקטלוג באתר · פלטת אריח שמנת חמה מחורצת",
+    "thumb": "media/item_01.jpg",
+    "url": null
+  },
+  {
+    "id": "wa_photo_02",
+    "numLabel": "תמונת וואטסאפ #02",
+    "platform": "whatsapp",
+    "cat": "general",
+    "creator": "קבוצת הוואטסאפ (ורד)",
+    "title": "קיר פיסולי בשמנת חמה + מראה קשתית גבוהה מוארת",
+    "caption": "קיר פיסולי בשמנת חמה + מראה קשתית גבוהה עם הילת לד אחורית",
+    "thumb": "media/item_02.jpg",
+    "url": null
+  },
+  {
+    "id": "wa_photo_03",
+    "numLabel": "תמונת וואטסאפ #03",
+    "platform": "whatsapp",
+    "cat": "general",
+    "creator": "קבוצת הוואטסאפ (ורד)",
+    "title": "שמנת חמה, קשת מוארת, סרגלי עץ וברונזה-שמפניה",
+    "caption": "פלטת שמנת חמה, קשת מוארת, סרגלי עץ וגווני ברונזה-שמפניה",
+    "thumb": "media/item_03.jpg",
+    "url": null
+  },
+  {
+    "id": "wa_photo_04",
+    "numLabel": "תמונת וואטסאפ #04",
+    "platform": "whatsapp",
+    "cat": "bath",
+    "creator": "קבוצת הוואטסאפ (ורד)",
+    "title": "טרוורטין + נגיעת ברונזה + כיור מונח וארון אגוז מחורץ",
+    "caption": "את הסגנון של השיש והכיור פה אהבתי ממש · חדר רחצה שאהבה ורד",
+    "thumb": "media/item_04.jpg",
+    "url": null
+  },
+  {
+    "id": "wa_photo_05",
+    "numLabel": "תמונת וואטסאפ #05",
+    "platform": "whatsapp",
+    "cat": "bath",
+    "creator": "קבוצת הוואטסאפ (ורד)",
+    "title": "פלטת אבן-חול ורדרדה, טרקוטה/חימר, עץ וברזים כהים",
+    "caption": "מה אתם חושבים על פלטת צבעים כזו לחדר רחצה?",
+    "thumb": "media/item_05.jpg",
+    "url": null
+  },
+  {
+    "id": "wa_link_01",
+    "numLabel": "Instagram #01",
+    "platform": "instagram",
+    "cat": "kitchen",
+    "creator": "شركة هامور المملكه للمطابخ",
+    "title": "شركة هامور المملكه للمطابخ",
+    "caption": "#مطابخ #تصميم_مطابخ #مطابخ_حديثة #مطابخ_عصرية #مطابخ_الرياض\"\nwww.instagram.com\nhttps://www.instagram.com/reel/DeCJf84OZEW/?cnvx=MTNrMmZocnk3dHZyZg==\n23:20",
+    "fullCaption": "#مطابخ #تصميم_مطابخ #مطابخ_حديثة #مطابخ_عصرية #مطابخ_الرياض\"\nwww.instagram.com\nhttps://www.instagram.com/reel/DeCJf84OZEW/?cnvx=MTNrMmZocnk3dHZyZg==\n23:20",
+    "thumb": "media/wa_link_01.jpg",
+    "url": "https://www.instagram.com/reel/DeCJf84OZEW/?cnvx=MTNrMmZocnk3dHZyZg=="
+  },
+  {
+    "id": "wa_link_02",
+    "numLabel": "Pinterest #02",
+    "platform": "pinterest",
+    "cat": "bath",
+    "creator": "ורד · Pinterest",
+    "title": "ורד · Pinterest",
+    "caption": "Pinterest (ורד) · Vered\nДизайн интерьера видео\npin.it\nראו את הסרטון הזה...  https://pin.it/6z6f0Ghua\n20:02",
+    "fullCaption": "Pinterest (ורד) · Vered\nДизайн интерьера видео\npin.it\nראו את הסרטון הזה...  https://pin.it/6z6f0Ghua\n20:02",
+    "thumb": "media/wa_link_02.jpg",
+    "url": "https://pin.it/6z6f0Ghua"
+  },
+  {
+    "id": "wa_link_03",
+    "numLabel": "Pinterest #03",
+    "platform": "pinterest",
+    "cat": "bath",
+    "creator": "ורד · Pinterest",
+    "title": "ורד · Pinterest",
+    "caption": "Pinterest (ורד) · Vered\nSmall Space, Big Luxury!  Can you believe this stunning bathroom is only 207 × 117 cm?  From the elegant marble tiles and warm LED lighting to...",
+    "fullCaption": "Pinterest (ורד) · Vered\nSmall Space, Big Luxury!  Can you believe this stunning bathroom is only 207 × 117 cm?  From the elegant marble tiles and warm LED lighting to the gorgeous illuminated mirror, every detail creates a luxurious, spa-like atmosphere.  Proof that you don't need a huge space to create your dream bathroom!   Rate this bathroom design from 1–10!  Save this for your next bathroom makeover.  Follow for daily interior design inspiration! #BathroomDesign #SmallBathroomIdeas #LuxuryBathroo...\npin.it\nראו את הסרטון הזה...  https://pin.it/7dCPWn63b\n09:14",
+    "thumb": "media/wa_link_03.jpg",
+    "url": "https://pin.it/7dCPWn63b"
+  },
+  {
+    "id": "wa_link_04",
+    "numLabel": "Instagram #04",
+    "platform": "instagram",
+    "cat": "bath",
+    "creator": "הילה בן שאנן | Hila Ben Shanan | אדריכלות ועיצוב פנים",
+    "title": "הילה בן שאנן | Hila Ben Shanan | אדריכלות ועיצוב פנים",
+    "caption": "חדר רחצה יוקרתי מתחיל בתכנון מדויק של הפרטים הקטנים! זכוכית גלינה מעוצבת, פרזול בגוון רוז גולד ודלתות הנפתחות לשני הכיוונים. שילוב מושלם בין פרטיות, פונקציונליות ועיצו...",
+    "fullCaption": "חדר רחצה יוקרתי מתחיל בתכנון מדויק של הפרטים הקטנים! זכוכית גלינה מעוצבת, פרזול בגוון רוז גולד ודלתות הנפתחות לשני הכיוונים. שילוב מושלם בין פרטיות, פונקציונליות ועיצוב מרשים.  אבל הסוד האמיתי נמצא דווקא במה שלא רואים: התכנון המוקדם, החיזוקים הנסתרים והדיוק בכל פרט שמייצרים יחד תוצאה אסתטית והרמונית. כי בעיצוב פנים, היופי נמצא בפרטים הקטנים, והאיכות מתחילה בתכנון נכון.  הילה בן שאנן | תכנון ועיצוב פנים #הילהבןשאנן #עיצובפנים #עיצובחדרירחצה #חדררחצהיוקרתי #תכנוןועיצובפנים עיצוביוקרתי אדריכלותועיצוב עיצובבתים\"\nwww.instagram.com\nhttps://www.instagram.com/reel/DewrRf8sdfK/?vrfl=MnNkdGlmeGczcDV1\n13:13",
+    "thumb": "media/wa_link_04.jpg",
+    "url": "https://www.instagram.com/reel/DewrRf8sdfK/?vrfl=MnNkdGlmeGczcDV1"
+  },
+  {
+    "id": "wa_link_05",
+    "numLabel": "Instagram #05",
+    "platform": "instagram",
+    "cat": "bath",
+    "creator": "מרינה ישצ'נקו | מעצבת פנים wellness interior design",
+    "title": "מרינה ישצ'נקו | מעצבת פנים wellness interior design",
+    "caption": "לא תמיד חייבים להוסיף עוד ועוד שילובים וחומרים כדי שחדר הרחצה יהיה מעניין. לפעמים מה שמספיק זה אריח מדויק שהוא הבסיס ברצפה ובקירות ושאר ה\"תכשיטים\" אלו הם הברזים, הכלים...",
+    "fullCaption": "לא תמיד חייבים להוסיף עוד ועוד שילובים וחומרים כדי שחדר הרחצה יהיה מעניין. לפעמים מה שמספיק זה אריח מדויק שהוא הבסיס ברצפה ובקירות ושאר ה\"תכשיטים\" אלו הם הברזים, הכלים הסניטריים והאקססוריז. המראה שמתקבל הוא מראה של חדר אלגנטי, יוקרתי ושקט. עבודות זכוכית של @gavish_glass האלופים עבודות נגרות @jiniokgorodezky אקססוריז @floralis_homefashion קרמיקה @topolski_rezef #עיצובחדררחצה #עיצובביתפרטי #עיצובפניםוהוםסטיילנג #עיצובפניםחיפה\"\nwww.instagram.com\nhttps://www.instagram.com/reel/DfEukeuNB90/?xtok=NDI4aGx0MXYxamF3\n13:07",
+    "thumb": "media/wa_link_05.jpg",
+    "url": "https://www.instagram.com/reel/DfEukeuNB90/?xtok=NDI4aGx0MXYxamF3"
+  },
+  {
+    "id": "wa_link_06",
+    "numLabel": "Instagram #06",
+    "platform": "instagram",
+    "cat": "bath",
+    "creator": "אמה גניס עיצוב / שיפוצים/ דירות קבלן",
+    "title": "אמה גניס עיצוב / שיפוצים/ דירות קבלן",
+    "caption": "יש דברים קטנים בתכנון הבית שעושים הבדל גדול בחיי היומיום.  אחד מהם הוא תאורת לילה בחדר הרחצה ובדרך אליו. אור קטן, חמים ונמוך מאפשר להגיע לשירותים באמצע הלילה בלי להדלי...",
+    "fullCaption": "יש דברים קטנים בתכנון הבית שעושים הבדל גדול בחיי היומיום.  אחד מהם הוא תאורת לילה בחדר הרחצה ובדרך אליו. אור קטן, חמים ונמוך מאפשר להגיע לשירותים באמצע הלילה בלי להדליק תאורה חזקה ומסנוורת. זה אחד הפרטים שאני אוהבת לשלב בתכנון הבית – פשוט, פרקטי ומשפר את הנוחות של כולם.  שמרו את הפוסט לקראת התכנון או השיפוץ הבא שלכם. ולעוד טיפים בעיצוב הבית שלא מדברים עליהם מספיק – מוזמנים לעקוב! #עיצובפנים #תכנוןהבית #תאורה #עיצובחדרירחצה #טיפיםלעיצובהבית GEnesis\"\nwww.instagram.com\nhttps://www.instagram.com/p/De-IuKsCJxM/?img_index=6&vrfl=aGJ6N3Y4MzN3bmFv\n16:49",
+    "thumb": "media/wa_link_06.jpg",
+    "url": "https://www.instagram.com/p/De-IuKsCJxM/?img_index=6&vrfl=aGJ6N3Y4MzN3bmFv"
+  },
+  {
+    "id": "wa_link_07",
+    "numLabel": "Instagram #07",
+    "platform": "instagram",
+    "cat": "kitchen",
+    "creator": "לירון וייס כהן | מעצבת פנים",
+    "title": "לירון וייס כהן | מעצבת פנים",
+    "caption": "הלקוחות קיבלו דירת קבלן חדשה, מוכנה לכניסה. ובכל זאת, בחרו לשפץ אותה מהיסוד. אחת הסיבות המרכזיות היתה המטבח, שפשוט לא התאים לצרכים שלהם. משפחה עם 5 ילדים, עם המון מוצר...",
+    "fullCaption": "הלקוחות קיבלו דירת קבלן חדשה, מוכנה לכניסה. ובכל זאת, בחרו לשפץ אותה מהיסוד. אחת הסיבות המרכזיות היתה המטבח, שפשוט לא התאים לצרכים שלהם. משפחה עם 5 ילדים, עם המון מוצרי חשמל מעט מדי אחסון במטבח הקיים. בתכנון החדש החלטנו להחליף בין המיקומים של המטבח והסלון. אבל גם אחרי השינוי הגדול הזה, נשאר אתגר: איך מכניסים את כל מוצרי החשמל בלי שהמטבח ירגיש עמוס? בואו לראות איך פתרנו את זה  #מטבח #מטבחים #מעצבתפנים #עיצוב_פנים #מעצבתפניםבמרכז\"\nwww.instagram.com\nhttps://www.instagram.com/reel/DetGUugoEuQ/?vrfl=aTU5eTIxaW5mNHZs\n10:28",
+    "thumb": "media/wa_link_07.jpg",
+    "url": "https://www.instagram.com/reel/DetGUugoEuQ/?vrfl=aTU5eTIxaW5mNHZs"
+  },
+  {
+    "id": "wa_link_08",
+    "numLabel": "Instagram #08",
+    "platform": "instagram",
+    "cat": "kitchen",
+    "creator": "МЕБЕЛЬ НА ЗАКАЗ | ИРКУТСК",
+    "title": "МЕБЕЛЬ НА ЗАКАЗ | ИРКУТСК",
+    "caption": "Угловая кладовая - решение, которое стоит повторить. Такой шкаф — это тонна хранения, которая не «съедает» полезную площадь кухни, а наоборот, делает её максимально фу...",
+    "fullCaption": "Угловая кладовая - решение, которое стоит повторить. Такой шкаф — это тонна хранения, которая не «съедает» полезную площадь кухни, а наоборот, делает её максимально функциональной. ️Оставьте заявку на расчёт - создадим мебель, которая идеально подойдет вашему интерьеру: - в Директ @mebel_na_zakaz_sharm38 - по ссылке в шапке профиля - по телефону  8(902) 56 93 956 #мебельназаказ #кухняназаказ #угловойшкаф #эргономикакухни #кухнямечты мебельдлякухни скрытоехранение подсветкамебели дизайнкухни интерьеркухни мебельщик ручнаяработа\"\nwww.instagram.com\nhttps://www.instagram.com/reel/DeenSCERSt-/?psln=NDRzM2M3cGFia2xq\n10:15",
+    "thumb": "media/wa_link_08.jpg",
+    "url": "https://www.instagram.com/reel/DeenSCERSt-/?psln=NDRzM2M3cGFia2xq"
+  },
+  {
+    "id": "wa_link_09",
+    "numLabel": "Instagram #09",
+    "platform": "instagram",
+    "cat": "bath",
+    "creator": "נופר רוז | סטודיו לעיצוב ותכנון פנים",
+    "title": "נופר רוז | סטודיו לעיצוב ותכנון פנים",
+    "caption": "חדר רחצה, כביסה ואחסון בחדר אחד? בדירה הזו היו חדר רחצה צפוף וחדר שירות קטן לידו. שני חדרים קטנים, זה לצד זה. הגדלנו את חדר הרחצה הכללי על חשבון חדר השירות, הכביסה נכנ...",
+    "fullCaption": "חדר רחצה, כביסה ואחסון בחדר אחד? בדירה הזו היו חדר רחצה צפוף וחדר שירות קטן לידו. שני חדרים קטנים, זה לצד זה. הגדלנו את חדר הרחצה הכללי על חשבון חדר השירות, הכביסה נכנסה לתוך הנגרות בקצה החדר, ולאורך הקיר תכננו נגרות אחסון, כדי שלכל דבר יהיה מקום. לפני שיפוץ ולא בטוחה מאיפה להתחיל? כתבי לי ״תהליך״ בתגובות ואחזור אלייך  #עיצוב_פנים #חדר_רחצה #שיפוץ_דירה #באר_יעקב #נופרוז_סטודיו\"\nwww.instagram.com\nhttps://www.instagram.com/p/DfFRwipCKqj/?img_index=5&obrf=ZXB2d214NjRtNGNj\n11:16",
+    "thumb": "media/wa_link_09.jpg",
+    "url": "https://www.instagram.com/p/DfFRwipCKqj/?img_index=5&obrf=ZXB2d214NjRtNGNj"
+  },
+  {
+    "id": "wa_link_10",
+    "numLabel": "Instagram #10",
+    "platform": "instagram",
+    "cat": "kitchen",
+    "creator": "TMC İÇ MİMARLIK",
+    "title": "TMC İÇ MİMARLIK",
+    "caption": "Maltepe Selin Hanım’ın Mutfak Projesi Selin Hanım için Maltepe’de tasarladığımız mutfak projesinde, estetik görünümü günlük kullanım kolaylığıyla buluşturduk. Her deta...",
+    "fullCaption": "Maltepe Selin Hanım’ın Mutfak Projesi Selin Hanım için Maltepe’de tasarladığımız mutfak projesinde, estetik görünümü günlük kullanım kolaylığıyla buluşturduk. Her detayı mekâna ve ihtiyaçlara özel planladık.  Proje: Maltepe / İstanbul  Ofis: Ritim İstanbul, A6 Blok, 3. Kat, Daire 35  Üretim atölyesi: Pendik / Kaynarca  0540 252 42 53  info@tmcmimari.com  www.tmcmimari.com  Instagram: @tmc_mimarlik Tasarım, özel üretim ve uygulama için TMC İç Mimarlık ile iletişime geçebilirsiniz. #TMCİçMimarlık #MutfakTasarımı #Maltepe #ÖzelÜretimMobilya #İçMimarlık\"\nwww.instagram.com\nhttps://www.instagram.com/reel/DeE5zohIYZ4/?obrf=MWZ2cjN3cDBsZjBhOA==\n12:48",
+    "thumb": null,
+    "url": "https://www.instagram.com/reel/DeE5zohIYZ4/?obrf=MWZ2cjN3cDBsZjBhOA=="
+  },
+  {
+    "id": "wa_link_11",
+    "numLabel": "Instagram #11",
+    "platform": "instagram",
+    "cat": "bath",
+    "creator": "Limor Shlezinger | Interior Design",
+    "title": "Limor Shlezinger | Interior Design",
+    "caption": "קשה להאמין שפעם הייתה כאן אמבטיה ישנה…  חדר רחצה שעבר מהפך של ממש. האמבטיה הוחלפה במקלחון מרווח עם נישה מעוצבת, בשילוב חומרים וגוונים חמים שיוצרים מראה אלגנטי ומינימלי...",
+    "fullCaption": "קשה להאמין שפעם הייתה כאן אמבטיה ישנה…  חדר רחצה שעבר מהפך של ממש. האמבטיה הוחלפה במקלחון מרווח עם נישה מעוצבת, בשילוב חומרים וגוונים חמים שיוצרים מראה אלגנטי ומינימליסטי לימור שלזינגר | תכנון ועיצוב פנים #עיצובפנים #שיפוץחדררחצה #עיצובחדרירחצה #מעצבתפנים\"\nwww.instagram.com\nhttps://www.instagram.com/reel/DfCgdawINYA/?cplk=bmYyNHl0Z3pnc3Vy\n20:01",
+    "thumb": "media/wa_link_11.jpg",
+    "url": "https://www.instagram.com/reel/DfCgdawINYA/?cplk=bmYyNHl0Z3pnc3Vy"
+  },
+  {
+    "id": "wa_link_12",
+    "numLabel": "Instagram #12",
+    "platform": "instagram",
+    "cat": "kitchen",
+    "creator": "עדי לב",
+    "title": "עדי לב",
+    "caption": "כשתכנון מדויק פוגש את אורח החיים בבית במטבח הזה הכל נבחר מתוך חשיבה על למזער עומס בעיניים ומקסימום פרקטיקה ביום יום. כדי להימנע מייבוש כלים על השיש ולשמור על משטחים פנ...",
+    "fullCaption": "כשתכנון מדויק פוגש את אורח החיים בבית במטבח הזה הכל נבחר מתוך חשיבה על למזער עומס בעיניים ומקסימום פרקטיקה ביום יום. כדי להימנע מייבוש כלים על השיש ולשמור על משטחים פנויים, תכננתי שני מדיחי כלים נפרדים בשילוב כיור כפול בהתקנה תחתונה. נפרדנו מבר המים המסיבי שתפס מקום יקר, והחלפנו אותו במערכת מים תת כיורית מתקדמת. התקנו טוחן אשפה עוצמתי שמזרים את פסולת המזון ישר לביוב. במקום פח עומד שמפריע למעבר, תוכננה מגירת אשפה אינטגרלית נשלפת. הירקות קיבלו מקום ייעודי במגירה עם פתרון אוורור דרך הצוקל. לצד המזווה הסטנדרטי, הוספנו מזווה נגרר ייעודי לבקבוקים ושימורים. את הפינה ה״מתה״ של המטבח- נצלתי את מקום האחסון היקר שנותר ותכננתי פתיחה מצידו השני של המטבח הרווחנו את העומק לארון שבת הכולל מגירה למפות ברכונים פמוטים, ובארון שמתחת- מקום לפלטה מיחם ושאר מוצרי חשמל שלא בשימוש יום יומי. את משטח הפורצלן העמיד בפני חום וכתמים הארכתי עד לרצפה, ליצירת מראה אחיד, זורם ועוצר נשימה. תכנון פרקטי ויפה לא סותרים אחד את השניה ולא צריך להתפשר על אף אחד מהם #kitchen #kitchen #תכנוןמטבחפונקציונאלי #תכנוןמטבח @edi_chulikov מטבח מהחלומות\"\nwww.instagram.com\nhttps://www.instagram.com/reel/DfLAazCsRIg/?cplk=cmFrcG90enNwcmsz\n10:03",
+    "thumb": null,
+    "url": "https://www.instagram.com/reel/DfLAazCsRIg/?cplk=cmFrcG90enNwcmsz"
+  },
+  {
+    "id": "wa_link_13",
+    "numLabel": "Instagram #13",
+    "platform": "instagram",
+    "cat": "kitchen",
+    "creator": "CLOSETS Y COCINAS: DISEÑO E INSTALACIÓN",
+    "title": "CLOSETS Y COCINAS: DISEÑO E INSTALACIÓN",
+    "caption": "Tonos neutros, madera ranurada y una península para compartir. La iluminación resalta los detalles de esta cocina sin recargarla.  ¿Te gusta esta combinación para tu h...",
+    "fullCaption": "Tonos neutros, madera ranurada y una península para compartir. La iluminación resalta los detalles de esta cocina sin recargarla.  ¿Te gusta esta combinación para tu hogar? #CocinasIntegrales #CocinasConPeninsula #MueblesAMedida #DiseñoDeCocinas #Maderoom\"\nwww.instagram.com\nhttps://www.instagram.com/p/DfAqmhoDUUA/?mdxt=NzEyMTdiaGV1czYy\n07:50",
+    "thumb": "media/wa_link_13.jpg",
+    "url": "https://www.instagram.com/p/DfAqmhoDUUA/?mdxt=NzEyMTdiaGV1czYy"
+  },
+  {
+    "id": "wa_link_14",
+    "numLabel": "Instagram #14",
+    "platform": "instagram",
+    "cat": "kitchen",
+    "creator": "Eclectic Interiors",
+    "title": "Eclectic Interiors",
+    "caption": "Hidden worktops can be a game changer for keeping your kitchen feeling clean and clutter-free. With doors that can be closed on busy breakfast prep, the air fryer or e...",
+    "fullCaption": "Hidden worktops can be a game changer for keeping your kitchen feeling clean and clutter-free. With doors that can be closed on busy breakfast prep, the air fryer or everyday appliances, you can keep the main worktop clear and everything tucked neatly away. It’s a simple feature that helps create a calmer, more organised space that’s much easier to enjoy! Cabinetry - Bespoke Eclectic kitchen Worktop- Corcio Uffizi - @artemistone_ Interior design - @speakingofinteriors #kitchendesign #worktop #veinedworktop #whitekitchen #marbleworktop\"\nwww.instagram.com\nhttps://www.instagram.com/reel/DcmAdItt0wt/?xtok=MWk5dWd0bDh3cHVxcA==\n15:08",
+    "thumb": "media/wa_link_14.jpg",
+    "url": "https://www.instagram.com/reel/DcmAdItt0wt/?xtok=MWk5dWd0bDh3cHVxcA=="
+  },
+  {
+    "id": "wa_link_15",
+    "numLabel": "Instagram #15",
+    "platform": "instagram",
+    "cat": "kitchen",
+    "creator": "אפריל מזרחי | עיצוב פנים | מעצבת פנים",
+    "title": "אפריל מזרחי | עיצוב פנים | מעצבת פנים",
+    "caption": "יש טעויות במטבח שנראות קטנות בתכנית , אבל מרגישים אותן כל יום. פתחי מיזוג שלא משתלבים בנגרות, מרחק קטן מדי בין הכיור לכיריים, תאורה שלא באמת מאירה את משטח העבודה, ושקע...",
+    "fullCaption": "יש טעויות במטבח שנראות קטנות בתכנית , אבל מרגישים אותן כל יום. פתחי מיזוג שלא משתלבים בנגרות, מרחק קטן מדי בין הכיור לכיריים, תאורה שלא באמת מאירה את משטח העבודה, ושקעים שממוקמים שנראים לעין. אלה בדיוק הפרטים שאני סוגרת כבר בשלב התכנון כי מטבח יפה זה לא מספיק. הוא צריך להיות מתוכנן נכון, עד הפרט האחרון. שמרו את הסרטון לפני שאתם מתכננים את המטבח שלכם \"\nwww.instagram.com\nhttps://www.instagram.com/reel/DeHgxn7KXjw/?exln=MTc3amU5cGo1cWs1NQ==\n14:38",
+    "thumb": "media/wa_link_15.jpg",
+    "url": "https://www.instagram.com/reel/DeHgxn7KXjw/?exln=MTc3amU5cGo1cWs1NQ=="
+  },
+  {
+    "id": "wa_link_16",
+    "numLabel": "Instagram #16",
+    "platform": "instagram",
+    "cat": "kitchen",
+    "creator": "archelan",
+    "title": "archelan",
+    "caption": "L’élégance se révèle dans chaque détail\"\nwww.instagram.com\nhttps://www.instagram.com/reel/DclMe_Do2Pc/?srtk=a2RoeGM2dWJ0aHBs\n09:59",
+    "fullCaption": "L’élégance se révèle dans chaque détail\"\nwww.instagram.com\nhttps://www.instagram.com/reel/DclMe_Do2Pc/?srtk=a2RoeGM2dWJ0aHBs\n09:59",
+    "thumb": "media/wa_link_16.jpg",
+    "url": "https://www.instagram.com/reel/DclMe_Do2Pc/?srtk=a2RoeGM2dWJ0aHBs"
+  },
+  {
+    "id": "wa_link_17",
+    "numLabel": "Instagram #17",
+    "platform": "instagram",
+    "cat": "kitchen",
+    "creator": "archelan",
+    "title": "archelan",
+    "caption": "La beauté se révèle dans chaque détail. Luxe, lumière et harmonie\"\nwww.instagram.com\nhttps://www.instagram.com/reel/DbrGXgroezv/?obrf=MXNkdno1YjhneHJ4eg==\n08:12",
+    "fullCaption": "La beauté se révèle dans chaque détail. Luxe, lumière et harmonie\"\nwww.instagram.com\nhttps://www.instagram.com/reel/DbrGXgroezv/?obrf=MXNkdno1YjhneHJ4eg==\n08:12",
+    "thumb": "media/wa_link_17.jpg",
+    "url": "https://www.instagram.com/reel/DbrGXgroezv/?obrf=MXNkdno1YjhneHJ4eg=="
+  },
+  {
+    "id": "wa_link_18",
+    "numLabel": "Instagram #18",
+    "platform": "instagram",
+    "cat": "general",
+    "creator": "Terralma Home",
+    "title": "Terralma Home",
+    "caption": "De una entrada común a un recibidor que roba todas las miradas.  La mezcla de madera, iluminación cálida, repisa decorativa y jardinera interior convierte este espacio...",
+    "fullCaption": "De una entrada común a un recibidor que roba todas las miradas.  La mezcla de madera, iluminación cálida, repisa decorativa y jardinera interior convierte este espacio en algo elegante, moderno y con muchísimo estilo. ¿Lo tendrías en tu casa? #Decoracion #Recibidor #DiseñoDeInteriores\"\nwww.instagram.com\nhttps://www.instagram.com/reel/Dc2QFtXjjEY/?cplk=MXMyZTF2OHhnbGNoeg==\n09:22",
+    "thumb": "media/wa_link_18.jpg",
+    "url": "https://www.instagram.com/reel/Dc2QFtXjjEY/?cplk=MXMyZTF2OHhnbGNoeg=="
+  },
+  {
+    "id": "wa_link_19",
+    "numLabel": "Instagram #19",
+    "platform": "instagram",
+    "cat": "bath",
+    "creator": "NextAwas",
+    "title": "NextAwas",
+    "caption": "Which combination would you choose? #livingroomdesign #BedroomColors #InteriorDesign #HomeDecor #livingroom\"\nwww.instagram.com\nhttps://www.instagram.com/reel/De9LLHANd...",
+    "fullCaption": "Which combination would you choose? #livingroomdesign #BedroomColors #InteriorDesign #HomeDecor #livingroom\"\nwww.instagram.com\nhttps://www.instagram.com/reel/De9LLHANdfE/?exln=MWVncXAwNzN5MWswZQ==\n11:37",
+    "thumb": "media/wa_link_19.jpg",
+    "url": "https://www.instagram.com/reel/De9LLHANdfE/?exln=MWVncXAwNzN5MWswZQ=="
+  },
+  {
+    "id": "wa_link_20",
+    "numLabel": "Instagram #20",
+    "platform": "instagram",
+    "cat": "bath",
+    "creator": "Yuli Mana",
+    "title": "Yuli Mana",
+    "caption": "הפרק השני בדרך ל בית החלומות שלנו המעצבת האלופה @yahav_rosen_interiordesign אריחים ופרזול @topolski_rezef זכוכיות @gavish_glass דלתות קו @koah.il מראות חכמות @smart_mi...",
+    "fullCaption": "הפרק השני בדרך ל בית החלומות שלנו המעצבת האלופה @yahav_rosen_interiordesign אריחים ופרזול @topolski_rezef זכוכיות @gavish_glass דלתות קו @koah.il מראות חכמות @smart_mirror_israel\"\nwww.instagram.com\nhttps://www.instagram.com/reel/De6-6P-ipUq/?cplk=dGJ5emM3cDM2NGdy\n17:40",
+    "thumb": "media/wa_link_20.jpg",
+    "url": "https://www.instagram.com/reel/De6-6P-ipUq/?cplk=dGJ5emM3cDM2NGdy"
+  },
+  {
+    "id": "wa_link_21",
+    "numLabel": "Instagram #21",
+    "platform": "instagram",
+    "cat": "general",
+    "creator": "Interior Design Studio | Arch. Arij Charaf Eddin",
+    "title": "Interior Design Studio | Arch. Arij Charaf Eddin",
+    "caption": "Open kitchen partition design: privacy without closing the space  An open kitchen looks beautiful, until you can see every dish from the sofa. So we designed one piece...",
+    "fullCaption": "Open kitchen partition design: privacy without closing the space  An open kitchen looks beautiful, until you can see every dish from the sofa. So we designed one piece that solves it. A smoked oak partition that hides the kitchen from the living room and works on both sides. On the living side: a hand-chiselled stone console with a sculpted wave, a bronze-tinted mirror and a soft LED glow. On the kitchen side: tall handleless cabinets, a lit prep niche and drawers. One stone slab runs through both, from console to counter. Wood, stone, bronze and light. Built in 3, 2, 1…  Raumteiler zwischen Küche und Wohnzimmer: Eichenholz, Naturstein und Bronze, mit Konsole auf der Wohnseite und Stauraum auf der Küchenseite. Design concept by ATHR Studio | Interior Design — Open kitchen partition, kitchen room divider, living room partition design, open plan kitchen ideas, entryway console, stone console table, smoked oak interior, bronze mirror, modern luxury interior, Raumteiler Küche Wohnzimmer, offene Küche Ideen, Innenarchitektur #interiordesign #openkitchen #roomdivider #raumteiler #innenarchitektur\"\nwww.instagram.com\nhttps://www.instagram.com/reel/Detf_MiIU0w/?rpxt=MWt4bG4yaXFoNXU2YQ==\n06:51",
+    "thumb": "media/wa_link_21.jpg",
+    "url": "https://www.instagram.com/reel/Detf_MiIU0w/?rpxt=MWt4bG4yaXFoNXU2YQ=="
+  },
+  {
+    "id": "wa_link_22",
+    "numLabel": "Instagram #22",
+    "platform": "instagram",
+    "cat": "kitchen",
+    "creator": "שרה גרודז׳נסקי - Sara Grudzenski",
+    "title": "שרה גרודז׳נסקי - Sara Grudzenski",
+    "caption": "כן. זאת הדמיה. ואיתה נסענו לסין לעצב את הבית היפה הזה. ועל פי ההדמיה הזאת הכל נבחר. כן היו שינויים. אבל רק ככה היה ללקוחות סדר בראש והכל היה ברור מאוד מאוד מה לבחור מת...",
+    "fullCaption": "כן. זאת הדמיה. ואיתה נסענו לסין לעצב את הבית היפה הזה. ועל פי ההדמיה הזאת הכל נבחר. כן היו שינויים. אבל רק ככה היה ללקוחות סדר בראש והכל היה ברור מאוד מאוד מה לבחור מתוך ההיצע המטורף שיש בסין. #china #luxurydesign #kitchen #interiordesign\"\nwww.instagram.com\nhttps://www.instagram.com/p/Dev697kD7q2/?img_index=2&obrf=eG9nbndhZG5jOXls\n06:42",
+    "thumb": "media/wa_link_22.jpg",
+    "url": "https://www.instagram.com/p/Dev697kD7q2/?img_index=2&obrf=eG9nbndhZG5jOXls"
+  },
+  {
+    "id": "wa_link_23",
+    "numLabel": "Instagram #23",
+    "platform": "instagram",
+    "cat": "kitchen",
+    "creator": "Tair Shlomo | אדריכלות ועיצוב פנים",
+    "title": "Tair Shlomo | אדריכלות ועיצוב פנים",
+    "caption": "תכנון מדויק מתחיל בפרטים הקטנים תכנון ועיצוב מטבח בקווים נקיים, שילוב של גוונים חמים, חומרים טבעיים ותאורה אדריכלית שמדגישה כל פרט בחלל. עיצוב על־זמני שמחבר בין אסתטיק...",
+    "fullCaption": "תכנון מדויק מתחיל בפרטים הקטנים תכנון ועיצוב מטבח בקווים נקיים, שילוב של גוונים חמים, חומרים טבעיים ותאורה אדריכלית שמדגישה כל פרט בחלל. עיצוב על־זמני שמחבר בין אסתטיקה לפונקציונליות תאיר שלמה | אדריכלות ועיצוב פנים #עיצובפנים #תכנוןמטבח #עיצובהבית #תכנוןועיצוב #עיצובאסתטי\"\nwww.instagram.com\nhttps://www.instagram.com/p/Demg7XRDRU4/?img_index=2&srtk=YWF3dzZ3dnB2M2Z1\n17:53",
+    "thumb": "media/wa_link_23.jpg",
+    "url": "https://www.instagram.com/p/Demg7XRDRU4/?img_index=2&srtk=YWF3dzZ3dnB2M2Z1"
+  },
+  {
+    "id": "wa_link_24",
+    "numLabel": "Instagram #24",
+    "platform": "instagram",
+    "cat": "kitchen",
+    "creator": "קדושה | הבית לארונות וספריות קודש",
+    "title": "קדושה | הבית לארונות וספריות קודש",
+    "caption": "מה מרגש יותר מבית של תורה ? \"\nwww.instagram.com\nhttps://www.instagram.com/p/Demh4QiAWTl/?dlrf=bzI4YWo5aGJoYWdi\n14:05",
+    "fullCaption": "מה מרגש יותר מבית של תורה ? \"\nwww.instagram.com\nhttps://www.instagram.com/p/Demh4QiAWTl/?dlrf=bzI4YWo5aGJoYWdi\n14:05",
+    "thumb": null,
+    "url": "https://www.instagram.com/p/Demh4QiAWTl/?dlrf=bzI4YWo5aGJoYWdi"
+  },
+  {
+    "id": "wa_link_25",
+    "numLabel": "Instagram #25",
+    "platform": "instagram",
+    "cat": "kitchen",
+    "creator": "להט חיבורים וחומרים- יבוא מאיטליה",
+    "title": "להט חיבורים וחומרים- יבוא מאיטליה",
+    "caption": "מטבח איטלקי שלנו בית פרטי ברעננה. קיר ארונות גבוה עם תנור, אזור עבודה מול החלון, ופינת אוכל שממשיכה את אותה שפה. אחד הדברים שהיו הכי חשובים ללקוחות שלנו זה ״לא רק מטבח...",
+    "fullCaption": "מטבח איטלקי שלנו בית פרטי ברעננה. קיר ארונות גבוה עם תנור, אזור עבודה מול החלון, ופינת אוכל שממשיכה את אותה שפה. אחד הדברים שהיו הכי חשובים ללקוחות שלנו זה ״לא רק מטבח יפה״ אלא גם מטבח פעיל שיתפקד ביום יום. דפדפו עד המזווה שמאחורי הדלתות. מעניין אתכם לשמוע קצת? תגיבו ״מטבח״ #מטבחאיטלקי #מטבחמעוצב #עיצובמטבח #עיצובפנים #מטבחים\"\nwww.instagram.com\nhttps://www.instagram.com/p/Deq0TYCCGKm/?rpxt=OHBkcG1zdjdyY3c1\n09:57",
+    "thumb": "media/wa_link_25.jpg",
+    "url": "https://www.instagram.com/p/Deq0TYCCGKm/?rpxt=OHBkcG1zdjdyY3c1"
+  },
+  {
+    "id": "wa_link_26",
+    "numLabel": "Instagram #26",
+    "platform": "instagram",
+    "cat": "kitchen",
+    "creator": "P E R L A K A N I A S S | סטודיו לעיצוב פנים",
+    "title": "P E R L A K A N I A S S | סטודיו לעיצוב פנים",
+    "caption": "K&A HOUSE | THE KITCHEN המטבח הוא הלב הפועם של הבית החלל שסביבו מתנהלים החיים שבו נפגשים מארחים יוצרים רגעים וזיכרונות. בתכנון שלו שמתי דגש על פרופורציות מדויקות פונקצ...",
+    "fullCaption": "K&A HOUSE | THE KITCHEN המטבח הוא הלב הפועם של הבית החלל שסביבו מתנהלים החיים שבו נפגשים מארחים יוצרים רגעים וזיכרונות. בתכנון שלו שמתי דגש על פרופורציות מדויקות פונקציונליות בלתי מתפשרת נגרות בהתאמה אישית ושילובי חומרים שמייצרים שפה עיצובית נקייה הרמונית ועל זמנית אי רחב ידיים מקומות ישיבה שמזמינים להתכנס סביבו פתרונות אחסון אינטגרליים ותכנון תאורה שמדגיש כל פרט. המטבח תוכנן מתוך מחשבה על האופן שבו הבית חי ומתנהל ועל החיבור שבין אסתטיקה לפרקטיקה כי תכנון מדויק הוא זה שהופך את היומיום לחוויית מגורים ברמה אחרת STUDIO PERLA KANIASS | 050-6231100\"\nwww.instagram.com\nhttps://www.instagram.com/p/DemtqI4EcCe/?xtok=dDBicDVvc2Vqb3F3\n19:56",
+    "thumb": "media/wa_link_26.jpg",
+    "url": "https://www.instagram.com/p/DemtqI4EcCe/?xtok=dDBicDVvc2Vqb3F3"
+  },
+  {
+    "id": "wa_link_27",
+    "numLabel": "Instagram #27",
+    "platform": "instagram",
+    "cat": "kitchen",
+    "creator": "Michal Rothschild",
+    "title": "Michal Rothschild",
+    "caption": "המטבח הוא ״הרהיט״ הכי חשוב בבית, תכנון נכון יכול לשדרג לכם את החיים. אז קבלו שלושה טיפים…\"\nwww.instagram.com\nhttps://www.instagram.com/reel/DX6-dWWtnf9/?vrfl=MXFlZ3l3b...",
+    "fullCaption": "המטבח הוא ״הרהיט״ הכי חשוב בבית, תכנון נכון יכול לשדרג לכם את החיים. אז קבלו שלושה טיפים…\"\nwww.instagram.com\nhttps://www.instagram.com/reel/DX6-dWWtnf9/?vrfl=MXFlZ3l3bThvbXAxbA==\n14:10",
+    "thumb": "media/wa_link_27.jpg",
+    "url": "https://www.instagram.com/reel/DX6-dWWtnf9/?vrfl=MXFlZ3l3bThvbXAxbA=="
+  },
+  {
+    "id": "wa_link_28",
+    "numLabel": "Instagram #28",
+    "platform": "instagram",
+    "cat": "kitchen",
+    "creator": "ברגל מטבחי גורמה",
+    "title": "ברגל מטבחי גורמה",
+    "caption": "מטבח עם חשיבה על כל פרט אחסון חכם, תאורה מדויקת ומקרר שלא משאיר מקום לספק  דיוק בעיצוב, פרקטיות ביומיום, והרבה סטייל מעצבת פנים של הפרויקט: @liore_interiordesign\"\nwww....",
+    "fullCaption": "מטבח עם חשיבה על כל פרט אחסון חכם, תאורה מדויקת ומקרר שלא משאיר מקום לספק  דיוק בעיצוב, פרקטיות ביומיום, והרבה סטייל מעצבת פנים של הפרויקט: @liore_interiordesign\"\nwww.instagram.com\nhttps://www.instagram.com/reel/DQoVeHPDFQc/?dlrf=MWp1d2toYW5qampxMA==\n14:04",
+    "thumb": "media/wa_link_28.jpg",
+    "url": "https://www.instagram.com/reel/DQoVeHPDFQc/?dlrf=MWp1d2toYW5qampxMA=="
+  },
+  {
+    "id": "wa_link_29",
+    "numLabel": "Instagram #29",
+    "platform": "instagram",
+    "cat": "kitchen",
+    "creator": "מטבחי מאיר Meir Kitchens",
+    "title": "מטבחי מאיר Meir Kitchens",
+    "caption": "מטבח אחד שמרחיב את הלב  דגם חדש מקולקציית 2024 המשלב חידושים מיוחדים כמו אי מעוגל ומחורץ, שילוב בין חומרים, ויטרינות זכוכית ועוד. בואו לבקר אותנו באולם התצוגה, ויחד גם...",
+    "fullCaption": "מטבח אחד שמרחיב את הלב  דגם חדש מקולקציית 2024 המשלב חידושים מיוחדים כמו אי מעוגל ומחורץ, שילוב בין חומרים, ויטרינות זכוכית ועוד. בואו לבקר אותנו באולם התצוגה, ויחד גם נחזק את התעשייה. • • •⁠ #מטבחסהרה #מטבחפולימר #מטבחישראלי #מטבחיםמעוצבים #מטבחמעוצב #עיצובפנים #עיצובמטבחים\"\nwww.instagram.com\nhttps://www.instagram.com/reel/C0JJ56eo5v5/?dlrf=NWVlZXo1cnoweXg5\n09:28",
+    "thumb": "media/wa_link_29.jpg",
+    "url": "https://www.instagram.com/reel/C0JJ56eo5v5/?dlrf=NWVlZXo1cnoweXg5"
+  },
+  {
+    "id": "wa_link_30",
+    "numLabel": "Pinterest #30",
+    "platform": "pinterest",
+    "cat": "kitchen",
+    "creator": "ורד · Pinterest",
+    "title": "ורד · Pinterest",
+    "caption": "Pinterest (ורד) · Vered\n Inspiração | Uma transformação de cozinha de tirar o fôlego!  Do antes ao depois, cada detalhe foi pensado para trazer mais beleza, funcionali...",
+    "fullCaption": "Pinterest (ורד) · Vered\n Inspiração | Uma transformação de cozinha de tirar o fôlego!  Do antes ao depois, cada detalhe foi pensado para trazer mais beleza, funcionalidade e personalidade ao ambiente. Um projeto que mostra como boas escolhas podem transformar completamente um espaço.  Qual detalhe dessa transformação você mais gostou? #CozinhaPlanejada #CozinhaDosSonhos #Decoração #DesignDeInteriores #Inspiração\npin.it\nראו את הסרטון הזה...  https://pin.it/752qDRZnQ\n11:33",
+    "thumb": "media/wa_link_30.jpg",
+    "url": "https://pin.it/752qDRZnQ"
+  },
+  {
+    "id": "wa_link_31",
+    "numLabel": "Pinterest #31",
+    "platform": "pinterest",
+    "cat": "kitchen",
+    "creator": "ורד · Pinterest",
+    "title": "ורד · Pinterest",
+    "caption": "Pinterest (ורד) · Vered\npin.it\nTake a look!  https://pin.it/3GxyKdx19\n11:31",
+    "fullCaption": "Pinterest (ורד) · Vered\npin.it\nTake a look!  https://pin.it/3GxyKdx19\n11:31",
+    "thumb": "media/wa_link_31.jpg",
+    "url": "https://pin.it/3GxyKdx19"
+  },
+  {
+    "id": "wa_link_33",
+    "numLabel": "Instagram #33",
+    "platform": "instagram",
+    "cat": "kitchen",
+    "creator": "@niesje.hachmer",
+    "title": "@niesje.hachmer",
+    "caption": "Toen wij onze keuken ontwierpen, droomden we van een vaatwasser op hoogte! We gebruikten IKEA als basis voor onze keuken en maakten hem helemaal eigen: met op kleur ge...",
+    "fullCaption": "Toen wij onze keuken ontwierpen, droomden we van een vaatwasser op hoogte! We gebruikten IKEA als basis voor onze keuken en maakten hem helemaal eigen: met op kleur gespoten fronten, maatwerkdetails en een natuurstenen keukenblad. Alleen één ding kon helaas niet bij IKEA: een hoge vaatwasser. Dus dachten we: dan zoeken we het zelf wel uit  Tom is aannemer en is helemaal in de technische kant, de aansluitingen en constructie gedoken. Stap voor stap hebben we uitgezocht hoe we dit goed konden realiseren en uiteindelijk is het gewoon gelukt! Dit was absoluut de beste keuze die we hebben gemaakt in ons keukenontwerp en we zouden nu echt nooit meer anders willen! Alles is binnen handbereik en het beste: je hoeft nooit meer te bukken, dus heel fijn voor je rug! De vaatwasser uitruimen is nu zelfs een favoriet klusje geworden Omdat we vaak de vraag krijgen hoe we dit precies hebben gedaan, overweeg ik nu om alles wat we destijds hebben uitgezocht uit te werken in een duidelijk en volledig stappenplan, waarmee je precies kunt zien hoe wij dit hebben aangepakt en wat er voor nodig is om dit ook in een IKEA keuken te realiseren. Want dit gunnen we natuurlijk iedereen! Eerst wil ik weten hoeveel interesse er echt in is, voordat ik daar helemaal induik. Zou jij zo’n stappenplan willen hebben zodra het beschikbaar is? Reageer dan hieronder met VAATWASSER  Als er genoeg interesse is, ga ik het verder ontwikkelen en houd ik jullie hier op de hoogte. Dus volg vooral als je benieuwd bent naar het vervolg. Stuur deze reel ook zeker door naar de persoon met wie jij een keuken wil verbouwen, want dit is nou echt zo’n tip die jullie toekomstige keuken naar een hoger niveau kan tillen! #keukeninspiratie #ikeahack #hogevaatwasser #kitchenhack\"\nwww.instagram.com\nhttps://www.instagram.com/reel/Dd1TROYIHgF\n20:09",
+    "thumb": "media/wa_link_33.jpg",
+    "url": "https://www.instagram.com/reel/Dd1TROYIHgF"
+  },
+  {
+    "id": "wa_link_34",
+    "numLabel": "Instagram #34",
+    "platform": "instagram",
+    "cat": "bath",
+    "creator": "יעל זוהר קול | מעצבת פנים",
+    "title": "יעל זוהר קול | מעצבת פנים",
+    "caption": "לא אוהבת לראות אביזרים מיותרים על הקירות בחדר הרחצה?! גם אני לא. העין מחפשת שקט, והתכנון הנכון מספק אותו. הפתרון המושלם לניקיון ויזואלי, נישה נסתרת למתקן נייר הטואלט ו...",
+    "fullCaption": "לא אוהבת לראות אביזרים מיותרים על הקירות בחדר הרחצה?! גם אני לא. העין מחפשת שקט, והתכנון הנכון מספק אותו. הפתרון המושלם לניקיון ויזואלי, נישה נסתרת למתקן נייר הטואלט ומברשת האסלה. ככה שומרים על קו עיצובי נקי, מינימליסטי ומתוכנן נכונה. מה אתם אומרים, הייתם מאמצים את הפתרון הזה אצלכם בבית? כתבו לי בתגובות  יעל זוֹהר קוֹל עיצוּב ואדריכלות פנים. #עיצובפנים #QuietLuxury #חדררחצה #עיצובמינימליסטי #אדריכלותועיצוב”\"\nwww.instagram.com\nhttps://www.instagram.com/reel/DZkMruSoey0\n21:52",
+    "thumb": "media/wa_link_34.jpg",
+    "url": "https://www.instagram.com/reel/DZkMruSoey0"
+  },
+  {
+    "id": "wa_link_35",
+    "numLabel": "Instagram #35",
+    "platform": "instagram",
+    "cat": "general",
+    "creator": "گروه طراحی و ساخت آمان",
+    "title": "گروه طراحی و ساخت آمان",
+    "caption": "کنتور وسط دیوار، لزوماً نباید ظاهر دکوراسیون رو خراب کنه. با چند ایده ساده میشه کنتور رو هوشمندانه و هماهنگ با طراحی داخلی مخفی کرد؛ بدون اینکه فضا شلوغ یا غیرحرفه‌ای...",
+    "fullCaption": "کنتور وسط دیوار، لزوماً نباید ظاهر دکوراسیون رو خراب کنه. با چند ایده ساده میشه کنتور رو هوشمندانه و هماهنگ با طراحی داخلی مخفی کرد؛ بدون اینکه فضا شلوغ یا غیرحرفه‌ای به نظر برسه. اگه توی خونه‌ات هم کنتور جای نامناسبی داره، این پست رو ذخیره کن تا برای طراحی ازش ایده بگیری.  A.MAN office | طراحی، اجرا و نظارت @arc.maryam.tayebi @vida_v.h #طراحی_داخلی #دکوراسیون_داخلی #طراحی_مدرن #ایده_دکوراسیون #معماری_داخلی\"\nwww.instagram.com\nhttps://www.instagram.com/reel/DcWlu1NxFqm/?stkn=MWtuYnN5MXNrbXZxNA==\n23:52",
+    "thumb": "media/wa_link_35.jpg",
+    "url": "https://www.instagram.com/reel/DcWlu1NxFqm/?stkn=MWtuYnN5MXNrbXZxNA=="
+  },
+  {
+    "id": "wa_link_36",
+    "numLabel": "Instagram #36",
+    "platform": "instagram",
+    "cat": "bath",
+    "creator": "Olena Prykhodko",
+    "title": "Olena Prykhodko",
+    "caption": "10 Interior Details That Make Your Home Look Expensive | 2026 vs 2027  The difference between a nice interior and a designer-looking home is often in the smallest deta...",
+    "fullCaption": "10 Interior Details That Make Your Home Look Expensive | 2026 vs 2027  The difference between a nice interior and a designer-looking home is often in the smallest details.  It’s not always about spending more — sometimes it’s about choosing cleaner, smarter and more integrated solutions. From exposed fixtures to almost invisible details:  integrated sinks  concealed outlets  hidden ventilation  flush doors  seamless shower drains  handleless cabinetry  built-in accessories These subtle upgrades reduce visual clutter and make the entire space feel more intentional, refined and expensive. 2026 → 2027: sometimes the smallest change makes the biggest difference.  Which upgrade would you choose for your home? 1–10 — tell me your favorite in the comments  Save this Reel for your renovation inspiration and send it to someone designing their dream home.  #InteriorDesign #LuxuryInteriors #InteriorDetails #HomeDesignIdeas #InteriorTrends\"\nwww.instagram.com\nhttps://www.instagram.com/reel/DctYWHKssDq/?stkn=Nm90NjF4OGx2MTFu\n23:43",
+    "thumb": "media/wa_link_36.jpg",
+    "url": "https://www.instagram.com/reel/DctYWHKssDq/?stkn=Nm90NjF4OGx2MTFu"
+  },
+  {
+    "id": "wa_link_37",
+    "numLabel": "Instagram #37",
+    "platform": "instagram",
+    "cat": "kitchen",
+    "creator": "PA HOME_AU",
+    "title": "PA HOME_AU",
+    "caption": "Recommended Popular Kitchen Materials for 2026！ If you need kitchen design, contact me！ #kitchenstorage #kitchendesign #kitchenideas #kitchenhacks \"\nwww.instagram.com...",
+    "fullCaption": "Recommended Popular Kitchen Materials for 2026！ If you need kitchen design, contact me！ #kitchenstorage #kitchendesign #kitchenideas #kitchenhacks \"\nwww.instagram.com\nhttps://www.instagram.com/reel/DcnsKD7yo12/?stkn=Nm9vcTFuenlnMWJk\n22:55",
+    "thumb": "media/wa_link_37.jpg",
+    "url": "https://www.instagram.com/reel/DcnsKD7yo12/?stkn=Nm9vcTFuenlnMWJk"
+  },
+  {
+    "id": "wa_link_38",
+    "numLabel": "Instagram #38",
+    "platform": "instagram",
+    "cat": "general",
+    "creator": "ARAMA - mobila pentru casa ta",
+    "title": "ARAMA - mobila pentru casa ta",
+    "caption": "Магия скрытого пространства: твой идеальный хоум-офис Как организовать полноценное, удобное рабочее место дома, но при этом сохранить эстетику минимализма и убрать вес...",
+    "fullCaption": "Магия скрытого пространства: твой идеальный хоум-офис Как организовать полноценное, удобное рабочее место дома, но при этом сохранить эстетику минимализма и убрать весь визуальный шум в гостиной или спальне? Посмотрите на это видео: стильная консоль легким движением руки превращается в просторный стол, а потайные ниши открывают доступ ко всей необходимой канцелярии и документам. В чем магия этого решения? Идеальный минимализм 2026 года: За лаконичными линиями фасадов скрывается вся рабочая зона. Закончили дела, закрыли стол — и комната снова выглядит безупречно аккуратной и просторной. Умная эргономика: Каждая деталь продумана для комфортной работы, а встроенная скрытая проводка позволяет навсегда забыть о хаосе из проводов. Визуальный премиум-эффект: Мягкое кресло в трендовой ткани Букле с золотым основанием добавляет интерьеру ощущения «облака» и роскоши. А вы предпочитаете держать рабочее место на виду или прятать его в скрытые системы хранения? Пишите в комментариях!  #мебельтрансформер#мебелькишинев#mobilachisinau#furniture #furnituredesign\"\nwww.instagram.com\nhttps://www.instagram.com/reel/Dcmxb47HRDJ/?stkn=dTNqZHR5cndhc2c4\n21:34",
+    "thumb": "media/wa_link_38.jpg",
+    "url": "https://www.instagram.com/reel/Dcmxb47HRDJ/?stkn=dTNqZHR5cndhc2c4"
+  },
+  {
+    "id": "wa_link_39",
+    "numLabel": "Instagram #39",
+    "platform": "instagram",
+    "cat": "general",
+    "creator": "Bright Transform",
+    "title": "Bright Transform",
+    "caption": "From an Empty Corner to the Perfect Cozy Home Office Setup!  #HomeOfficeMakeover #WorkspaceTransformation #DeskSetup #CozyWorkspace #SatisfyingMakeover\"\nwww.instagram....",
+    "fullCaption": "From an Empty Corner to the Perfect Cozy Home Office Setup!  #HomeOfficeMakeover #WorkspaceTransformation #DeskSetup #CozyWorkspace #SatisfyingMakeover\"\nwww.instagram.com\nhttps://www.instagram.com/reel/DdrKRTrIAsR/?stkn=MThuenVleDF1cHdlbA==\n21:27",
+    "thumb": "media/wa_link_39.jpg",
+    "url": "https://www.instagram.com/reel/DdrKRTrIAsR/?stkn=MThuenVleDF1cHdlbA=="
+  },
+  {
+    "id": "wa_link_40",
+    "numLabel": "Instagram #40",
+    "platform": "instagram",
+    "cat": "general",
+    "creator": "Noir Outdoor",
+    "title": "Noir Outdoor",
+    "caption": "From plain wall to sculptural feature.  Warm wood, a round mirror, floating shelves and subtle lighting create a completely different atmosphere. Entryway, bedroom or...",
+    "fullCaption": "From plain wall to sculptural feature.  Warm wood, a round mirror, floating shelves and subtle lighting create a completely different atmosphere. Entryway, bedroom or living room? #FeatureWall #WoodDesign #InteriorDesign #WallDecor #LuxuryInteriors\"\nwww.instagram.com\nhttps://www.instagram.com/reel/DcL0v8lImFu/?stkn=MWxnaXU2MXYwMXh4bg==\n20:18",
+    "thumb": "media/wa_link_40.jpg",
+    "url": "https://www.instagram.com/reel/DcL0v8lImFu/?stkn=MWxnaXU2MXYwMXh4bg=="
+  },
+  {
+    "id": "wa_link_41",
+    "numLabel": "Instagram #41",
+    "platform": "instagram",
+    "cat": "kitchen",
+    "creator": "סבוי מוצרי חשמל",
+    "title": "סבוי מוצרי חשמל",
+    "caption": "מחפשים מקרר קו אפס עם נפח אחסון גדול? יש לנו פתרון בשבילכם \"\nwww.instagram.com\nhttps://www.instagram.com/p/Daugff5gNo1/?stkn=MTM4eXJmY2pxYXo3MA==\n19:15",
+    "fullCaption": "מחפשים מקרר קו אפס עם נפח אחסון גדול? יש לנו פתרון בשבילכם \"\nwww.instagram.com\nhttps://www.instagram.com/p/Daugff5gNo1/?stkn=MTM4eXJmY2pxYXo3MA==\n19:15",
+    "thumb": "media/wa_link_41.jpg",
+    "url": "https://www.instagram.com/p/Daugff5gNo1/?stkn=MTM4eXJmY2pxYXo3MA=="
+  },
+  {
+    "id": "wa_link_42",
+    "numLabel": "Instagram #42",
+    "platform": "instagram",
+    "cat": "general",
+    "creator": "סיון קונוולינה • סטודיו KONVALINKA & Co",
+    "title": "סיון קונוולינה • סטודיו KONVALINKA & Co",
+    "caption": "מי שאמר שחייבים שידות צד ליד המיטה? יש כל כך הרבה פתרונות אחרים שיכולים להתאים, ולפעמים - האילוצים הם אלה שמזכירים לנו כמה קל (וחשוב) לצאת מהקופסה! עקבו אחריי לפתרונות...",
+    "fullCaption": "מי שאמר שחייבים שידות צד ליד המיטה? יש כל כך הרבה פתרונות אחרים שיכולים להתאים, ולפעמים - האילוצים הם אלה שמזכירים לנו כמה קל (וחשוב) לצאת מהקופסה! עקבו אחריי לפתרונות מעולים נוספים  וידאו: @mylife_emma.sh סטיילינג לצילומים: @mirit_fich מטבח ונגרות אמן: @carpentechisrael\"\nwww.instagram.com\nhttps://www.instagram.com/reel/Ddo2g3fDOmU\n10:02",
+    "thumb": "media/wa_link_42.jpg",
+    "url": "https://www.instagram.com/reel/Ddo2g3fDOmU"
+  }
+];
+const REAL_REFS = [
+  {
+    "id": "real_01",
+    "file": "media/real_01.jpg",
+    "cat": "master_warm",
+    "roomTag": "מקלחת הורים",
+    "title": "קורות עץ בתקרה, ארון אלון חם ומקלחון שקוף במסגרת דקה",
+    "project": "Elevated Views Primary Bath · Becki Owens",
+    "sourceName": "Becki Owens",
+    "sourceUrl": "https://beckiowens.com/project-reveal-the-primary-bathroom-of-our-elevated-views-project/",
+    "whyWow": "השילוב המדויק בין קווים מודרניים נקיים (מקלחון זכוכית חלק ומראות גדולות) לבין חמימות כפרית של קורות עץ, ארון אלון בהיר ואבן חול חמה.",
+    "house440Tip": "בדיוק ה-DNA של בית 440 בקדומים: תקרת העץ מתכתבת עם נגרות האלון, הפליז/שחור והאבן החמה.",
+    "width": 800,
+    "height": 533
+  },
+  {
+    "id": "real_02",
+    "file": "media/real_02.jpg",
+    "cat": "master_warm",
+    "roomTag": "מקלחת הורים / אמבטיה",
+    "title": "אבן בהירה חמה, תריסי במבוק טבעיים ונגרות מעודנת מלאת אור",
+    "project": "Vidriosa Suite · Becki Owens",
+    "sourceName": "Becki Owens",
+    "sourceUrl": "https://beckiowens.com/design-details-vidriosa-project-master-bathroom/",
+    "whyWow": "מדגים איך בסיס בהיר ונקי מקבל מיד אופי חמים וכפרי-אלגנטי דרך טקסטורות טבעיות (צלון עץ ארוג, ריצוף עץ חמים ופליז רך).",
+    "house440Tip": "מלמד שאפילו בלי להחשיך את הקירות — שילוב עץ חם ואבן רגועה נותן 'שקט יוקרתי' ומואר.",
+    "width": 682,
+    "height": 1023
+  },
+  {
+    "id": "real_03",
+    "file": "media/real_03.jpg",
+    "cat": "master_warm",
+    "roomTag": "מקלחת הורים / כפול",
+    "title": "ארון אלון טבעי במסגרת דקה, מראות שחורות ופמוטי קיר לצידן",
+    "project": "Warm Modern Primary Vanity · Becki Owens",
+    "sourceName": "Becki Owens",
+    "sourceUrl": "https://beckiowens.com/a-dreamy-bathroom-that-nails-this-trending-color-combo/",
+    "whyWow": "מופת למודרני עם נגיעה כפרית: נגרות עץ אלון חמה עם מסגור עדין, משטח אבן בהירה-חמה וזוג פמוטי קיר עדינים משני צידי המראות.",
+    "house440Tip": "ארון בסגנון הזה (עם ברזי משטח ופליז/שחור דק) מרים מיד כל קיר שטוח בלי צורך ב'קיר כח' רועש.",
+    "width": 800,
+    "height": 962
+  },
+  {
+    "id": "real_04",
+    "file": "media/real_04.jpg",
+    "cat": "master_warm",
+    "roomTag": "מקלחת הורים / חלון",
+    "title": "סלים-שייקר רך, וילון גלילה קלוע חם ומראה עגולה מעוגנת בפמוטים",
+    "project": "Vidriosa Master Bathroom · Becki Owens",
+    "sourceName": "Becki Owens",
+    "sourceUrl": "https://beckiowens.com/design-details-vidriosa-project-master-bathroom/",
+    "whyWow": "גם כשהארון והאבן בהירים מאוד, הנגיעה הכפרית של העץ בחלון, הצמחייה, מראה עגולה ופמוט קיר יוצרים עומק מזמין ולא סטרילי.",
+    "house440Tip": "השראה ישירה למשפחת ה-Slim Shaker האלגנטית של ורד, בשילוב תאורת קיר חמה.",
+    "width": 682,
+    "height": 1023
+  },
+  {
+    "id": "real_05",
+    "file": "media/real_05.jpg",
+    "cat": "modern_rustic_wink",
+    "roomTag": "מקלחת הורים / אורחים",
+    "title": "הקשת הרכה ורצפת טרקוטה חמימה מול אריחי אבן בהירה וברזים כהים",
+    "project": "Marble + Terracotta Bathroom · Becki Owens",
+    "sourceName": "Becki Owens",
+    "sourceUrl": "https://beckiowens.com/a-dreamy-marble-terracotta-bathroom/",
+    "whyWow": "בדיוק ה'קריצה' של מודרני-כפרי: אבן רגועה ובהירה על הקירות, עם רצפת אריחי טרקוטה חמים בגוון אדמה ופרזול כהה שמחבר הכל.",
+    "house440Tip": "אם מחפשים טאץ' חם שונה מסטנדרט שלם באפור/לבן — אבן רגועה עם חום טבעי ברצפה או בארון עושה קסם.",
+    "width": 800,
+    "height": 1000
+  },
+  {
+    "id": "real_06",
+    "file": "media/real_06.jpg",
+    "cat": "modern_rustic_wink",
+    "roomTag": "אורחים / ילדים",
+    "title": "ניגודיות בוגרת: חיפוי פחם נקי + זוג מראות עגולות + ארון אלון בהיר",
+    "project": "Artisan Contrast Bathroom · Becki Owens",
+    "sourceName": "Becki Owens",
+    "sourceUrl": "https://beckiowens.com/lighting-trend-artisan-pendants-in-the-bathroom/",
+    "whyWow": "דוגמה מובהקת ל'ניגודיות שעושה נעים בעיניים': פחם כהה שנותן עומק למראות העגולות, ומולו ארון אלון חם שמאיר ומרכך את החלל.",
+    "house440Tip": "מדגים כיצד ניגודיות חזקה עובדת מצוין כל עוד המשטח בהיר והעץ נשאר טבעי וחמים (ניישם עם תאורת מראה/קיר).",
+    "width": 800,
+    "height": 1200
+  },
+  {
+    "id": "real_07",
+    "file": "media/real_07.jpg",
+    "cat": "modern_rustic_wink",
+    "roomTag": "אורחים / הורים",
+    "title": "קיר שברון מעודן מאחורי ארון אלון צף, מראות שחורות ופליז מוברש",
+    "project": "Bathroom Faucet + Hardware Combo · Becki Owens",
+    "sourceName": "Becki Owens",
+    "sourceUrl": "https://beckiowens.com/the-bathroom-faucet-hardware-we-are-currently-using/",
+    "whyWow": "הפליז המוברש היוקרתי 'קופץ' כמו תכשיט על הרקע הכהה העדין, בעוד הארון הצף מאלון שומר על קלילות ומודרניות.",
+    "house440Tip": "מחבר בדיוק את האהבה של ורד לזהב/פליז מוברש עם גווני עומק בלי עורקים רועשים.",
+    "width": 682,
+    "height": 1023
+  },
+  {
+    "id": "real_08",
+    "file": "media/real_08.jpg",
+    "cat": "kids_practical",
+    "roomTag": "אמבטיית ילדים",
+    "title": "אמבטיה מחופה אריח רגוע, ספים מפורטים ושטיח חם שמבגר את החדר",
+    "project": "Elevated Views Bath Detail · Becki Owens",
+    "sourceName": "Becki Owens",
+    "sourceUrl": "https://beckiowens.com/project-reveal-the-primary-bathroom-of-our-elevated-views-project/",
+    "whyWow": "בדיוק המענה להערה של ורד ב-kb_09: אמבטיה מחופה אבן בגובה מלא, סף אבן רחב בקצה וחיבור לחמימות של עץ וטקסטיל.",
+    "house440Tip": "שומר על אמבטיית הילדים פרקטית לשימוש יומיומי אבל ברמת גימור שמרגישה חלק מאותו בית.",
+    "width": 800,
+    "height": 1200
+  },
+  {
+    "id": "real_09",
+    "file": "media/real_09.jpg",
+    "cat": "kids_practical",
+    "roomTag": "אמבטיית ילדים",
+    "title": "שפה נקייה ופרקטית: ארון עץ חמים, זכוכית שקופה וריצוף בעל אופי",
+    "project": "Town Center Bathroom Details · Becki Owens",
+    "sourceName": "Becki Owens",
+    "sourceUrl": "https://beckiowens.com/bathroom-tips/",
+    "whyWow": "חדר רחצה יומיומי שמוכיח שלא צריך לוותר על עיצוב בשביל פרקטיקה — ארון עץ חמים וברזים כהים מאזנים קירות בהירים וקלים לניקוי.",
+    "house440Tip": "מדגים ירידה לפרטים עם ניגודיות עדינה (שמנת + עץ חם + שחור דק) שעובדת מעולה עם אמבטיון זכוכית שקוף.",
+    "width": 682,
+    "height": 1023
+  },
+  {
+    "id": "real_10",
+    "file": "media/real_10.jpg",
+    "cat": "kids_practical",
+    "roomTag": "אמבטיית ילדים / הורים",
+    "title": "נגרות אלון חמימה בסגנון כפרי-מודרני + משטח אבן בהירה ופמוטים כהים",
+    "project": "Villa Bonita Bath · Becki Owens",
+    "sourceName": "Becki Owens",
+    "sourceUrl": "https://beckiowens.com/brizo-bathrooms/",
+    "whyWow": "כפריות מעודנת שעוברת מסך מדהים: מסגרת עץ חמימה עם קווים נקיים, נישה פתוחה למגבות ופרזול שחור חד שעושה סדר בעיניים.",
+    "house440Tip": "אם תרצו באמבטיית הילדים ארון אלון קצת יותר 'אמיתי' ופחות קופסה חלקה — זה הפרופיל הנכון.",
+    "width": 682,
+    "height": 1100
+  },
+  {
+    "id": "real_11",
+    "file": "media/real_11.jpg",
+    "cat": "lighting_sconces",
+    "roomTag": "הורים / אורחים",
+    "title": "פמוטי קיר עדינים מזכוכית וברזל לצידי המראה לצד משקוף עץ חמים",
+    "project": "Warm Oak Door & Sconces · Becki Owens",
+    "sourceName": "Becki Owens",
+    "sourceUrl": "https://beckiowens.com/a-dreamy-bathroom-that-nails-this-trending-color-combo/",
+    "whyWow": "זהב/שחור עדין בפמוטי הקיר פותר מיד את תחושת החדר ה'עמום' בלי לתלות מנורות מהתקרה, ומשלים את האבן והעץ בול בגובה העיניים.",
+    "house440Tip": "הוכחה חיה שתאורה לצד המראה (בלי גופים תלויים!) מוסיפה תכשיט ונפח לכל חדר רחצה.",
+    "width": 800,
+    "height": 962
+  },
+  {
+    "id": "real_12",
+    "file": "media/real_12.jpg",
+    "cat": "lighting_sconces",
+    "roomTag": "אורחים / הורים",
+    "title": "זוג פמוטי קיר בהילים רכים משני צידי המראה + ברזי פליז בהירים",
+    "project": "Classic Sconce Pairing · Becki Owens",
+    "sourceName": "Becki Owens",
+    "sourceUrl": "https://beckiowens.com/get-the-look-vanity-vignette-for-under-1000/",
+    "whyWow": "תאורה חמה בגובה הפנים משני צידי המראה מעלימה צללים קשים ויוצרת אווירה של מלון בוטיק רגוע ומפנק.",
+    "house440Tip": "מראה איך פמוטים רכים מבליטים כיור משטח חם ומראה ממוסגרת עדינה.",
+    "width": 682,
+    "height": 1023
+  },
+  {
+    "id": "real_13",
+    "file": "media/real_13.jpg",
+    "cat": "lighting_sconces",
+    "roomTag": "הורים / ילדים",
+    "title": "תאורת קיר כדורית נקייה מעל מראה גדולה + ארון אלון במראה מינימליסטי",
+    "project": "Sanctuary Vanity Lighting · Becki Owens",
+    "sourceName": "Becki Owens",
+    "sourceUrl": "https://beckiowens.com/our-favorite-alternative-to-bathroom-vanity-lighting/",
+    "whyWow": "הפמוטים מעניקים פיסול ואור רחב על פני כל המראה, בלי שום תחושת עומס ועם ארון אלון בהיר בעל משטח אבן עשירה.",
+    "house440Tip": "אופציה מעולה לשלב בהורים או בילדים במקום תאורה שטוחה של קבלן.",
+    "width": 800,
+    "height": 1198
+  },
+  {
+    "id": "real_14",
+    "file": "media/real_14.jpg",
+    "cat": "hallway_powder",
+    "roomTag": "נטילת ידיים (חזית הבית)",
+    "title": "מבט מסדרון ממוסגר בעץ חמים לעבר כיור, מראה דקה ופמוטי קיר",
+    "project": "Framed Wood Entry Vignette · Becki Owens",
+    "sourceName": "Becki Owens",
+    "sourceUrl": "https://beckiowens.com/a-dreamy-bathroom-that-nails-this-trending-color-combo/",
+    "whyWow": "בדיוק מה שורד תיארה ל-hw_01: כיור שנמצא בחזית הבית וצריך להיראות כמו פינה דקורטיבית מוארת ומזמינה המתכתבת עם העץ.",
+    "house440Tip": "מדגים איך משקוף עץ/ארון חמים, אבן שמנת ופמוטי קיר הופכים נישת נטילת ידיים לתמונה.",
+    "width": 800,
+    "height": 962
+  },
+  {
+    "id": "real_15",
+    "file": "media/real_15.jpg",
+    "cat": "hallway_powder",
+    "roomTag": "נטילת ידיים (חזית הבית)",
+    "title": "יחידת אלון טבעי קומפקטית (50–60 ס\"מ) עם מדף פתוח ומראה עגולה",
+    "project": "Compact Oak & Round Mirror · Becki Owens",
+    "sourceName": "Becki Owens",
+    "sourceUrl": "https://beckiowens.com/our-favorite-alternative-to-bathroom-vanity-lighting/",
+    "whyWow": "מראה עגולה מרככת את המעבר במסדרון, ועץ האלון החמים עם הכיור המונח יוצרים מראה בוטיק כפרי-מודרני כבר מהכניסה.",
+    "house440Tip": "רפרנס ישיר למידות של hw_01: ארון קומפקטי מעץ חם, משטח וכיור דקורטיבי ומראה עגולה.",
+    "width": 800,
+    "height": 1200
+  },
+  {
+    "id": "real_16",
+    "file": "media/real_16.jpg",
+    "cat": "hallway_powder",
+    "roomTag": "נטילת ידיים / שירותי אורחים",
+    "title": "כיור אבן עבה מפוסל על שלד אלון חמים — פריט אומן בכניסה לבית",
+    "project": "Slate Basin & Warm Oak Stand · Becki Owens",
+    "sourceName": "Becki Owens",
+    "sourceUrl": "https://beckiowens.com/becki-owens-living-lighting-and-rug-sale/",
+    "whyWow": "קווים נקיים עם עומק אבן אמיתי ועץ חם למטה — נותן 'קריצה' דקורטיבית מיידית בחלל קטן בלי להיות כבד.",
+    "house440Tip": "כיוון נהדר לשדרוג hw_01 אם תעבירו את הרובוט לחדר הכביסה ותפנו מקום לארון/מגירה מרשימה יותר.",
+    "width": 800,
+    "height": 1200
+  }
+];
+
+const STATE_KEY = "h440_inspiration_state_v1";
+const CLOUD_ENDPOINT = "/api/state?scope=inspiration";
+
+let state = loadLocalState();
+let waCat = "all";
+let waOnlyFavs = false;
+let waOnlyNotes = false;
+
+let realCat = "all";
+let realOnlyFavs = false;
+let realOnlyNotes = false;
+
+let saveTimer = null;
+let cloudAvailable = false;
+
+function loadLocalState() {
+  try {
+    const raw = localStorage.getItem(STATE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return {
+        favs: Array.isArray(parsed.favs) ? parsed.favs : [],
+        notes: parsed.notes && typeof parsed.notes === "object" ? parsed.notes : {},
+        updatedAt: typeof parsed.updatedAt === "number" ? parsed.updatedAt : 0,
+      };
+    }
+  } catch (e) {}
+  return { favs: [], notes: {}, updatedAt: 0 };
+}
+
+function persistLocal() {
+  try {
+    localStorage.setItem(STATE_KEY, JSON.stringify({
+      favs: state.favs,
+      notes: state.notes,
+      updatedAt: state.updatedAt,
+    }));
+  } catch (e) {}
+}
+
+function setSyncStatus(mode, label) {
+  const btn = document.getElementById("cloudSyncBtn");
+  if (!btn) return;
+  btn.textContent = label;
+  btn.classList.toggle("cloud-ok", mode === "ok");
+}
+
+async function pushCloudState() {
+  if (!cloudAvailable) return;
+  setSyncStatus("syncing", "☁️ שומר...");
+  try {
+    const res = await fetch(CLOUD_ENDPOINT, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        favs: state.favs,
+        notes: state.notes,
+        roomNotes: {},
+        updatedAt: state.updatedAt,
+      }),
+    });
+    if (res.ok) {
+      const data = await res.json();
+      if (data && data.cloud) {
+        setSyncStatus("ok", "☁️ מסונכרן בענן");
+        return;
+      }
+    }
+    setSyncStatus("warn", "⚠️ שגיאת סנכרון");
+  } catch (e) {
+    setSyncStatus("warn", "⚠️ שמור מקומית");
+  }
+}
+
+function saveState() {
+  state.updatedAt = Date.now();
+  persistLocal();
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(pushCloudState, 650);
+}
+
+async function initCloudSync() {
+  if (window.location.protocol === "file:" || window.location.hostname.endsWith("github.io")) {
+    setSyncStatus("warn", "💾 שמור בדפדפן");
+    return;
+  }
+  try {
+    const res = await fetch(CLOUD_ENDPOINT, { cache: "no-store" });
+    if (!res.ok) {
+      setSyncStatus("warn", "💾 שמור בדפדפן");
+      return;
+    }
+    const data = await res.json();
+    if (!data || !data.cloud) {
+      setSyncStatus("warn", "💾 שמור בדפדפן");
+      return;
+    }
+    cloudAvailable = true;
+    const srv = data.state;
+    if (srv) {
+      const mergedFavs = Array.from(new Set([...(Array.isArray(srv.favs) ? srv.favs : []), ...state.favs]));
+      const mergedNotes = Object.assign({}, srv.notes || {}, state.notes || {});
+      const changed = JSON.stringify(mergedFavs) !== JSON.stringify(srv.favs || []) || JSON.stringify(mergedNotes) !== JSON.stringify(srv.notes || {});
+      state.favs = mergedFavs;
+      state.notes = mergedNotes;
+      state.updatedAt = Math.max(state.updatedAt, srv.updatedAt || 0);
+      persistLocal();
+      if (changed) pushCloudState();
+    } else if (state.favs.length > 0 || Object.keys(state.notes).length > 0) {
+      pushCloudState();
+    }
+    setSyncStatus("ok", "☁️ מסונכרן בענן");
+    renderAll();
+  } catch (e) {
+    setSyncStatus("warn", "💾 שמור בדפדפן");
+  }
+}
+
+function escapeHtml(str) {
+  return String(str || "").replace(/[&<>"']/g, s => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[s]));
+}
+
+function hasNote(id) {
+  return Boolean(state.notes[id] && state.notes[id].trim().length > 0);
+}
+
+function catLabel(cat) {
+  if (cat === "bath") return "🛁 חדרי רחצה וכביסה";
+  if (cat === "kitchen") return "🍳 מטבח ואחסון";
+  return "✨ עיצוב ואווירה";
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.style.display = "block";
+  clearTimeout(t._tm);
+  t._tm = setTimeout(() => { t.style.display = "none"; }, 2600);
+}
+
+function updateToolbarCounts() {
+  const waFavs = WA_ITEMS.filter(x => state.favs.includes(x.id)).length;
+  const waNotes = WA_ITEMS.filter(x => hasNote(x.id)).length;
+  const rFavs = REAL_REFS.filter(x => state.favs.includes(x.id)).length;
+  const rNotes = REAL_REFS.filter(x => hasNote(x.id)).length;
+  document.getElementById("waOnlyFavsBtn").textContent = `⭐ מועדפים (${waFavs})`;
+  document.getElementById("waOnlyNotesBtn").textContent = `📝 עם הערות (${waNotes})`;
+  document.getElementById("realOnlyFavsBtn").textContent = `⭐ מועדפים (${rFavs})`;
+  document.getElementById("realOnlyNotesBtn").textContent = `📝 עם הערות (${rNotes})`;
+}
+
+function toggleFav(id) {
+  const i = state.favs.indexOf(id);
+  if (i >= 0) state.favs.splice(i, 1);
+  else state.favs.push(id);
+  saveState();
+  renderAll();
+}
+
+function updateNote(id, val) {
+  if (val && val.trim()) state.notes[id] = val;
+  else delete state.notes[id];
+  saveState();
+  updateToolbarCounts();
+  const card = document.querySelector(`.item-card[data-id="${id}"]`);
+  if (card) {
+    const activeNote = hasNote(id);
+    card.classList.toggle("has-note", activeNote);
+    const badge = card.querySelector(".badge-note-ind");
+    if (badge) badge.style.display = activeNote ? "inline-block" : "none";
+  }
+}
+
+function renderWaGrid() {
+  const grid = document.getElementById("waGrid");
+  const q = (document.getElementById("waSearchBox").value || "").trim().toLowerCase();
+
+  const filtered = WA_ITEMS.filter(it => {
+    if (waCat !== "all" && it.cat !== waCat) return false;
+    if (waOnlyFavs && !state.favs.includes(it.id)) return false;
+    if (waOnlyNotes && !hasNote(it.id)) return false;
+    if (q) {
+      const hay = `${it.numLabel} ${it.creator} ${it.title} ${it.caption} ${it.fullCaption || ""} ${state.notes[it.id] || ""}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  document.getElementById("waCounter").textContent = `מציג ${filtered.length} מתוך ${WA_ITEMS.length}`;
+
+  grid.innerHTML = filtered.map(it => {
+    const isFav = state.favs.includes(it.id);
+    const noted = hasNote(it.id);
+    const noteText = state.notes[it.id] || "";
+    const mediaHtml = it.thumb
+      ? `<div class="thumb-box" onclick="openWaLb('${it.id}')">
+           <img src="${it.thumb}?v=3" alt="${escapeHtml(it.title)}" loading="lazy" />
+           <span class="badge-tr">${catLabel(it.cat)}</span>
+           <span class="badge-tl ${it.platform}">${escapeHtml(it.numLabel)}</span>
+           <span class="badge-note-ind" style="display:${noted ? "inline-block" : "none"};">📝 הערה</span>
+         </div>`
+      : `<div class="no-thumb">
+           <span class="badge-tr">${catLabel(it.cat)}</span>
+           <span class="badge-tl ${it.platform}">${escapeHtml(it.numLabel)}</span>
+           <span class="badge-note-ind" style="display:${noted ? "inline-block" : "none"};">📝 הערה</span>
+           <div style="font-size:1.5rem;margin-bottom:6px;">🎬</div>
+           <div>תצוגה מקדימה זמינה ישירות בפתיחה במקור ↗</div>
+         </div>`;
+
+    const linkHtml = it.url
+      ? `<a class="src-link" href="${it.url}" target="_blank" rel="noopener noreferrer">פתיחה במקור ↗</a>`
+      : `<span class="src-link" style="color:var(--muted);">צילום וואטסאפ שמור</span>`;
+
+    return `
+      <article class="item-card ${isFav ? "is-fav" : ""} ${noted ? "has-note" : ""}" data-id="${it.id}">
+        ${mediaHtml}
+        <div class="card-body">
+          <div class="card-meta">
+            <span>${escapeHtml(it.creator)}</span>
+          </div>
+          <p class="card-desc">${escapeHtml(it.caption)}</p>
+          <div class="card-actions">
+            <div class="act-row">
+              <button type="button" class="fav-btn ${isFav ? "active" : ""}" onclick="toggleFav('${it.id}')">
+                ${isFav ? "⭐ במועדפים" : "☆ סמן אהבתי"}
+              </button>
+              ${linkHtml}
+            </div>
+            <textarea class="note-inp" placeholder="מה בדיוק אהבנו כאן? (למשל: הגוון של העץ / הכיור / התאורה / האריחים)..." oninput="updateNote('${it.id}', this.value)">${escapeHtml(noteText)}</textarea>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function renderRealRefs() {
+  const grid = document.getElementById("realGrid");
+  const q = (document.getElementById("realSearchBox").value || "").trim().toLowerCase();
+
+  const filtered = REAL_REFS.filter(r => {
+    if (realCat !== "all" && r.cat !== realCat) return false;
+    if (realOnlyFavs && !state.favs.includes(r.id)) return false;
+    if (realOnlyNotes && !hasNote(r.id)) return false;
+    if (q) {
+      const hay = `${r.title} ${r.roomTag} ${r.project} ${r.whyWow} ${r.house440Tip} ${state.notes[r.id] || ""}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  document.getElementById("realCounter").textContent = `מציג ${filtered.length} מתוך ${REAL_REFS.length} צילומים אמיתיים`;
+
+  grid.innerHTML = filtered.map(r => {
+    const isFav = state.favs.includes(r.id);
+    const noted = hasNote(r.id);
+    const noteText = state.notes[r.id] || "";
+    return `
+      <article class="item-card ${isFav ? "is-fav" : ""} ${noted ? "has-note" : ""}" data-id="${r.id}">
+        <div class="thumb-box real-ratio" onclick="openRealLb('${r.id}')">
+          <img src="${r.file}?v=2" alt="${escapeHtml(r.title)}" loading="lazy" />
+          <span class="badge-tr">${escapeHtml(r.roomTag)}</span>
+          <span class="badge-tl">${escapeHtml(r.sourceName)} · אמיתי</span>
+          <span class="badge-note-ind" style="display:${noted ? "inline-block" : "none"};">📝 הערה</span>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span>${escapeHtml(r.project)}</span>
+            <span>#${r.id.replace("real_", "")}</span>
+          </div>
+          <h3 class="card-title">${escapeHtml(r.title)}</h3>
+          <p class="real-why"><b>למה העין מתאהבת:</b> ${escapeHtml(r.whyWow)}</p>
+          <p class="real-tip"><b>לבית 440:</b> ${escapeHtml(r.house440Tip)}</p>
+          <div class="card-actions">
+            <div class="act-row">
+              <button type="button" class="fav-btn ${isFav ? "active" : ""}" onclick="toggleFav('${r.id}')">
+                ${isFav ? "⭐ במועדפים" : "☆ סמן אהבתי"}
+              </button>
+              <a class="src-link" href="${r.sourceUrl}" target="_blank" rel="noopener noreferrer">מקור הפרויקט ↗</a>
+            </div>
+            <textarea class="note-inp" placeholder="מה בדיוק אהבנו כאן? (למשל: ארון האלון / הסף / פמוטי הקיר)..." oninput="updateNote('${r.id}', this.value)">${escapeHtml(noteText)}</textarea>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function renderAll() {
+  updateToolbarCounts();
+  renderWaGrid();
+  renderRealRefs();
+}
+
+const lb = document.getElementById("lb");
+const lbImg = document.getElementById("lbImg");
+const lbCap = document.getElementById("lbCap");
+const lbLink = document.getElementById("lbLink");
+
+function openLb(src, cap, linkUrl) {
+  lbImg.src = src;
+  lbCap.textContent = cap;
+  if (linkUrl) {
+    lbLink.href = linkUrl;
+    lbLink.style.display = "inline-block";
+  } else {
+    lbLink.style.display = "none";
+  }
+  lb.classList.add("open");
+}
+function openWaLb(id) {
+  const it = WA_ITEMS.find(x => x.id === id);
+  if (!it || !it.thumb) return;
+  openLb(`${it.thumb}?v=3`, `${it.numLabel} · ${it.creator} — ${it.fullCaption || it.caption}`, it.url);
+}
+function openRealLb(id) {
+  const r = REAL_REFS.find(x => x.id === id);
+  if (!r) return;
+  openLb(`${r.file}?v=2`, `${r.title} — ${r.whyWow} (לבית 440: ${r.house440Tip})`, r.sourceUrl);
+}
+function closeLb() { lb.classList.remove("open"); }
+
+document.querySelectorAll(".fbtn[data-wacat]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".fbtn[data-wacat]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    waCat = btn.dataset.wacat;
+    renderWaGrid();
+  });
+});
+document.getElementById("waOnlyFavsBtn").addEventListener("click", function() {
+  waOnlyFavs = !waOnlyFavs;
+  this.classList.toggle("active", waOnlyFavs);
+  renderWaGrid();
+});
+document.getElementById("waOnlyNotesBtn").addEventListener("click", function() {
+  waOnlyNotes = !waOnlyNotes;
+  this.classList.toggle("active", waOnlyNotes);
+  renderWaGrid();
+});
+document.getElementById("waSearchBox").addEventListener("input", renderWaGrid);
+
+document.querySelectorAll(".rbtn[data-rcat]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".rbtn[data-rcat]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    realCat = btn.dataset.rcat;
+    renderRealRefs();
+  });
+});
+document.getElementById("realOnlyFavsBtn").addEventListener("click", function() {
+  realOnlyFavs = !realOnlyFavs;
+  this.classList.toggle("active", realOnlyFavs);
+  renderRealRefs();
+});
+document.getElementById("realOnlyNotesBtn").addEventListener("click", function() {
+  realOnlyNotes = !realOnlyNotes;
+  this.classList.toggle("active", realOnlyNotes);
+  renderRealRefs();
+});
+document.getElementById("realSearchBox").addEventListener("input", renderRealRefs);
+
+document.getElementById("cloudSyncBtn").addEventListener("click", initCloudSync);
+
+document.getElementById("copySummaryBtn").addEventListener("click", async () => {
+  const lines = ["📷 *בחירות ומה אהבנו בהשראות — בית 440:*"];
+  let count = 0;
+
+  WA_ITEMS.forEach(it => {
+    const f = state.favs.includes(it.id);
+    const n = hasNote(it.id);
+    if (f || n) {
+      count++;
+      lines.push(`• ${f ? "⭐ " : ""}[${it.numLabel}] ${it.creator} (${catLabel(it.cat)})`);
+      if (it.url) lines.push(`  🔗 ${it.url}`);
+      if (n) lines.push(`  📝 מה אהבנו: ${state.notes[it.id].trim()}`);
+    }
+  });
+
+  REAL_REFS.forEach(r => {
+    const f = state.favs.includes(r.id);
+    const n = hasNote(r.id);
+    if (f || n) {
+      count++;
+      lines.push(`• ${f ? "⭐ " : ""}[${r.id}] ${r.title} (${r.roomTag})`);
+      if (n) lines.push(`  📝 מה אהבנו: ${state.notes[r.id].trim()}`);
+    }
+  });
+
+  if (count === 0) {
+    showToast("עדיין לא סומנו ⭐ או הערות על ההשראות.");
+    return;
+  }
+  const txt = lines.join("\n");
+  try {
+    await navigator.clipboard.writeText(txt);
+    showToast("הסיכום המלא הועתק ללוח 📋");
+  } catch (e) {
+    prompt("העתיקו מכאן (Ctrl+C):", txt);
+  }
+});
+
+renderAll();
+initCloudSync();
+</script>
+</body>
+</html>

@@ -1,0 +1,3345 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex,nofollow,noarchive" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230b1120%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2734%27 text-anchor=%27middle%27%3E%F0%9F%9B%81%3C/text%3E%3C/svg%3E" />
+<title>סטודיו חדרי רחצה וכביסה | בית 440 קדומים</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --panel: #162033;
+    --panel2: #1e293b;
+    --border: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #0ea5e9;
+    --teal: #14b8a6;
+    --purple: #a855f7;
+    --gold: #fbbf24;
+    --danger: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Topbar */
+  .topbar {
+    background: #070c17;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .brand h1 { margin: 0; font-size: 1.12rem; color: #f8fafc; font-weight: 800; }
+  .brand p { margin: 3px 0 0; font-size: 0.79rem; color: var(--muted); }
+  .top-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .top-pill {
+    background: rgba(20, 184, 166, 0.14);
+    border: 1px solid rgba(20, 184, 166, 0.4);
+    color: #5eead4;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .logout-btn {
+    background: #1e293b;
+    color: #cbd5e1;
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .logout-btn:hover { border-color: #f87171; color: #fecaca; }
+
+  .sync-btn {
+    background: rgba(56, 189, 248, 0.12);
+    border-color: rgba(56, 189, 248, 0.45);
+    color: #bae6fd;
+    font-family: inherit;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .sync-btn:hover { border-color: #38bdf8; background: rgba(56, 189, 248, 0.22); }
+  .sync-btn.cloud-ok { background: rgba(34, 197, 94, 0.14); border-color: rgba(34, 197, 94, 0.45); color: #86efac; }
+  .sync-btn.cloud-local { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.45); color: #fde68a; }
+
+  .family-bar {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 8px;
+    padding: 4px 2px 10px;
+    margin-bottom: 6px;
+    scrollbar-width: thin;
+  }
+  .family-pill {
+    flex-shrink: 0;
+    background: #111b2e;
+    color: #cbd5e1;
+    border: 1px solid #334155;
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .family-pill:hover { border-color: #38bdf8; }
+  .family-pill.active {
+    background: linear-gradient(135deg, #0284c7, #0f766e);
+    border-color: #5eead4;
+    color: #ffffff;
+  }
+  .family-pill .f-cnt {
+    background: rgba(15, 23, 42, 0.72);
+    border-radius: 999px;
+    padding: 1px 7px;
+    font-size: 0.72rem;
+    color: #94a3b8;
+  }
+  .family-pill.active .f-cnt { color: #e2e8f0; }
+
+  .container {
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 14px 18px 42px;
+  }
+
+  /* Room Tabs */
+  .room-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .room-tab {
+    background: var(--panel);
+    color: #cbd5e1;
+    border: 1.5px solid var(--border);
+    padding: 9px 14px;
+    border-radius: 12px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: border-color 0.15s, background 0.15s, transform 0.1s;
+  }
+  .room-tab:hover { border-color: #38bdf8; }
+  .room-tab.active {
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.25), rgba(20, 184, 166, 0.22));
+    border-color: #38bdf8;
+    color: #fff;
+  }
+  .room-tab.summary-tab.active {
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(217, 119, 6, 0.2));
+    border-color: var(--gold);
+    color: #fef3c7;
+  }
+  .tab-count {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 999px;
+    padding: 1px 8px;
+    font-size: 0.74rem;
+    color: #94a3b8;
+  }
+  .tab-star {
+    background: rgba(251, 191, 36, 0.18);
+    border: 1px solid rgba(251, 191, 36, 0.55);
+    color: #fde68a;
+    border-radius: 999px;
+    padding: 1px 7px;
+    font-size: 0.72rem;
+  }
+  .tab-note {
+    background: rgba(245, 158, 11, 0.22);
+    border: 1px solid rgba(245, 158, 11, 0.7);
+    color: #fde68a;
+    border-radius: 999px;
+    padding: 1px 7px;
+    font-size: 0.72rem;
+  }
+
+  /* Spec Banner */
+  .spec-banner {
+    background: rgba(22, 32, 51, 0.85);
+    border: 1px solid var(--border);
+    border-right: 4px solid var(--teal);
+    border-radius: 12px;
+    padding: 11px 15px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .spec-banner-main h2 {
+    margin: 0 0 4px;
+    font-size: 1rem;
+    color: #f8fafc;
+  }
+  .spec-banner-main p {
+    margin: 0;
+    font-size: 0.81rem;
+    color: #cbd5e1;
+    line-height: 1.45;
+  }
+  .spec-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .spec-chip {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.74rem;
+    color: #93c5fd;
+    font-weight: 600;
+  }
+  .spec-chip.lock { color: #86efac; border-color: rgba(34, 197, 94, 0.4); }
+
+  /* Controls Bar */
+  .controls-bar {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .pill-btn {
+    background: #0f172a;
+    color: #cbd5e1;
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .pill-btn:hover { border-color: #38bdf8; }
+  .pill-btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .pill-btn.fav-pill.active { background: #b45309; border-color: var(--gold); color: #fff; }
+  .pill-btn.note-pill { border-color: rgba(245, 158, 11, 0.55); color: #fde68a; }
+  .pill-btn.note-pill.active { background: #b45309; border-color: #fbbf24; color: #fff; }
+  .pill-btn.cam-pill.active { background: #0f766e; border-color: #2dd4bf; color: #fff; }
+
+  /* Concept Cards Strip / Grid */
+  .concept-strip {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding: 4px 2px 10px;
+    margin-bottom: 14px;
+    scrollbar-color: #475569 #0f172a;
+  }
+  .concept-strip.expanded {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+    overflow-x: visible;
+  }
+  .c-card {
+    position: relative;
+    min-width: 188px;
+    max-width: 205px;
+    flex-shrink: 0;
+    background: var(--panel);
+    border: 2px solid var(--border);
+    border-radius: 13px;
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.15s, transform 0.12s;
+  }
+  .concept-strip.expanded .c-card { min-width: 0; max-width: none; }
+  .c-card:hover { border-color: #38bdf8; transform: translateY(-2px); }
+  .c-card.has-note { border-color: rgba(245, 158, 11, 0.75); }
+  .c-card.active { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.3); }
+  .c-card.is-right { border-color: var(--teal); box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.3); }
+  .c-card.is-left { border-color: var(--purple); box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.3); }
+  .note-tag-pill {
+    display: none;
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 4;
+    background: rgba(120, 53, 15, 0.92);
+    color: #fde68a;
+    border: 1px solid rgba(251, 191, 36, 0.72);
+    border-radius: 999px;
+    padding: 2px 8px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    pointer-events: none;
+  }
+  .c-card.has-note .note-tag-pill { display: inline-flex; }
+  .c-card.is-right .note-tag-pill, .c-card.is-left .note-tag-pill { top: 34px; }
+  .c-note-preview {
+    display: none;
+    margin-top: 6px;
+    padding: 4px 7px;
+    border-radius: 7px;
+    background: rgba(245, 158, 11, 0.13);
+    border: 1px solid rgba(245, 158, 11, 0.38);
+    color: #fde68a;
+    font-size: 0.73rem;
+    line-height: 1.35;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  .c-card.has-note .c-note-preview { display: -webkit-box; }
+  .c-thumb-wrap {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    background: #090e1a;
+    overflow: hidden;
+    position: relative;
+  }
+  .c-thumb-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .c-card-body { padding: 8px 10px 6px; flex: 1; }
+  .c-badge {
+    display: inline-block;
+    background: rgba(14, 165, 233, 0.16);
+    color: #7dd3fc;
+    border: 1px solid rgba(14, 165, 233, 0.35);
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .c-title { font-weight: 700; font-size: 0.84rem; margin-bottom: 6px; color: #f8fafc; line-height: 1.28; }
+  .swatches { display: flex; gap: 5px; align-items: center; }
+  .swatch {
+    width: 15px;
+    height: 15px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    display: inline-block;
+  }
+  .fav-btn {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 5;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.84);
+    color: #cbd5e1;
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    cursor: pointer;
+    font-size: 0.92rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .fav-btn.faved {
+    color: var(--gold);
+    border-color: var(--gold);
+    background: rgba(120, 53, 15, 0.9);
+  }
+  .side-pill {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 4;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.69rem;
+    font-weight: 700;
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+  }
+  .side-pill.right { background: #0d9488; border: 1px solid #5eead4; }
+  .side-pill.left { background: #7e22ce; border: 1px solid #d8b4fe; }
+  .card-pick-row { display: flex; gap: 5px; padding: 0 8px 8px; }
+  .pick-btn {
+    flex: 1;
+    background: #0f172a;
+    color: #cbd5e1;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 4px 5px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .pick-btn.active-a { background: #0d9488; border-color: #5eead4; color: #fff; }
+  .pick-btn.active-b { background: #7e22ce; border-color: #d8b4fe; color: #fff; }
+
+  /* Viewer Stage */
+  .viewer-panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+  }
+  .hero-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 960px) {
+    .hero-layout { grid-template-columns: 1fr; }
+  }
+  .hero-media {
+    background: #090e1a;
+    border: 1px solid #263348;
+    border-radius: 14px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-img-box {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+  .hero-img-box.pair-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 900px) {
+    .hero-img-box.pair-grid { grid-template-columns: 1fr; }
+  }
+  .hero-shot {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+  .hero-shot img {
+    width: 100%;
+    max-width: 520px;
+    max-height: 76vh;
+    aspect-ratio: 3 / 4;
+    object-fit: contain;
+    border-radius: 10px;
+    cursor: zoom-in;
+    display: block;
+    background: #050811;
+  }
+  .hero-img-box.pair-grid .hero-shot img {
+    max-height: 62vh;
+  }
+  .shot-caption {
+    margin-top: 6px;
+    font-size: 0.77rem;
+    color: #94a3b8;
+    font-weight: 600;
+  }
+
+  /* Material Spec Card */
+  .detail-card {
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .detail-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .detail-top h3 { margin: 4px 0 0; font-size: 1.18rem; color: #f8fafc; }
+  .detail-desc {
+    margin: 0 0 14px;
+    color: #cbd5e1;
+    font-size: 0.87rem;
+    line-height: 1.5;
+  }
+  .action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .btn-action {
+    background: var(--panel2);
+    color: #e2e8f0;
+    border: 1px solid var(--border);
+    padding: 7px 12px;
+    border-radius: 9px;
+    font-size: 0.81rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-action:hover { border-color: #38bdf8; }
+  .btn-action.fav-on { background: rgba(251, 191, 36, 0.18); border-color: var(--gold); color: #fde68a; }
+  .spec-table {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .spec-row {
+    background: #162033;
+    border: 1px solid #263348;
+    border-radius: 9px;
+    padding: 8px 11px;
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 8px;
+    align-items: baseline;
+  }
+  .spec-key { font-size: 0.77rem; color: #94a3b8; font-weight: 700; }
+  .spec-val { font-size: 0.83rem; color: #f1f5f9; }
+  .notes-box label {
+    display: block;
+    font-size: 0.79rem;
+    color: #93c5fd;
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+  .notes-box textarea {
+    width: 100%;
+    min-height: 68px;
+    background: #0b1120;
+    color: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 0.84rem;
+    resize: vertical;
+  }
+  .notes-box textarea:focus { outline: none; border-color: var(--accent); }
+
+  /* Compare Mode */
+  .compare-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .compare-selects { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .compare-selects label { font-size: 0.82rem; font-weight: 700; color: #cbd5e1; }
+  .compare-selects select {
+    background: #0f172a;
+    color: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-family: inherit;
+    font-size: 0.82rem;
+  }
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 820px) { .compare-grid { grid-template-columns: 1fr; } }
+  .compare-col {
+    background: #0f172a;
+    border: 2px solid var(--border);
+    border-radius: 13px;
+    padding: 12px;
+  }
+  .compare-col.col-a { border-color: var(--teal); }
+  .compare-col.col-b { border-color: var(--purple); }
+  .compare-col-hdr {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .compare-tag {
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: #fff;
+  }
+  .compare-tag.a { background: #0d9488; }
+  .compare-tag.b { background: #7e22ce; }
+  .compare-col img {
+    width: 100%;
+    max-height: 66vh;
+    aspect-ratio: 3 / 4;
+    object-fit: contain;
+    border-radius: 9px;
+    background: #050811;
+    cursor: zoom-in;
+    display: block;
+    margin-bottom: 10px;
+  }
+  .compare-mini-specs {
+    font-size: 0.8rem;
+    color: #cbd5e1;
+    line-height: 1.5;
+  }
+
+  /* Slider 3D vs AI Mode */
+  .slider-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .slider-header {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .slider-stage {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    aspect-ratio: 3 / 4;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 2px solid var(--border);
+    background: #050811;
+    user-select: none;
+    touch-action: none;
+    cursor: ew-resize;
+  }
+  .slider-stage img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    display: block;
+  }
+  .slider-top-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .slider-divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: #38bdf8;
+    box-shadow: 0 0 12px rgba(14, 165, 233, 0.9);
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+  .slider-knob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    background: #0ea5e9;
+    border: 2px solid #fff;
+    color: #fff;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.65);
+  }
+  .slider-badge-label {
+    position: absolute;
+    top: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    background: rgba(7, 12, 23, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    color: #f8fafc;
+    z-index: 4;
+    pointer-events: none;
+  }
+  .slider-badge-label.left-tag { left: 12px; border-color: #38bdf8; }
+  .slider-badge-label.right-tag { right: 12px; border-color: #2dd4bf; }
+  .slider-range {
+    width: 100%;
+    max-width: 560px;
+    accent-color: #0ea5e9;
+    cursor: pointer;
+  }
+
+  /* Summary & Export View */
+  .summary-panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+  }
+  .summary-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .summary-header h2 { margin: 0 0 4px; font-size: 1.2rem; }
+  .summary-header p { margin: 0; font-size: 0.84rem; color: var(--muted); }
+  .primary-btn {
+    background: linear-gradient(135deg, #0ea5e9, #14b8a6);
+    color: #082f49;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 0.85rem;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .danger-btn {
+    background: rgba(239, 68, 68, 0.14);
+    color: #fecaca;
+    border: 1px solid rgba(239, 68, 68, 0.45);
+    padding: 8px 13px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.82rem;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .summary-room-block {
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  .summary-room-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .summary-room-head h3 { margin: 0; font-size: 1rem; color: #7dd3fc; }
+  .summary-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .sum-card {
+    background: #162033;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 9px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .sum-card img {
+    width: 72px;
+    height: 96px;
+    object-fit: cover;
+    border-radius: 7px;
+    cursor: zoom-in;
+    flex-shrink: 0;
+  }
+  .sum-card-info h4 { margin: 0 0 4px; font-size: 0.88rem; color: #f8fafc; }
+  .sum-card-info p { margin: 0 0 4px; font-size: 0.77rem; color: #cbd5e1; line-height: 1.4; }
+  .sum-empty {
+    font-size: 0.82rem;
+    color: #94a3b8;
+    padding: 8px 0;
+  }
+  .locked-rules-box {
+    background: rgba(20, 184, 166, 0.08);
+    border: 1px solid rgba(20, 184, 166, 0.35);
+    border-radius: 12px;
+    padding: 12px 15px;
+    margin-top: 14px;
+    font-size: 0.82rem;
+    color: #cbd5e1;
+    line-height: 1.6;
+  }
+
+  /* Lightbox & Toast */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 7, 18, 0.92);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox-inner {
+    position: relative;
+    max-width: 92vw;
+    max-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .lightbox-inner img {
+    max-width: 90vw;
+    max-height: 84vh;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75);
+  }
+  .lightbox-caption { color: #e2e8f0; font-size: 0.9rem; font-weight: 700; text-align: center; }
+  .lightbox-close {
+    position: fixed;
+    top: 16px;
+    left: 20px;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    background: #1e293b;
+    color: #fff;
+    border: 1px solid #475569;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0f766e;
+    color: #fff;
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    z-index: 120;
+  }
+  .toast.show { opacity: 1; }
+
+  @media print {
+    body { background: #fff !important; color: #000 !important; }
+    .topbar, .room-tabs, .controls-bar, .action-row, .logout-btn, .primary-btn, .danger-btn, .pill-btn { display: none !important; }
+    .summary-panel, .summary-room-block, .sum-card {
+      background: #fff !important;
+      color: #000 !important;
+      border-color: #ccc !important;
+    }
+    .sum-card-info h4, .sum-card-info p, .summary-room-head h3 { color: #000 !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <h1>🛁 סטודיו בחירת עיצובים לחדרי רחצה וכביסה · בית 440</h1>
+    <p>הבית החדש · דגם רקפת · נעול למידות ה־CAD ולקובץ גוטשטיין</p>
+  </div>
+  <div class="top-actions">
+    <span class="top-pill">5 חדרים · 75 עיצובים ב־14 משפחות · 134 הדמיות + 13 עוגני 3D</span>
+    <button type="button" class="top-pill sync-btn" id="cloudSyncBtn" style="display:none;" title="רענון מועדפים והערות מהענן">☁️ בודק סנכרון...</button>
+    <a class="logout-btn" style="text-decoration:none;border-color:rgba(245,158,11,0.45);color:#fde68a;" href="inspiration/index.html" target="_blank" rel="noopener">📷 השראות אמיתיות (לא AI)</a>
+    <form id="logoutForm" method="POST" action="/__auth/logout" style="display:none;margin:0;">
+      <button type="submit" class="logout-btn">🚪 יציאה</button>
+    </form>
+  </div>
+</header>
+
+<main class="container">
+  <nav class="room-tabs" id="roomTabs" aria-label="בחירת חדר"></nav>
+  <section id="studioRoot"></section>
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+  <button type="button" class="lightbox-close" id="lightboxClose" aria-label="סגירה">✕</button>
+  <div class="lightbox-inner">
+    <img id="lightboxImg" src="" alt="" />
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const BATH_FAMILIES = [
+  { id: "all", label: "⭐ הכל" },
+  { id: "travertine_warm", label: "🏜️ טרוורטין ואבן חמה" },
+  { id: "rosegold_quiet", label: "💎 אפור שקט ורוז גולד" },
+  { id: "botanical_sage", label: "🌿 בוטני ומרווה" },
+  { id: "terracotta_blush", label: "🍑 טרקוטה ובלאש" },
+  { id: "coastal_blue", label: "🌊 כחולים וצפחה" },
+  { id: "luxury_dark", label: "🏛️ יוקרה ושיש דרמטי" },
+  { id: "japandi_zen", label: "🎋 ג׳פנדי וזן" },
+  { id: "nordic_microcement", label: "🌫️ מיקרוצמנט ואורבני" },
+  { id: "geometric_pattern", label: "🔷 שברון וגאומטריה" },
+  { id: "mediterranean_mocha", label: "☕ מוקה וזליג׳" },
+  { id: "smoked_marble", label: "🖤 שיש מעושן ודרמה" },
+  { id: "soft_parisian", label: "🏛️ קלאסי־פריזאי ושייקר" },
+  { id: "alpine_wood_spa", label: "🪵 ספא אלפיני ועץ" },
+  { id: "tactile_wave_3d", label: "🌊 יוקרה טקטילית 3D" }
+];
+
+const STUDIO_DATA = {
+  rooms: [
+    {
+      id: "master_bath",
+      title: "מקלחת הורים (קומה א')",
+      shortTitle: "מקלחת הורים",
+      icon: "🚿",
+      dims: "145×281 ס\"מ",
+      ceiling: "גג עץ משופע דו-גווני (30%, 2.60→3.45 מ')",
+      tileStop: "חיפוי עד H=2.70 מ'",
+      lighting: "ספוט תקרה מרכזי + תאורת מראה (ללא לד בנישה)",
+      plumbingNote: "קיר ימני שטוח ללא מדרגת ניאגרה · מקלחון 145×86 + נישה 115",
+      anchorCam1: "anchors/master_bath_cam1.jpg",
+      anchorCam2: "anchors/master_bath_cam2.jpg",
+      anchorTop: "anchors/master_bath_top.jpg",
+      camLabels: { cam1: "🚿 כניסה מלאה (Cam1)", cam2: "🔍 ארון ומקלחון (Cam2)", top: "🏠 חתך עילי (Top)" },
+      designs: [
+        {
+          id: "mb_01",
+          family: "rosegold_quiet",
+          badge: "01 · מודרני רגוע",
+          title: "כסף מעושן ואפור רך (Hushed Silver)",
+          desc: "שפה רגועה ונקייה של לוחות פורצלן בגוון כסוף-גרייז' עם ארון קשמיר וברזי ניקל מוברש.",
+          image: "renders/master_bath/mb_p01_hushed_silver.jpg",
+          swatches: ["#c9cac6", "#b6b1a9", "#f4f4f1", "#9ca3af"],
+          specs: {
+            walls: "פורצלן מט 120×120 בגוון כסף-אבן רך עד H=2.70 מ'",
+            feature: "נישה ואזור מקלחון תואם ללא לד פנימי",
+            floor: "פורצלן מט נגד החלקה 120×120 כסוף חמים",
+            vanity: "ארון תלוי בגוון קשמיר מט 88 ס\"מ עם חיתוך נקי",
+            sink: "משטח קוריאן/קוורץ לבן עם כיור אינטגרלי חלק",
+            hardware: "ניקל מוברש (אינטרפוץ, ראש גשם 2.30, לחצן הדחה)"
+          }
+        },
+        {
+          id: "mb_02",
+          family: "travertine_warm",
+          badge: "02 · חם וטבעי",
+          title: "אגוז וסהרה (Walnut & Sahara)",
+          desc: "חמימות מדברית של אבן סהרה וארון אגוז טבעי המדגיש את תקרת קורות העץ.",
+          image: "renders/master_bath/mb_p02_walnut_sahara.jpg",
+          swatches: ["#d8ccb8", "#6d4c37", "#f6f2eb", "#c79a5b"],
+          specs: {
+            walls: "פורצלן אבן חול-סהרה מט 120×120 עד H=2.70 מ'",
+            feature: "קיר מקלחון רציף באבן סהרה ונישה נקייה",
+            floor: "אבן סהרה מט R10 חמימה",
+            vanity: "ארון אגוז אמריקאי טבעי עם חזית מחורצת עדינה",
+            sink: "משטח אבן חמה עם כיור אובלי מונח לבן מט",
+            hardware: "פליז מוברש חם (Brushed Brass)"
+          }
+        },
+        {
+          id: "mb_03",
+          family: "botanical_sage",
+          badge: "03 · בוטני רגוע",
+          title: "מרווה ביופילית ואלון (Biophilic Sage)",
+          desc: "אריח אנכי בגוון מרווה טבעית באזור המקלחון המשלב רוגע ירוק ואבן גיר בהירה.",
+          image: "renders/master_bath/mb_p03_biophilic_sage.jpg",
+          swatches: ["#93a18d", "#e3dfd7", "#b5916b", "#c8a96a"],
+          specs: {
+            walls: "פורצלן אבן גיר שמנת מט 120×120 עד H=2.70 מ'",
+            feature: "אריח פסים אנכי ירוק מרווה באזור המקלחון",
+            floor: "פורצלן אבן גיר חמה מט",
+            vanity: "ארון אלון טבעי חם 88 ס\"מ",
+            sink: "משטח לבן דק עם כיור אובלי מונח",
+            hardware: "שמפניה / פליז עדין מוברש"
+          }
+        },
+        {
+          id: "mb_04",
+          family: "luxury_dark",
+          badge: "04 · דרמה אדריכלית",
+          title: "מונוליט קלקטה ויולה (Calacatta Viola)",
+          desc: "עורקי בורגונדי-שזיף יוקרתיים על רקע שיש בהיר וכיור מונוליטי מחופה שיש תואם.",
+          image: "renders/master_bath/mb_p04_calacatta_viola_monolith.jpg",
+          swatches: ["#ebe6e2", "#6e424e", "#5b3b2c", "#c9a76a"],
+          specs: {
+            walls: "לוחות 120×120 דמוי שיש בהיר עם עורק עדין עד H=2.70 מ'",
+            feature: "קיר מקלחון ונישה בעורקי קלקטה ויולה (ללא לד בנישה)",
+            floor: "אבן גיר חמימה ניטרלית 120×120 מט",
+            vanity: "ארון עץ אגוז כהה עמוק עם חזית נקייה",
+            sink: "כיור מובנה/מונוליטי מחופה שיש תואם",
+            hardware: "פליז עתיק / זהב מוברש חם"
+          }
+        },
+        {
+          id: "mb_05",
+          family: "terracotta_blush",
+          badge: "05 · חמימות ים-תיכונית",
+          title: "אטלייה טרקוטה (Terracotta Atelier)",
+          desc: "זליג' בעבודת יד בגוון חימר-טרקוטה במקלחון מול טרוורטין שמנת ואגוז כהה.",
+          image: "renders/master_bath/mb_p05_terracotta_atelier.jpg",
+          swatches: ["#b5674c", "#e5dac9", "#5c3f31", "#b07d56"],
+          specs: {
+            walls: "אבן טרוורטין-לימסטון חמה 120×120 עד H=2.70 מ'",
+            feature: "אריח טרקוטה סאטן ונישה בחיפוי מלא (ללא לד)",
+            floor: "פורצלן חול-שמנת חם מט",
+            vanity: "ארון אגוז חם 88 ס\"מ",
+            sink: "כיור אובלי מונח על משטח טרוורטין",
+            hardware: "ברונזה חמה / פליז מוברש"
+          }
+        },
+        {
+          id: "mb_06",
+          family: "luxury_dark",
+          badge: "06 · קונטרסט נקי",
+          title: "צפחה, אלון ושחור מט (Slate & Oak)",
+          desc: "גרייז'-צפחה מינרלי עם ארון אלון בקווים ישרים ואיבזור שחור מט חד ומדויק.",
+          image: "renders/master_bath/mb_p06_slate_oak_matte_black.jpg",
+          swatches: ["#6d7275", "#b9936c", "#dcd9d2", "#1f2937"],
+          specs: {
+            walls: "פורצלן גרייז'-אפור בהיר 120×120 עד H=2.70 מ'",
+            feature: "קיר מקלחון בצפחה בינונית ונישה בחיפוי תואם",
+            floor: "צפחה מינרלית כהה-בינונית R10",
+            vanity: "ארון אלון טבעי חלק 88 ס\"מ",
+            sink: "כיור מונוליטי אינטגרלי באבן גרייז'",
+            hardware: "שחור מט (Matte Black)"
+          }
+        },
+        {
+          id: "mb_07",
+          family: "rosegold_quiet",
+          badge: "07 · השראת ורד · רוז גולד",
+          title: "אפור בהיר, ארון לבן חלק ורוז גולד (Light Gray & Rose Gold)",
+          desc: "לפי הדגשים של ורד: אריח אבן אפורה בהירה חלקה עד 2.70 מ', קיר מקלחון משויש אפור עדין, ארון לבן מט חלק לחלוטין (ללא עץ) וכל הברזים והפרופילים ברוז גולד מוברש.",
+          image: "renders/master_bath/mb_07_gray_rosegold_cam1.jpg",
+          imageCam2: "renders/master_bath/mb_07_gray_rosegold_cam2.jpg",
+          imageTop: "renders/master_bath/mb_07_gray_rosegold_top.jpg",
+          swatches: ["#d2d4d2", "#f5f5f4", "#c99684", "#9ca3af"],
+          specs: {
+            walls: "פורצלן משי-מט אפור בהיר 120×120 בפריסה רוחבית עד H=2.70 מ'",
+            feature: "קיר גב מקלחון באבן שיש אפורה בהירה + נישה 115×35 ללא לד",
+            floor: "אבן אפורה בהירה מט R10 רציפה לתוך המקלחון",
+            vanity: "ארון תלוי 88 ס\"מ צבוע שלייפלק לבן חלק לחלוטין (ללא עץ)",
+            sink: "משטח קוורץ לבן דק + כיור אובלי לבן מונח",
+            hardware: "רוז גולד מוברש מלא (ברז משטח, מקלחון, לחצן, מתלה מגבות)"
+          }
+        },
+        {
+          id: "mb_08",
+          family: "travertine_warm",
+          badge: "08 · וואטסאפ #01 · מחורץ",
+          title: "טרוורטין מחורץ שמנת ושמפניה (Fluted Cream & Champagne)",
+          desc: "בהשראת תמונה #01 שהעלתה ורד: אריחים מחורצים אנכיים בשמנת-טרוורטין במקלחון מול אבן שמנת חלקה, ארון קשמיר ופרזול שמפניה.",
+          image: "renders/master_bath/mb_08_fluted_cream_champagne_cam1.jpg",
+          imageCam2: "renders/master_bath/mb_08_fluted_cream_champagne_cam2.jpg",
+          swatches: ["#e3d9ca", "#d6cfc4", "#cbb59b", "#c8b07b"],
+          specs: {
+            walls: "אבן גיר/טרוורטין חמה 120×120 מט עד H=2.70 מ'",
+            feature: "אריחי לימסטון שמנת מחורצים אנכיים במקלחון + נישה ללא לד",
+            floor: "לימסטון שמנת חמימה R10 מט",
+            vanity: "ארון שלייפלק שנהב-קשמיר מט 88 ס\"מ",
+            sink: "משטח טרוורטין שמנת + כיור אובלי מאט שמנת",
+            hardware: "זהב שמפניה מוברש עדין"
+          }
+        },
+        {
+          id: "mb_09",
+          family: "terracotta_blush",
+          badge: "09 · וואטסאפ #04 · פייבוריט",
+          title: "טרוורטין שמנת, ברונזה עמוקה ואגוז (Travertine Bronze & Walnut)",
+          desc: "שילוב המפתח מתמונה #04 שוורד אהבה ממש: טרוורטין חמים בקירות, קיר כוח ברונזה-מתכתי עשיר במקלחון, ארון אגוז חם וכיור מונח על שיש בהיר.",
+          image: "renders/master_bath/mb_09_travertine_bronze_walnut_cam1.jpg",
+          imageCam2: "renders/master_bath/mb_09_travertine_bronze_walnut_cam2.jpg",
+          swatches: ["#ded4c5", "#4c392e", "#6e4c36", "#b9925c"],
+          specs: {
+            walls: "פורצלן טרוורטין-שמנת חם 120×120 עד H=2.70 מ'",
+            feature: "לוחות אבן ברונזה-אספרסו מטאלית במקלחון + נישה כהה ללא לד",
+            floor: "טרוורטין שמנת מט רציף",
+            vanity: "ארון עץ אגוז אמריקאי 88 ס\"מ",
+            sink: "משטח טרוורטין בהיר + כיור עגול-אובלי לבן מונח",
+            hardware: "ברונזה-פליז מוברשת חמה"
+          }
+        },
+        {
+          id: "mb_10",
+          family: "terracotta_blush",
+          badge: "10 · וואטסאפ #05 · בלאש",
+          title: "טרוורטין ורדרד וחימר בלאש (Blush Travertine & Clay)",
+          desc: "בהשראת פלטת #05 של ורד: אבן חול ורדרדה חמימה לצד פסי חימר-בלאש מעודנים במקלחון, ארון טואפ-קשמיר ורוז-ברונזה.",
+          image: "renders/master_bath/mb_10_blush_travertine_clay_cam1.jpg",
+          imageCam2: "renders/master_bath/mb_10_blush_travertine_clay_cam2.jpg",
+          swatches: ["#e3cdc3", "#c39282", "#aa9388", "#c48d7a"],
+          specs: {
+            walls: "לימסטון מדברי בגוון חול-ורדרד חם 120×120 עד H=2.70 מ'",
+            feature: "אריח חימר בלאש-טרקוטה רך במקלחון + נישה ללא לד",
+            floor: "לימסטון ורדרד חמים מט",
+            vanity: "ארון 88 ס\"מ בגוון טואפ-קליי מט",
+            sink: "משטח קרמי בהיר + כיור אובלי מונח לבן",
+            hardware: "רוז-ברונזה מוברשת"
+          }
+        },
+        {
+          id: "mb_11",
+          family: "rosegold_quiet",
+          badge: "11 · ריל #5 · שקט ויוקרתי",
+          title: "אבן מונוליטית שקטה ופרזול תכשיט (Monolith & Jewel Brass)",
+          desc: "בהשראת רילס #5 של מרינה ישצ'נקו: אריח אבן פנינה-גרייז' אחיד ומדויק בכל החדר (כולל לחצן הדחה מחופה אריח), ארון אלון מעושן מחורץ וברזי תכשיט בפליז חם.",
+          image: "renders/master_bath/mb_11_quiet_monolith_brass_cam1.jpg",
+          imageCam2: "renders/master_bath/mb_11_quiet_monolith_brass_cam2.jpg",
+          swatches: ["#d6d2c9", "#745940", "#ebe7df", "#c5a264"],
+          specs: {
+            walls: "לימסטון פנינה-גרייז' מוחלק מט 120×120 בכל החדר עד H=2.70 מ'",
+            feature: "קיר כוח רציף באותה אבן + לחצן הדחה מחופה אריח תואם",
+            floor: "לימסטון פנינה-גרייז' מונוליטי R10",
+            vanity: "ארון 88 ס\"מ אלון מעושן מחורץ דק",
+            sink: "כיור אינטגרלי בנוי מאבן תואמת",
+            hardware: "פליז מוברש חם בגימור תכשיט"
+          }
+        },
+        {
+          id: "mb_12",
+          family: "travertine_warm",
+          badge: "12 · גל 3 · טרוורטין ואלון מחורץ",
+          title: "מונוליט חול דבש ואלון מחורץ (Sand Monolith & Oak)",
+          desc: "שילוב חם ועל־זמני של לוחות 120×120 אבן חול־טרוורטין חמה עד 2.70 מ' עם ארון אלון בהיר מחורץ, כיור מונח לבן ומראה קשתית בהילת LED.",
+          image: "renders/master_bath/mb_12_sand_monolith_fluted_oak_cam1.jpg",
+          imageCam2: "renders/master_bath/mb_12_sand_monolith_fluted_oak_cam2.jpg",
+          swatches: ["#dac7ad", "#c49d6c", "#f6f3ee", "#b79253"],
+          specs: {
+            walls: "טרוורטין/לימסטון מט חול דבש 120×120 עד H=2.70 מ'",
+            feature: "רצף אבן חמה לתוך המקלחון + נישה 115×35 ללא לד",
+            floor: "לימסטון חול דבש R10 רציף",
+            vanity: "ארון 88 ס\"מ אלון בהיר מחורץ אנכית",
+            sink: "משטח אבן חמה + כיור אובלי מונח לבן",
+            hardware: "פליז עתיק מוברש חם"
+          }
+        },
+        {
+          id: "mb_13",
+          family: "rosegold_quiet",
+          badge: "13 · גל 3 · משי קשמיר ושמפניה",
+          title: "משי קשמיר, ארון מחורץ ושמפניה (Cashmere Silk)",
+          desc: "גרסה אולטרה־מעודנת של המשפחה השקטה: פורצלן משי בגוון קשמיר־גרייז' רך, ארון שלייפלק קשמיר עם חריצים עדינים, כיור אינטגרלי ופרזול שמפניה־זהב מוברש.",
+          image: "renders/master_bath/mb_13_cashmere_silk_champagne_cam1.jpg",
+          imageCam2: "renders/master_bath/mb_13_cashmere_silk_champagne_cam2.jpg",
+          swatches: ["#d8cfc4", "#b8aa99", "#f8f7f5", "#c8b08a"],
+          specs: {
+            walls: "פורצלן משי קשמיר־גרייז' 120×120 עד H=2.70 מ'",
+            feature: "קירות מקלחון ונישה חלקים באותו קשמיר רגוע (ללא לד)",
+            floor: "פורצלן קשמיר מט R10",
+            vanity: "ארון 88 ס\"מ צבוע קשמיר מט בחריץ עדין (ללא עץ)",
+            sink: "משטח וכיור אינטגרלי לבן נקי",
+            hardware: "זהב שמפניה מוברש"
+          }
+        },
+        {
+          id: "mb_14",
+          family: "botanical_sage",
+          badge: "14 · גל 3 · זית בוטני ואגוז",
+          title: "מרווה־זית מעושנת, לימסטון ואגוז (Muted Olive & Walnut)",
+          desc: "מקלחון מחופה אריח אנכי בגוון זית־מרווה מאובק ורגוע המשתלב עם קורות האגוז בגג וארון 88 ס\"מ באגוז עמוק.",
+          image: "renders/master_bath/mb_14_muted_olive_sage_walnut_cam1.jpg",
+          imageCam2: "renders/master_bath/mb_14_muted_olive_sage_walnut_cam2.jpg",
+          swatches: ["#6f8069", "#ebe5da", "#634330", "#bda068"],
+          specs: {
+            walls: "לימסטון שמנת בהיר 120×120 עד H=2.70 מ'",
+            feature: "אריחי סאטן אנכיים בגוון מרווה־זית במקלחון ובנישה (ללא לד)",
+            floor: "לימסטון שמנת מט R10",
+            vanity: "ארון 88 ס\"מ אגוז כהה תואם לקורות הגג",
+            sink: "משטח שמנת + כיור אובלי מונח לבן",
+            hardware: "פליז מוברש חם"
+          }
+        },
+        {
+          id: "mb_15",
+          family: "luxury_dark",
+          badge: "15 · גל 3 · טאג' מהאל וברונזה מעושנת",
+          title: "טאג' מהאל וברונזה מעושנת (Taj Mahal & Smoked Bronze)",
+          desc: "יוקרה של בית מלון: אבן טאג' מהאל קרמית עם עורקים חמים עדינים עד 2.70 מ', ארון אגוז כהה מעושן, כיור מונח מפוסל ופרזול ברונזה מעושנת כהה.",
+          image: "renders/master_bath/mb_15_taj_mahal_smoked_bronze_cam1.jpg",
+          imageCam2: "renders/master_bath/mb_15_taj_mahal_smoked_bronze_cam2.jpg",
+          swatches: ["#dfd4c2", "#c8b392", "#473124", "#5c4a3d"],
+          specs: {
+            walls: "פורצלן סאטן דמוי קוורציט טאג' מהאל 120×120 עד H=2.70 מ'",
+            feature: "משכיות טאג' מהאל בתוך המקלחון והנישה (ללא לד)",
+            floor: "טאג' מהאל מט R10",
+            vanity: "ארון 88 ס\"מ אגוז מעושן עמוק",
+            sink: "משטח וכיור מונח בגוון אבן טאג' מהאל",
+            hardware: "ברונזה מעושנת כהה מוברשת"
+          }
+        },
+        {
+          id: "mb_16",
+          family: "japandi_zen",
+          badge: "16 · גל 4 · ג'פנדי וזן",
+          title: "מיקרוצמנט שיבולת־שועל ואפר יפני (Japandi Zen)",
+          desc: "מינימליזם יפני־סקנדינבי שקט: קירות ורצפת מיקרוצמנט חמים בגימור מט משי, ארון 88 ס\"מ עץ מילה בהיר נקי, כיור אבן אוף-ווייט ומראת קפסולה מוארת עם ברונזה דקה.",
+          image: "renders/master_bath/mb_16_japandi_microcement_ash_cam1.jpg",
+          imageCam2: "renders/master_bath/mb_16_japandi_microcement_ash_cam2.jpg",
+          swatches: ["#d8d1c5", "#ccb593", "#f6f3ed", "#4f4339"],
+          specs: {
+            walls: "מיקרוצמנט / טיח טבעי 120×120 מט שיבולת־שועל עד H=2.70 מ'",
+            feature: "רצף שקט לתוך המקלחון והנישה 115×35 (ללא לד)",
+            floor: "מיקרוצמנט גרייז'-חול R10 רציף",
+            vanity: "ארון 88 ס\"מ עץ מילה (Ash) בהיר בקווים ישרים",
+            sink: "משטח אבן אוף-ווייט + כיור אבן פיסולי",
+            hardware: "ברונזה כהה דקה בגימור מט"
+          }
+        },
+        {
+          id: "mb_17",
+          family: "nordic_microcement",
+          badge: "17 · גל 4 · בטון אדריכלי וגנמטל",
+          title: "בטון טאופי חם, אלון מעושן וגנמטל (Nordic Concrete)",
+          desc: "לוק גלריה אדריכלי: בטון מחליק בגוון טאופי חם רך על כל הקירות והרצפה, ארון אלון מעושן כהה ופרזול גנמטל־גרפיט מוברש.",
+          image: "renders/master_bath/mb_17_warm_concrete_gunmetal_cam1.jpg",
+          imageCam2: "renders/master_bath/mb_17_warm_concrete_gunmetal_cam2.jpg",
+          swatches: ["#bfb7ab", "#564538", "#f3f1ed", "#54585f"],
+          specs: {
+            walls: "פורצלן בטון אדריכלי טאופי חם 120×120 עד H=2.70 מ'",
+            feature: "מקלחון ונישה באותו בטון מונוליטי (ללא לד)",
+            floor: "בטון אדריכלי מט R10",
+            vanity: "ארון 88 ס\"מ אלון מעושן כהה",
+            sink: "משטח מונוליטי + כיור לבן נקי",
+            hardware: "גנמטל־גרפיט מוברש מלא"
+          }
+        },
+        {
+          id: "mb_18",
+          family: "geometric_pattern",
+          badge: "18 · גל 4 · שברון אבן שמנת",
+          title: "שברון אבן שמנת, אגוז ופליז (Cream Chevron & Brass)",
+          desc: "אריח שברון (חציץ אדרה) עדין באבן שמנת מט בתוך המקלחון והנישה מול לימסטון חלק, ארון אגוז חם ומראת קשת מוארת עם פליז עתיק.",
+          image: "renders/master_bath/mb_18_cream_chevron_walnut_brass_cam1.jpg",
+          imageCam2: "renders/master_bath/mb_18_cream_chevron_walnut_brass_cam2.jpg",
+          swatches: ["#e9e1d2", "#dfd4c1", "#654430", "#c29e5e"],
+          specs: {
+            walls: "לימסטון שנהב מט 120×120 עד H=2.70 מ'",
+            feature: "שברון אבן שמנת מט במקלחון ובנישה 115×35 (ללא לד)",
+            floor: "לימסטון שנהב R10",
+            vanity: "ארון 88 ס\"מ אגוז טבעי חם תואם לגג",
+            sink: "משטח שנהב + כיור אובלי מונח לבן",
+            hardware: "פליז עתיק מוברש"
+          }
+        },
+        {
+          id: "mb_19",
+          family: "mediterranean_mocha",
+          badge: "19 · גל 4 · זליג׳ פנינה ומוקה",
+          title: "זליג׳ פנינה־שמפניה וארון מוקה (Pearlescent Zellige & Mocha)",
+          desc: "מגע ים־תיכוני יוקרתי: אריחי זליג׳ מזוגגים בגוון פנינה־שמפניה במקלחון שמחזירים אור רך, ארון שלייפלק חלק בגוון מוקה־קפה חם ופרזול ברונזה.",
+          image: "renders/master_bath/mb_19_pearlescent_zellige_mocha_cam1.jpg",
+          imageCam2: "renders/master_bath/mb_19_pearlescent_zellige_mocha_cam2.jpg",
+          swatches: ["#eae3d5", "#9d8776", "#f7f4ee", "#9e7c58"],
+          specs: {
+            walls: "לימסטון חולי בהיר 120×120 עד H=2.70 מ'",
+            feature: "אריחי זליג׳ פנינה־שמפניה בעבודת יד במקלחון ובנישה (ללא לד)",
+            floor: "לימסטון חולי R10",
+            vanity: "ארון 88 ס\"מ שלייפלק מוקה־טאופי מט חלק (ללא עץ)",
+            sink: "משטח שמנת + כיור אובלי מונח לבן",
+            hardware: "ברונזה חמה מוברשת"
+          }
+        },
+        {
+          id: "mb_20",
+          family: "smoked_marble",
+          badge: "20 · גל 5 · שיש מעושן וכיור מונוליטי",
+          title: "פיאטרה גריי, אגוז וכיור אבן מונוליטי (Pietra Grey)",
+          desc: "אבן שיש מעושנת באפור־פחם רך עם עורק לבן דקיק עד 2.70 מ׳, פס טיח תואם אפרפר מעל החיפוי, ארון אגוז עמוק וכיור אבן מונוליטי עבה עם ברז משטח ברונזה וזכוכית Extra-Clear.",
+          image: "renders/master_bath/mb_20_pietra_grey_walnut_bronze_cam1.jpg",
+          imageCam2: "renders/master_bath/mb_20_pietra_grey_walnut_bronze_cam2.jpg",
+          swatches: ["#5f6368", "#d1d5db", "#5a3d2b", "#a98353"],
+          specs: {
+            walls: "פיאטרה גריי מט 120×120 עד H=2.70 מ׳ + טיח תואם אפרפר בהיר למעלה",
+            feature: "שיש מעושן רציף לתוך המקלחון והנישה 115×35 (ללא לד)",
+            floor: "פיאטרה גריי מט R10",
+            vanity: "ארון 88 ס\"מ אגוז כהה עמוק",
+            sink: "כיור מונוליטי בנוי מאבן פיאטרה גריי עם סינר עבה",
+            hardware: "ברונזה מוברשת (ברז משטח, לחצן סטנדרטי על קיר שטוח, זכוכית Extra-Clear)"
+          }
+        },
+        {
+          id: "mb_21",
+          family: "soft_parisian",
+          badge: "21 · גל 5 · קלאסי־פריזאי · סלים שייקר",
+          title: "קלקטה גולד, סלים־שייקר קשמיר ורוז־גולד (Soft Parisian)",
+          desc: "שילוב עדין ועשיר בהשראת הקו של ורד: ארון 88 ס\"מ שלייפלק קשמיר במסגרת סלים־שייקר דקה (ללא עץ), שיש קלקטה גולד חמים עם טיח שנהב תואם וכיור מונוליטי בברז משטח רוז־גולד.",
+          image: "renders/master_bath/mb_21_calacatta_gold_slim_shaker_rosegold_cam1.jpg",
+          imageCam2: "renders/master_bath/mb_21_calacatta_gold_slim_shaker_rosegold_cam2.jpg",
+          swatches: ["#f4efe6", "#d2c1ab", "#c8b6a2", "#c89583"],
+          specs: {
+            walls: "קלקטה גולד מט 120×120 עד H=2.70 מ׳ + טיח שנהב חם תואם למעלה",
+            feature: "קלקטה גולד רציף במקלחון ובנישה + זכוכית Extra-Clear (ללא לד בנישה)",
+            floor: "קלקטה גולד מט R10",
+            vanity: "ארון 88 ס\"מ שלייפלק קשמיר במסגרת Slim Shaker דקה (ללא עץ)",
+            sink: "כיור מונוליטי מאבן קלקטה גולד עם סינר עבה",
+            hardware: "רוז גולד מוברש מלא (ברז משטח, לחצן סטנדרטי, מקלחון)"
+          }
+        },
+        {
+          id: "mb_22",
+          family: "alpine_wood_spa",
+          badge: "22 · גל 5 · ספא אלפיני",
+          title: "סרגלי עץ עמידים למים, לימסטון ואגוז (Alpine Wood Spa)",
+          desc: "אווירת ספא אלפיני מתחת לגג העץ המשופע: קיר מקלחון מחופה אריחי פורצלן סרגלי עץ תלת־ממדיים מול לימסטון חם, טיח חול תואם מעל 2.70 מ׳ וכיור אבן מונוליטי.",
+          image: "renders/master_bath/mb_22_alpine_wood_slats_limestone_bronze_cam1.jpg",
+          imageCam2: "renders/master_bath/mb_22_alpine_wood_slats_limestone_bronze_cam2.jpg",
+          swatches: ["#b68959", "#e3d6c3", "#644430", "#463a31"],
+          specs: {
+            walls: "לימסטון חול חם 120×120 עד H=2.70 מ׳ + טיח שמנת־חול תואם למעלה",
+            feature: "אריח 3D פורצלן דמוי סרגלי עץ חמים במקלחון ובנישה (עמיד 100% למים)",
+            floor: "לימסטון חם מט R10",
+            vanity: "ארון 88 ס\"מ אגוז אמריקאי",
+            sink: "כיור מונוליטי מלימסטון חם עם סינר עבה",
+            hardware: "ברונזה כהה מט (ברז משטח, לחצן סטנדרטי, זכוכית Extra-Clear)"
+          }
+        },
+        {
+          id: "mb_23",
+          family: "tactile_wave_3d",
+          badge: "23 · גל 5 · יוקרה טקטילית 3D",
+          title: "גלי אבן 3D מונוכרומטיים בשמנת ושמפניה (Tactile Wave 3D)",
+          desc: "כל החדר בגוון שמנת־חול שקט אחד, כשהקיר במקלחון מחופה באריחי גלים/חליל 3D באותו גוון בדיוק למשחק אור וצל יוקרתי, טיח תואם למעלה וכיור מונוליטי.",
+          image: "renders/master_bath/mb_23_tactile_wave_cream_champagne_cam1.jpg",
+          imageCam2: "renders/master_bath/mb_23_tactile_wave_cream_champagne_cam2.jpg",
+          swatches: ["#e8dfd0", "#dfd3c1", "#cbbca7", "#c4aa7e"],
+          specs: {
+            walls: "פורצלן שמנת־חול חלק 120×120 עד H=2.70 מ׳ + טיח שמנת תואם למעלה",
+            feature: "אריח גלי 3D באותו גוון בדיוק במקלחון ובנישה + זכוכית Extra-Clear",
+            floor: "פורצלן שמנת־חול מט R10",
+            vanity: "ארון 88 ס\"מ שלייפלק חול־קשמיר חלק (ללא עץ)",
+            sink: "כיור מונוליטי מאבן שמנת־חול עם סינר עבה",
+            hardware: "שמפניה־זהב מוברשת (ברז משטח, לחצן סטנדרטי)"
+          }
+        }
+      ]
+    },
+    {
+      id: "kids_bath",
+      title: "אמבטיית ילדים (קומה א')",
+      shortTitle: "אמבטיית ילדים",
+      icon: "🛁",
+      dims: "180×275 ס\"מ נטו (185×278 ברוטו)",
+      ceiling: "תקרה ישרה 2.85 מ'",
+      tileStop: "חיפוי עד H=2.70 מ' (פס טיח לבן 15 ס\"מ למעלה)",
+      lighting: "ספוט תקרה מרכזי + מראה מוארת (קיר אמבטיה חלק ללא נישה בנויה)",
+      plumbingNote: "חלון 60×80 משמאל מעל האמבטיה על קיר חלק ללא נישה בנויה · מדרגת ניאגרה H=120 · ארון 100 ס\"מ",
+      anchorCam1: "anchors/kids_bath_cam1.jpg?v=2",
+      anchorCam2: "anchors/kids_bath_cam2.jpg?v=2",
+      anchorTop: "anchors/kids_bath_top.jpg?v=2",
+      camLabels: { cam1: "🛁 כניסה מלאה (Cam1)", cam2: "🔍 ארון, אסלה ואמבטיה (Cam2)", top: "🏠 חתך עילי (Top)" },
+      designs: [
+        {
+          id: "kb_01",
+          family: "coastal_blue",
+          badge: "01 · רעננות ימית",
+          title: "תכלת חוף ואלון טבעי (Coastal Sky)",
+          desc: "אריחי קיט-קט אנכיים בתכלת חוף שמח מעל האמבטיה עם ארון אלון בהיר וכיור אינטגרלי.",
+          image: "renders/kids_bath/kb_01_coastal_sky_oak.jpg",
+          swatches: ["#7ca5bc", "#ece6dc", "#c7a379", "#9ca3af"],
+          specs: {
+            walls: "פורצלן שמנת בהירה מט 120×120 עד H=2.70 מ'",
+            feature: "פסי קיט-קט תכלת חוף על קיר אמבטיה חלק (ללא נישה)",
+            floor: "אבן חול-אלון חמה 120×120 מט",
+            vanity: "ארון 90 ס\"מ אלון לבן טבעי",
+            sink: "משטח וכיור אינטגרלי לבן חלק",
+            hardware: "ניקל / כרום מוברש"
+          }
+        },
+        {
+          id: "kb_02",
+          family: "botanical_sage",
+          badge: "02 · משחק רך",
+          title: "מנטה-מרווה ופסים מחורצים (Mint Sage)",
+          desc: "אריח עבודת יד במנטה בהירה יחד עם ארון 90 ס\"מ מחורץ תואם וכיור אובלי.",
+          image: "renders/kids_bath/kb_02_mint_sage_play.jpg",
+          swatches: ["#9ec2b0", "#f3efe8", "#ffffff", "#cfa968"],
+          specs: {
+            walls: "פורצלן אוף-ווייט חם 120×120 מט עד H=2.70 מ'",
+            feature: "אריחים אנכיים בגוון מנטה-מרווה סאטן על קיר האמבטיה (ללא נישה)",
+            floor: "אבן גיר בהירה חמה מט",
+            vanity: "ארון 90 ס\"מ מחורץ בצבע פסטל מנטה מט",
+            sink: "משטח קוורץ לבן עם כיור אובלי מונח",
+            hardware: "פליז שמפניה מוברש"
+          }
+        },
+        {
+          id: "kb_03",
+          family: "botanical_sage",
+          badge: "03 · גאומטרי שובב",
+          title: "שברון זית וטורקיז (Olive & Teal Chevron)",
+          desc: "דוגמת שברון צבעונית בזית וטורקיז מאוזנת באבן חמה וארון אלון דבש עם כיור אבן.",
+          image: "renders/kids_bath/kb_03_olive_teal_chevron.jpg",
+          swatches: ["#6d8058", "#487b78", "#dfd6c7", "#1f2937"],
+          specs: {
+            walls: "פורצלן אבן חול חמה 120×120 עד H=2.70 מ'",
+            feature: "אריחי שברון ירוק זית וטורקיז באמבטיה ובסינר",
+            floor: "גרייז' בינוני מט R10",
+            vanity: "ארון 90 ס\"מ אלון דבש",
+            sink: "כיור מובנה מונוליטי באבן חמימה",
+            hardware: "שחור מט מודרני"
+          }
+        },
+        {
+          id: "kb_04",
+          family: "terracotta_blush",
+          badge: "04 · חמימות שמחה",
+          title: "קורל-סומק ואבן גיר (Soft Coral & Blush)",
+          desc: "קיר אמבטיה שמח ומלא אופי בקורל-חימר מעודן לצד שמנת וארון טואפ-סומק רך.",
+          image: "renders/kids_bath/kb_04_soft_coral_blush.jpg",
+          swatches: ["#c97c65", "#ece3d6", "#d8c3b8", "#c8a363"],
+          specs: {
+            walls: "אבן גיר קרמית חמה 120×120 עד H=2.70 מ'",
+            feature: "אריחי חימר בגוון קורל-סומק אנכי בסינר וקיר האמבטיה",
+            floor: "פורצלן בז'-חול מט",
+            vanity: "ארון 90 ס\"מ שמנת/טואפ-סומק חלק",
+            sink: "משטח לבן שבור עם כיור אובלי מונח",
+            hardware: "פליז חם מוברש"
+          }
+        },
+        {
+          id: "kb_05",
+          family: "coastal_blue",
+          badge: "05 · נקי וצבעוני",
+          title: "כחול ג'ינס ושיש רך (Denim & Marble)",
+          desc: "אריח מחורץ כחול ג'ינס מאובק שמתאים לילדים גדלים, משולב בשיש בהיר וארון תואם.",
+          image: "renders/kids_bath/kb_05_denim_blue_marble.jpg",
+          swatches: ["#52708f", "#f2f1ee", "#d5d3cf", "#9ca3af"],
+          specs: {
+            walls: "פורצלן דמוי שיש בהיר בעורקים עדינים עד H=2.70 מ'",
+            feature: "אריחים מחורצים בגוון כחול ג'ינס מט באזור האמבטיה",
+            floor: "אבן בהירה אפור-חול מט",
+            vanity: "ארון 90 ס\"מ בגוון כחול ג'ינס מט",
+            sink: "משטח וכיור אינטגרלי לבן חלק",
+            hardware: "ניקל מוברש"
+          }
+        },
+        {
+          id: "kb_06",
+          family: "travertine_warm",
+          badge: "06 · וואטסאפ #01 · מחורץ",
+          title: "טרוורטין שמנת מחורץ ואלון חמים (Fluted Cream & Oak)",
+          desc: "אמבטיית ילדים על-זמנית בהשראת #01: אריח אבן שמנת מחורץ אנכית בקיר האמבטיה ובסינר, ארון אלון טבעי 90 ס\"מ וכיור אינטגרלי עם שמפניה-פליז.",
+          image: "renders/kids_bath/kb_06_fluted_cream_oak_cam1.jpg",
+          imageCam2: "renders/kids_bath/kb_06_fluted_cream_oak_cam2.jpg",
+          imageTop: "renders/kids_bath/kb_06_fluted_cream_oak_top.jpg",
+          swatches: ["#e5dac9", "#b98f63", "#ffffff", "#c8ae79"],
+          specs: {
+            walls: "פורצלן לימסטון חול-שמנת 120×120 עד H=2.70 מ'",
+            feature: "טרוורטין שמנת מחורץ אנכית בקיר האמבטיה ובסינר (ללא נישה)",
+            floor: "פורצלן שמנת-חול מט רציף",
+            vanity: "ארון 90 ס\"מ עץ אלון טבעי חמים",
+            sink: "משטח וכיור אינטגרלי לבן צח",
+            hardware: "פליז שמפניה מוברש"
+          }
+        },
+        {
+          id: "kb_07",
+          family: "rosegold_quiet",
+          badge: "07 · פנינה ורוז גולד",
+          title: "אפור פנינה מחורץ, ארון לבן ורוז גולד (Pearl Gray & Rose Gold)",
+          desc: "שפת אפור בהיר + לבן חלק + רוז גולד גם בחדר הילדים: פסי אבן פנינה מחורצת סביב האמבטיה, ארון לבן חלק ללא עץ וכיור אובלי מונח.",
+          image: "renders/kids_bath/kb_07_pearl_gray_rosegold_cam1.jpg",
+          imageCam2: "renders/kids_bath/kb_07_pearl_gray_rosegold_cam2.jpg",
+          swatches: ["#d2d5d4", "#f8fafc", "#c89685", "#9ca3af"],
+          specs: {
+            walls: "אבן פנינה אפורה בהירה 120×120 עד H=2.70 מ'",
+            feature: "אריח פנינה-אפורה מחורצת אנכית מעל האמבטיה ובסינר",
+            floor: "אפור בהיר מט R10",
+            vanity: "ארון שלייפלק לבן חלק 90 ס\"מ (ללא עץ)",
+            sink: "משטח קוורץ לבן + כיור אובלי לבן מונח",
+            hardware: "רוז גולד מוברש"
+          }
+        },
+        {
+          id: "kb_08",
+          family: "botanical_sage",
+          badge: "08 · בוטני רגוע",
+          title: "אקליפטוס מאובק מחורץ ואבן חול (Fluted Eucalyptus)",
+          desc: "ירוק אקליפטוס עדין ובוגר בפסים מחורצים סביב האמבטיה יחד עם אבן שמנת רכה, ארון אלון מולבן וברזי ניקל.",
+          image: "renders/kids_bath/kb_08_fluted_eucalyptus_oak_cam1.jpg",
+          imageCam2: "renders/kids_bath/kb_08_fluted_eucalyptus_oak_cam2.jpg",
+          swatches: ["#7b9384", "#ece4d8", "#cbb69a", "#9ca3af"],
+          specs: {
+            walls: "לימסטון שמנת בהירה 120×120 עד H=2.70 מ'",
+            feature: "אריחים מחורצים בירוק אקליפטוס מאובק באמבטיה ובסינר",
+            floor: "אבן שמנת-גיר מט",
+            vanity: "ארון 90 ס\"מ אלון מולבן בהיר",
+            sink: "משטח וכיור אינטגרלי לבן חלק",
+            hardware: "ניקל מוברש"
+          }
+        },
+        {
+          id: "kb_09",
+          family: "terracotta_blush",
+          badge: "09 · וואטסאפ #05 · חימר רך",
+          title: "אבן ורדרדה-חול וחימר בלאש מחורץ (Sand Blush & Clay)",
+          desc: "אופי חם ועדין בהשראת #05: חימר בלאש-טרקוטה מחורץ באזור האמבטיה מול אבן חול ורדרדה, ארון קשמיר ופליז חם.",
+          image: "renders/kids_bath/kb_09_sand_blush_clay_cam1.jpg?v=2",
+          imageCam2: "renders/kids_bath/kb_09_sand_blush_clay_cam2.jpg?v=2",
+          swatches: ["#e1cbc0", "#be8977", "#b5a096", "#c69e5d"],
+          specs: {
+            walls: "אבן חול ורדרדה מט 120×120 עד H=2.70 מ'",
+            feature: "אריח חימר בלאש מחורץ אנכית בקיר האמבטיה ובסינר",
+            floor: "לימסטון חול-ורדרד מט",
+            vanity: "ארון 90 ס\"מ קשמיר מט חלק",
+            sink: "משטח אבן שמנת + כיור אובלי מונח לבן",
+            hardware: "פליז מוברש חם"
+          }
+        },
+        {
+          id: "kb_10",
+          family: "coastal_blue",
+          badge: "10 · כחול צפחה ואגוז",
+          title: "כחול שמיים-צפחה, אגוז ושחור מט (Slate Blue & Walnut)",
+          desc: "ניגודיות נקייה שמתאימה לשנים קדימה: קיר אמבטיה מחורץ בכחול צפחה מאובק, ארון אגוז חם עם כיור אינטגרלי וברזים בשחור מט.",
+          image: "renders/kids_bath/kb_10_slate_blue_walnut_cam1.jpg",
+          imageCam2: "renders/kids_bath/kb_10_slate_blue_walnut_cam2.jpg",
+          swatches: ["#6c8295", "#f3f2ee", "#6f4e37", "#18181b"],
+          specs: {
+            walls: "פורצלן אוף-ווייט מט 120×120 עד H=2.70 מ'",
+            feature: "אריחים ליניאריים בכחול צפחה מאובק בקיר האמבטיה ובסינר",
+            floor: "גרייז' חם מט R10",
+            vanity: "ארון 90 ס\"מ אגוז אמריקאי",
+            sink: "משטח וכיור אינטגרלי לבן חלק",
+            hardware: "שחור מט מינימליסטי"
+          }
+        },
+        {
+          id: "kb_11",
+          family: "travertine_warm",
+          badge: "11 · גל 3 · ספא חמים וחלק",
+          title: "לימסטון דבש וארון אלון מחורץ (Honey Limestone & Oak Spa)",
+          desc: "אמבטיית ילדים במראה ספא נקי שמתבגר נהדר עם הילדים: אבן חול חמה רציפה גם בסינר האמבטיה, ארון 100 ס\"מ אלון מחורץ, מראה אובלית מוארת ופרזול פליז.",
+          image: "renders/kids_bath/kb_11_honey_limestone_oak_spa_cam1.jpg",
+          imageCam2: "renders/kids_bath/kb_11_honey_limestone_oak_spa_cam2.jpg",
+          swatches: ["#dfd0ba", "#c29b6a", "#f5f2ed", "#bfa064"],
+          specs: {
+            walls: "לימסטון חול-דבש 120×120 מט עד H=2.70 מ'",
+            feature: "רצף נקי בקיר האמבטיה החלק ובסינר האמבטיה (ללא נישה)",
+            floor: "לימסטון חול-דבש R10",
+            vanity: "ארון 100 ס\"מ תלוי אלון מחורץ אנכית",
+            sink: "משטח שמנת + כיור אינטגרלי לבן",
+            hardware: "פליז מוברש חם"
+          }
+        },
+        {
+          id: "kb_12",
+          family: "rosegold_quiet",
+          badge: "12 · גל 3 · בהיר ונקי (ללא עץ)",
+          title: "שיש פנינה רך, קשמיר וניקל (Soft Marble & Cashmere)",
+          desc: "נקי, בהיר ואלגנטי: שיש לבן־פנינה עם עורק אפור עדין, סינר אמבטיה תואם, ארון שלייפלק קשמיר חלק לחלוטין (ללא עץ) וברזי ניקל מוברש.",
+          image: "renders/kids_bath/kb_12_soft_marble_cashmere_nickel_cam1.jpg",
+          imageCam2: "renders/kids_bath/kb_12_soft_marble_cashmere_nickel_cam2.jpg",
+          swatches: ["#f2f2f0", "#dad4cd", "#d4d4d8", "#94a3b8"],
+          specs: {
+            walls: "פורצלן דמוי שיש פנינה בעורק אפרפר עדין עד H=2.70 מ'",
+            feature: "אזור אמבטיה וסינר בחיפוי שיש תואם על קיר חלק (ללא נישה)",
+            floor: "אפור בהיר חם מט R10",
+            vanity: "ארון 100 ס\"מ שלייפלק קשמיר מט חלק (ללא עץ)",
+            sink: "משטח וכיור אינטגרלי לבן חלק",
+            hardware: "ניקל מוברש סאטן"
+          }
+        },
+        {
+          id: "kb_13",
+          family: "botanical_sage",
+          badge: "13 · גל 3 · זליג' מרווה רכה",
+          title: "זליג' מרווה רכה, שמנת ואלון נורדי (Soft Sage Zellige)",
+          desc: "אריחי זליג' אנכיים בגוון מרווה מאובק בתוך האמבטיה מול קיר שמנת חלק, סינר אמבטיה בשמנת חלקה וארון אלון נורדי בהיר.",
+          image: "renders/kids_bath/kb_13_soft_sage_zellige_cream_cam1.jpg",
+          imageCam2: "renders/kids_bath/kb_13_soft_sage_zellige_cream_cam2.jpg",
+          swatches: ["#93a598", "#efeae1", "#d6be9b", "#c5c3bd"],
+          specs: {
+            walls: "פורצלן שמנת חמה 120×120 עד H=2.70 מ'",
+            feature: "אריחי זליג' אנכיים בגוון מרווה רכה בקיר האמבטיה (ללא נישה)",
+            floor: "שמנת חמה מט R10 + סינר שמנת חלק",
+            vanity: "ארון 100 ס\"מ אלון נורדי בהיר",
+            sink: "משטח וכיור אינטגרלי לבן",
+            hardware: "ניקל / שמפניה מוברשת"
+          }
+        },
+        {
+          id: "kb_14",
+          family: "coastal_blue",
+          badge: "14 · גל 3 · כחול אגאי ואלון",
+          title: "כחול אגאי, אבן גיר ואלון חם (Aegean Blue & Warm Oak)",
+          desc: "גוון כחול־אגאי רגוע ורענן באזור האמבטיה שמרגיש שמח אבל לא ילדותי מדי, לצד אבן גיר חמימה וארון אלון טבעי.",
+          image: "renders/kids_bath/kb_14_aegean_blue_warm_oak_cam1.jpg",
+          imageCam2: "renders/kids_bath/kb_14_aegean_blue_warm_oak_cam2.jpg",
+          swatches: ["#6e91a1", "#e8dfd1", "#c09665", "#c8a96e"],
+          specs: {
+            walls: "אבן גיר שמנת חמה 120×120 עד H=2.70 מ'",
+            feature: "אריח אנכי מט כחול אגאי בקיר האמבטיה החלק (ללא נישה)",
+            floor: "אבן גיר חמה R10 + סינר תואם",
+            vanity: "ארון 100 ס\"מ אלון חם טבעי",
+            sink: "כיור אינטגרלי נקי על משטח בהיר",
+            hardware: "פליז מוברש עדין"
+          }
+        },
+        {
+          id: "kb_15",
+          family: "japandi_zen",
+          badge: "15 · גל 4 · ג'פנדי אלבסטר",
+          title: "מיקרוצמנט אלבסטר ועץ מילה בהיר (Japandi Alabaster)",
+          desc: "אמבטיית ילדים שלווה בגווני אלבסטר־טיח בהירים ואחידים על הקירות וסינר האמבטיה, ארון 100 ס\"מ עץ מילה בהיר ונקי וניקל מוברש עדין.",
+          image: "renders/kids_bath/kb_15_japandi_cream_pale_ash_cam1.jpg",
+          imageCam2: "renders/kids_bath/kb_15_japandi_cream_pale_ash_cam2.jpg",
+          swatches: ["#e9e3d8", "#d2be9f", "#ffffff", "#a3a8ae"],
+          specs: {
+            walls: "אלבסטר־מיקרוצמנט מט 120×120 עד H=2.70 מ'",
+            feature: "רצף נקי בקיר האמבטיה החלק ובסינר האמבטיה (ללא נישה)",
+            floor: "אלבסטר־חול מט R10",
+            vanity: "ארון 100 ס\"מ עץ מילה בהיר נקי",
+            sink: "משטח וכיור אינטגרלי לבן חלק",
+            hardware: "ניקל מוברש סאטן"
+          }
+        },
+        {
+          id: "kb_16",
+          family: "nordic_microcement",
+          badge: "16 · גל 4 · בטון בהיר ושחור",
+          title: "בטון משי בהיר, יונה ושחור מט (Silk Concrete & Black)",
+          desc: "מראה מודרני־אורבני ונקי לילדים: בטון אדריכלי בהיר וחלק, ארון שלייפלק לבן־יונה נקי לחלוטין (ללא עץ) וברזים ופרופילים דקים בשחור מט.",
+          image: "renders/kids_bath/kb_16_silk_concrete_dove_black_cam1.jpg",
+          imageCam2: "renders/kids_bath/kb_16_silk_concrete_dove_black_cam2.jpg",
+          swatches: ["#d7d8d6", "#f3f4f6", "#ffffff", "#1f2937"],
+          specs: {
+            walls: "בטון משי בהיר 120×120 מט עד H=2.70 מ'",
+            feature: "אמבטיה וסינר באותו בטון בהיר נקי (קיר חלק ללא נישה)",
+            floor: "בטון בהיר R10",
+            vanity: "ארון 100 ס\"מ שלייפלק לבן־יונה מט חלק (ללא עץ)",
+            sink: "משטח וכיור לבן נקי",
+            hardware: "שחור מט דק"
+          }
+        },
+        {
+          id: "kb_17",
+          family: "geometric_pattern",
+          badge: "17 · גל 4 · קיט־קאט מנטה־תכלת",
+          title: "אריחי אצבעות מנטה־שמיים ואלון (Mint Sky Kit-Kat)",
+          desc: "עיצוב מרענן ומדויק לאמבטיית ילדים: אריחי קיט־קאט אנכיים בגוון תכלת־מנטה מימי רך באזור האמבטיה מול קיר אוף־ווייט נקי וארון אלון חם.",
+          image: "renders/kids_bath/kb_17_mint_sky_kitkat_oak_cam1.jpg",
+          imageCam2: "renders/kids_bath/kb_17_mint_sky_kitkat_oak_cam2.jpg",
+          swatches: ["#9ec5c7", "#f2efe9", "#c79e69", "#a4a8ad"],
+          specs: {
+            walls: "אוף-ווייט חמים 120×120 מט עד H=2.70 מ'",
+            feature: "אריחי אצבעות (Kit-Kat) אנכיים בגוון מנטה־שמיים בקיר האמבטיה (ללא נישה)",
+            floor: "אוף-ווייט מט R10 + סינר תואם",
+            vanity: "ארון 100 ס\"מ אלון טבעי חם",
+            sink: "משטח וכיור אינטגרלי לבן",
+            hardware: "ניקל מוברש סאטן"
+          }
+        },
+        {
+          id: "kb_18",
+          family: "mediterranean_mocha",
+          badge: "18 · גל 4 · לאטה וזליג׳ שמנת",
+          title: "זליג׳ שנהב חם, לאטה ואלון (Latte Cream Zellige)",
+          desc: "אמבטיית ילדים חמימה ומלאת אור: זליג׳ שמנת מבריק בעבודת יד על קיר האמבטיה, קירות שיבולת־לאטה, ארון אלון דבש ושמפניה־זהב מוברשת.",
+          image: "renders/kids_bath/kb_18_latte_cream_zellige_oak_cam1.jpg",
+          imageCam2: "renders/kids_bath/kb_18_latte_cream_zellige_oak_cam2.jpg",
+          swatches: ["#e9decb", "#d9cbb7", "#be925d", "#c6ad7e"],
+          specs: {
+            walls: "פורצלן לאטה־שיבולת מט 120×120 עד H=2.70 מ'",
+            feature: "אריחי זליג׳ שנהב־חול מבריקים באזור האמבטיה (ללא נישה)",
+            floor: "לאטה־שמנת R10 + סינר תואם",
+            vanity: "ארון 100 ס\"מ אלון דבש",
+            sink: "משטח וכיור אינטגרלי לבן",
+            hardware: "שמפניה־זהב מוברש חם"
+          }
+        },
+        {
+          id: "kb_19",
+          family: "smoked_marble",
+          badge: "19 · גל 5 · שיש אפור־מעושן רך",
+          title: "שיש יונה־מעושן, ארון קשמיר וניקל (Soft Smoked Marble)",
+          desc: "אלגנטיות סלחנית לאמבטיית ילדים: שיש מעושן רך באזור האמבטיה וברצפה מול קיר בהיר, טיח אפרפר תואם מעל 2.70 מ׳, ארון 100 ס\"מ קשמיר חלק (ללא עץ) וכיור מונוליטי.",
+          image: "renders/kids_bath/kb_19_soft_smoked_marble_cashmere_cam1.jpg",
+          imageCam2: "renders/kids_bath/kb_19_soft_smoked_marble_cashmere_cam2.jpg",
+          swatches: ["#9ea3a8", "#d7d8d6", "#cec4b8", "#94a3b8"],
+          specs: {
+            walls: "פורצלן אפור בהיר חם 120×120 עד H=2.70 מ׳ + טיח אפרפר תואם למעלה",
+            feature: "שיש מעושן רך בעורקים עדינים בקיר האמבטיה ובסינר (ללא נישה)",
+            floor: "שיש מעושן מט R10 + סינר תואם בהיר",
+            vanity: "ארון 100 ס\"מ שלייפלק קשמיר חלק (ללא עץ)",
+            sink: "כיור מונוליטי מאבן בהירה עם סינר עבה",
+            hardware: "ניקל מוברש סאטן (ברז משטח, לחצן סטנדרטי במדרגת ניאגרה, Extra-Clear)"
+          }
+        },
+        {
+          id: "kb_20",
+          family: "soft_parisian",
+          badge: "20 · גל 5 · קלאסי־פריזאי · סלים שייקר",
+          title: "סטטואריו, סלים־שייקר שמנת ושמפניה (Soft Parisian)",
+          desc: "שיש סטטואריו בהיר ומואר עד 2.70 מ׳ עם טיח שמנת תואם, ארון 100 ס\"מ שלייפלק במסגרת Slim Shaker עדינה (ללא עץ), כיור אינטגרלי/מונוליטי ופרזול שמפניה.",
+          image: "renders/kids_bath/kb_20_statuario_slim_shaker_champagne_cam1.jpg",
+          imageCam2: "renders/kids_bath/kb_20_statuario_slim_shaker_champagne_cam2.jpg",
+          swatches: ["#f3f1ed", "#d6d4cf", "#e7dfd3", "#c4aa7e"],
+          specs: {
+            walls: "שיש סטטואריו מט 120×120 עד H=2.70 מ׳ + טיח אוף-ווייט תואם למעלה",
+            feature: "סטטואריו רציף באמבטיה ובסינר + זכוכית Extra-Clear (קיר חלק ללא נישה)",
+            floor: "פורצלן אפור בהיר חם R10",
+            vanity: "ארון 100 ס\"מ שלייפלק שמנת־קשמיר במסגרת Slim Shaker דקה (ללא עץ)",
+            sink: "כיור מונוליטי לבן עם משטח נקי",
+            hardware: "שמפניה־זהב מוברשת (ברז משטח, לחצן סטנדרטי במדרגה)"
+          }
+        },
+        {
+          id: "kb_21",
+          family: "alpine_wood_spa",
+          badge: "21 · גל 5 · ספא אלפיני",
+          title: "סרגלי אלון פורצלן, לימסטון ושחור דק (Alpine Oak Spa)",
+          desc: "אמבטיית ילדים נורדית חמימה ופרקטית: אריחי פורצלן סרגלי אלון אנכיים באמבטיה (0 תחזוקה!), לימסטון שמנת חלק עם טיח תואם, וארון אלון עם ברז משטח שחור דק.",
+          image: "renders/kids_bath/kb_21_alpine_oak_slats_cream_black_cam1.jpg?v=2",
+          imageCam2: "renders/kids_bath/kb_21_alpine_oak_slats_cream_black_cam2.jpg?v=2",
+          swatches: ["#c69b67", "#ede5d8", "#d7b992", "#1f2937"],
+          specs: {
+            walls: "לימסטון שמנת חמה 120×120 עד H=2.70 מ׳ + טיח שמנת תואם למעלה",
+            feature: "אריח 3D פורצלן סרגלי אלון בהיר בקיר האמבטיה החלק (ללא נישה)",
+            floor: "לימסטון שמנת R10 + סינר תואם",
+            vanity: "ארון 100 ס\"מ אלון טבעי",
+            sink: "משטח וכיור אינטגרלי לבן חלק",
+            hardware: "שחור מט דק (ברז משטח, לחצן סטנדרטי במדרגה, Extra-Clear)"
+          }
+        },
+        {
+          id: "kb_22",
+          family: "tactile_wave_3d",
+          badge: "22 · גל 5 · יוקרה טקטילית 3D",
+          title: "גלי פנינה 3D, ארון לבן ורוז־גולד (Tactile Wave Pearl)",
+          desc: "אמבטיית ילדים בהירה ועדינה במיוחד: אפור פנינה בהיר ונקי בכל החדר עם קיר גלי 3D באמבטיה באותו גוון, טיח תואם למעלה, ארון שלייפלק לבן חלק וברזי רוז־גולד.",
+          image: "renders/kids_bath/kb_22_tactile_wave_pearl_rosegold_cam1.jpg",
+          imageCam2: "renders/kids_bath/kb_22_tactile_wave_pearl_rosegold_cam2.jpg",
+          swatches: ["#dcdddb", "#d0d2d0", "#f8f9fa", "#c89583"],
+          specs: {
+            walls: "פורצלן פנינה בהיר חלק 120×120 עד H=2.70 מ׳ + טיח פנינה תואם למעלה",
+            feature: "אריח גלי 3D באפור פנינה באותו גוון בקיר האמבטיה (ללא נישה)",
+            floor: "פנינה בהירה מט R10 + סינר תואם",
+            vanity: "ארון 100 ס\"מ שלייפלק אוף-ווייט חלק (ללא עץ)",
+            sink: "משטח וכיור אינטגרלי לבן חלק",
+            hardware: "רוז גולד מוברש מלא (ברז משטח, לחצן סטנדרטי, Extra-Clear)"
+          }
+        }
+      ]
+    },
+    {
+      id: "guest_bath",
+      title: "מקלחת אורחים (קומת קרקע)",
+      shortTitle: "אורחים ק\"ק",
+      icon: "✨",
+      dims: "140×260 ס\"מ נטו (145×265 ברוטו)",
+      ceiling: "תקרה ישרה 2.90 מ'",
+      tileStop: "חיפוי עד H=2.70 מ'",
+      lighting: "ספוט תקרה מרכזי + מראה מוארת (ללא לד בנישה)",
+      plumbingNote: "קיר ימני שטוח ללא מדרגת ניאגרה · ארון 80 -> אסלה -> מקלחון 140×82 + נישה מימין",
+      anchorCam1: "anchors/guest_bath_cam1.jpg",
+      anchorCam2: "anchors/guest_bath_cam3.jpg",
+      anchorTop: "anchors/guest_bath_top.jpg",
+      camLabels: { cam1: "✨ כניסה מלאה (Cam1)", cam2: "🔍 ארון ומקלחון (Cam3)", top: "🏠 חתך עילי (Top)" },
+      designs: [
+        {
+          id: "gb_01",
+          family: "botanical_sage",
+          badge: "01 · זליג' יער",
+          title: "ירוק יער מזוגג וגרייז' (Forest Zellige)",
+          desc: "שילוב יוקרתי של ירוק בקבוק מבריק במקלחון עם גרייז' קומת קרקע וכיור מונוליטי.",
+          image: "renders/guest_bath/gb_01_forest_zellige_greige.jpg",
+          swatches: ["#2d5342", "#d8d1c7", "#b78d62", "#c7a362"],
+          specs: {
+            walls: "פורצלן גרייז' חם 120×120 עד H=2.70 מ'",
+            feature: "אריח זליג' ירוק יער עמוק בתוך המקלחון ונישה ימנית",
+            floor: "פורצלן גרייז' חם 120×120 מט (רציף מהסלון)",
+            vanity: "ארון אלון טבעי 80 ס\"מ עם חיפוי אבן תואם",
+            sink: "כיור מונוליטי מחופה אבן גרייז'",
+            hardware: "פליז מוברש חם"
+          }
+        },
+        {
+          id: "gb_02",
+          family: "coastal_blue",
+          badge: "02 · כחול מעושן",
+          title: "כחול פטרול ואבן חמה (Petrol Blue)",
+          desc: "דוגמה אנכית של אריח פטרול סאטן במקלחון לצד ארון פטרול מחורץ ושיש בהיר.",
+          image: "renders/guest_bath/gb_02_petrol_blue_stone.jpg",
+          swatches: ["#2c5968", "#e8dfd2", "#ffffff", "#1f2937"],
+          specs: {
+            walls: "אבן חול שמנת מט 120×120 עד H=2.70 מ'",
+            feature: "אריחי פסים אנכיים בכחול פטרול-טורקיז עמוק",
+            floor: "אבן חמה בהירה-בינונית מט",
+            vanity: "ארון 80 ס\"מ מחורץ בכחול פטרול מט",
+            sink: "משטח בהיר עם כיור אובלי מונח",
+            hardware: "שחור מט או פליז"
+          }
+        },
+        {
+          id: "gb_03",
+          family: "luxury_dark",
+          badge: "03 · בורגונדי אצילי",
+          title: "שזיף-יין ואבן גיר (Burgundy Plum)",
+          desc: "מקלחון בורגונדי חמים ועשיר לצד אבן גיר רכה, אגוז עמוק וכיור מונח.",
+          image: "renders/guest_bath/gb_03_burgundy_plum_limestone.jpg",
+          swatches: ["#68323e", "#e6dfd4", "#5c3e30", "#c8a363"],
+          specs: {
+            walls: "אבן גיר שמנת 120×120 מט עד H=2.70 מ'",
+            feature: "אריחי בורגונדי-שזיף מבריק בתוך המקלחון",
+            floor: "גיר חמים בגוון שזיף-אבן רך",
+            vanity: "ארון עץ אגוז כהה 80 ס\"מ",
+            sink: "משטח שיש בהיר עם כיור אובלי לבן",
+            hardware: "פליז חם מוברש"
+          }
+        },
+        {
+          id: "gb_04",
+          family: "terracotta_blush",
+          badge: "04 · חם ואדריכלי",
+          title: "אוקר-חימר ופחם (Ochre Clay)",
+          desc: "גוון אוכר חמים ויוצא דופן במקלחון עם ריצוף גרייז', ארון גרייז' ושחור מט.",
+          image: "renders/guest_bath/gb_04_ochre_clay_charcoal.jpg",
+          swatches: ["#b67b42", "#c8c0b5", "#5a5752", "#18181b"],
+          specs: {
+            walls: "גרייז'-חול אדריכלי 120×120 עד H=2.70 מ'",
+            feature: "אריח חימר אוכר-דבש בתוך המקלחון והנישה",
+            floor: "פורצלן גרייז' פחם-חמים",
+            vanity: "ארון גרייז' כהה 80 ס\"מ",
+            sink: "משטח כהה וכיור לבן אינטגרלי נקי",
+            hardware: "שחור מט"
+          }
+        },
+        {
+          id: "gb_05",
+          family: "botanical_sage",
+          badge: "05 · המשך קומת קרקע",
+          title: "גרייז' סלון ופס אמרלד (GF Greige Emerald)",
+          desc: "אריח הסלון הרציף נכנס לחדר עם קיר כוח אנכי מאופק בגוון אמרלד-ירוק.",
+          image: "renders/guest_bath/gb_05_gf_greige_emerald.jpg",
+          swatches: ["#cbc3b8", "#3a6652", "#7c6049", "#d4af6a"],
+          specs: {
+            walls: "פורצלן גרייז' זהה לריצוף קומת הקרקע 120×120",
+            feature: "קיר מקלחון אחורי באריח אמרלד אנכי עדין",
+            floor: "רציף עם פורצלן קומת הקרקע",
+            vanity: "ארון אגוז חם 80 ס\"מ",
+            sink: "כיור אינטגרלי שמנת חלק",
+            hardware: "ברונזה / פליז חם"
+          }
+        },
+        {
+          id: "gb_06",
+          family: "terracotta_blush",
+          badge: "06 · וואטסאפ #04 · פייבוריט",
+          title: "טרוורטין שמנת, ברונזה עמוקה ואגוז (Travertine Bronze)",
+          desc: "מקלחת האורחים בדיוק לפי תמונה #04 שוורד אהבה: המשך טרוורטין חם מקומת הקרקע, מקלחון ברונזה מטאלית עמוקה עם נישה כהה, ארון אגוז וכיור מונח.",
+          image: "renders/guest_bath/gb_06_travertine_bronze_cam1.jpg",
+          imageCam2: "renders/guest_bath/gb_06_travertine_bronze_cam3.jpg",
+          imageTop: "renders/guest_bath/gb_06_travertine_bronze_top.jpg",
+          swatches: ["#dfd4c3", "#4f3b2e", "#6d4c37", "#bd955f"],
+          specs: {
+            walls: "טרוורטין-שמנת חם 120×120 על קיר ימין שטוח עד H=2.70 מ'",
+            feature: "מקלחון ונישה ימנית באריח ברונזה-מטאלית עשירה (ללא לד)",
+            floor: "טרוורטין שמנת חם רציף",
+            vanity: "ארון 80 ס\"מ עץ אגוז אמריקאי",
+            sink: "משטח טרוורטין בהיר + כיור אובלי לבן מונח",
+            hardware: "ברונזה-פליז מוברשת חמה"
+          }
+        },
+        {
+          id: "gb_07",
+          family: "travertine_warm",
+          badge: "07 · מחורץ ורוז גולד",
+          title: "אבן שמנת מחורצת, קשמיר ורוז גולד (Fluted Cream & Rose Gold)",
+          desc: "שילוב וואטסאפ #01 + #04: מקלחון שמנת מחורצת סביב נישה ימנית וחלון, ארון קשמיר-שלייפלק חלק ופרזול רוז גולד.",
+          image: "renders/guest_bath/gb_07_fluted_cream_rosegold_cam1.jpg",
+          imageCam2: "renders/guest_bath/gb_07_fluted_cream_rosegold_cam3.jpg",
+          swatches: ["#e4dacf", "#ebe6df", "#c89584", "#ffffff"],
+          specs: {
+            walls: "פורצלן שמנת-גרייז' 120×120 עד H=2.70 מ'",
+            feature: "אריחי לימסטון שמנת מחורצים במקלחון ובנישה הימנית",
+            floor: "גרייז'-שמנת חמה מט רציפה מקומת הקרקע",
+            vanity: "ארון שלייפלק אוף-ווייט קשמיר 80 ס\"מ",
+            sink: "משטח אבן שמנת דק + כיור אובלי מונח לבן",
+            hardware: "רוז גולד מוברש"
+          }
+        },
+        {
+          id: "gb_08",
+          family: "rosegold_quiet",
+          badge: "08 · ריל #5 · שקט ויוקרתי",
+          title: "אפור אבן מונוליטי שקט ופרזול פליז (Quiet Gray & Brass)",
+          desc: "יוקרה שקטה ומינימליסטית: אבן אפורה בהירה-בינונית מוחלקת בכל החדר, ארון גרייז' עמוק עם כיור אבן מונוליטי בנוי וברזי פליז.",
+          image: "renders/guest_bath/gb_08_quiet_gray_brass_cam1.jpg",
+          imageCam2: "renders/guest_bath/gb_08_quiet_gray_brass_cam3.jpg",
+          swatches: ["#bcbab5", "#6d6a64", "#c5a265", "#eae9e5"],
+          specs: {
+            walls: "אבן יונה אפורה-חמה 120×120 רציפה על כל הקירות עד H=2.70 מ'",
+            feature: "נישה ימנית ומקלחון באותו אריח אבן שקט (ללא לד)",
+            floor: "פורצלן אבן אפורה מוחלקת R10",
+            vanity: "ארון שלייפלק גרייז' עמוק מט 80 ס\"מ",
+            sink: "כיור מונוליטי בנוי באבן אפורה תואמת",
+            hardware: "פליז עתיק מוברש"
+          }
+        },
+        {
+          id: "gb_09",
+          family: "terracotta_blush",
+          badge: "09 · וואטסאפ #05 · חמים",
+          title: "טרוורטין ורדרד ואגוז מחורץ (Blush Travertine & Walnut)",
+          desc: "אורחים חם ומזמין: טרוורטין ורדרד רך בקירות, פסי טרקוטה-בלאש בתוך המקלחון, וארון אגוז מחורץ עם כיור אובלי ופליז.",
+          image: "renders/guest_bath/gb_09_blush_travertine_walnut_cam1.jpg",
+          imageCam2: "renders/guest_bath/gb_09_blush_travertine_walnut_cam3.jpg",
+          swatches: ["#e3ccc1", "#c28c7a", "#6e4c36", "#c69e5e"],
+          specs: {
+            walls: "טרוורטין חול-ורדרד 120×120 עד H=2.70 מ'",
+            feature: "פסי טרקוטה-בלאש מט במקלחון ובנישה הימנית",
+            floor: "לימסטון ורדרד-בז' מט",
+            vanity: "ארון עץ אגוז מחורץ 80 ס\"מ",
+            sink: "משטח קוורץ שמנת + כיור אובלי מונח לבן",
+            hardware: "פליז מוברש חם"
+          }
+        },
+        {
+          id: "gb_10",
+          family: "luxury_dark",
+          badge: "10 · שיש, אלון מעושן ושחור",
+          title: "שיש בעורק עדין, אלון מעושן ושחור מט (Marble, Oak & Black)",
+          desc: "מראה מעוצב וחד: שיש בהיר בעורקים רכים על הקירות, ריצוף גרייז' סלון, ארון אלון מעושן מחורץ עם כיור אינטגרלי ואיבזור שחור מט.",
+          image: "renders/guest_bath/gb_10_marble_oak_black_cam1.jpg",
+          imageCam2: "renders/guest_bath/gb_10_marble_oak_black_cam3.jpg",
+          swatches: ["#f1f0ec", "#c5beb3", "#584436", "#18181b"],
+          specs: {
+            walls: "שיש לבן-חם בעורקים עדינים 120×120 עד H=2.70 מ'",
+            feature: "מקלחון ונישה ימנית באותו שיש בהיר נקי (ללא לד)",
+            floor: "פורצלן גרייז' סלון 120×120 מט",
+            vanity: "ארון אלון מעושן מחורץ 80 ס\"מ",
+            sink: "משטח וכיור אינטגרלי לבן מט",
+            hardware: "שחור מט (ברז, אינטרפוץ, לחצן ופרופיל)"
+          }
+        },
+        {
+          id: "gb_11",
+          family: "travertine_warm",
+          badge: "11 · גל 3 · אבן חול ואלון",
+          title: "לימסטון חם, אלון מחורץ ושמפניה (Warm Limestone & Champagne)",
+          desc: "מקלחת אורחים מוארת ומזמינה: אבן גיר חולית רציפה על קיר שטוח ללא מדרגה, ארון 80 ס\"מ אלון מחורץ, כיור מונח עגול ופרזול שמפניה־זהב מוברש.",
+          image: "renders/guest_bath/gb_11_warm_limestone_champagne_cam1.jpg",
+          imageCam2: "renders/guest_bath/gb_11_warm_limestone_champagne_cam3.jpg",
+          swatches: ["#e3d6c3", "#c49d6a", "#f8f7f4", "#c8af87"],
+          specs: {
+            walls: "לימסטון חולי רך 120×120 מט עד H=2.70 מ' (קיר שטוח)",
+            feature: "מקלחון ונישה ימנית באבן רציפה (ללא לד בנישה)",
+            floor: "לימסטון חולי מט R10",
+            vanity: "ארון 80 ס\"מ אלון טבעי מחורץ דק",
+            sink: "משטח שמנת + כיור עגול מונח לבן",
+            hardware: "זהב שמפניה מוברש"
+          }
+        },
+        {
+          id: "gb_12",
+          family: "rosegold_quiet",
+          badge: "12 · גל 3 · השראת ורד · רוז גולד",
+          title: "אפור רך, פסים מחורצים לבנים ורוז גולד (Soft Gray & Rose Gold)",
+          desc: "לפי הקו שורד אהבה: פורצלן אפור אבן בהיר ורגוע, מקלחון ונישה ימנית באריח פסים מחורץ אוף-ווייט, ארון לבן חלק (ללא עץ) וברזים ברוז גולד מוברש.",
+          image: "renders/guest_bath/gb_12_soft_gray_fluted_rosegold_cam1.jpg",
+          imageCam2: "renders/guest_bath/gb_12_soft_gray_fluted_rosegold_cam3.jpg",
+          swatches: ["#cfd1cf", "#f3f2ee", "#ffffff", "#c89583"],
+          specs: {
+            walls: "פורצלן אפור-אבן בהיר מט 120×120 עד H=2.70 מ'",
+            feature: "מקלחון ונישה ימנית בחיפוי אבן אוף-ווייט מחורץ (ללא לד)",
+            floor: "אפור-אבן בהיר מט R10",
+            vanity: "ארון 80 ס\"מ שלייפלק אוף-ווייט חלק (ללא עץ)",
+            sink: "משטח וכיור לבן מונח",
+            hardware: "רוז גולד מוברש מלא (ברז, אינטרפוץ, לחצן ופרופיל)"
+          }
+        },
+        {
+          id: "gb_13",
+          family: "botanical_sage",
+          badge: "13 · גל 3 · בוטיק זית עמוק",
+          title: "בוטיק זית עמוק, אגוז ופליז (Deep Olive Boutique)",
+          desc: "לוק מלון בוטיק בכניסה לבית: מקלחון ונישה ימנית באריח זית עמוק מחורץ אנכית, לימסטון חולי, ארון אגוז כהה וברזי פליז חמים.",
+          image: "renders/guest_bath/gb_13_deep_olive_boutique_brass_cam1.jpg",
+          imageCam2: "renders/guest_bath/gb_13_deep_olive_boutique_brass_cam3.jpg",
+          swatches: ["#43533d", "#e3d6c3", "#5b3d2b", "#c5a264"],
+          specs: {
+            walls: "לימסטון חול חמה 120×120 עד H=2.70 מ'",
+            feature: "אריחים אנכיים מחורצים בירוק זית עמוק במקלחון ובנישה ימנית",
+            floor: "לימסטון חולי R10",
+            vanity: "ארון 80 ס\"מ אגוז כהה",
+            sink: "משטח חולי + כיור מונח לבן",
+            hardware: "פליז מוברש עתיק"
+          }
+        },
+        {
+          id: "gb_14",
+          family: "luxury_dark",
+          badge: "14 · גל 3 · טרוורטין אספרסו",
+          title: "טרוורטין אספרסו, לימסטון ואגוז (Espresso Travertine & Brass)",
+          desc: "דרמה אלגנטית וחמה למקלחת אורחים: מקלחון ונישה ימנית בטרוורטין קקאו־אספרסו בעורקים אורכיים מול לימסטון חול בהיר, כיור אבן מפוסל ואגוז כהה.",
+          image: "renders/guest_bath/gb_14_espresso_travertine_brass_cam1.jpg",
+          imageCam2: "renders/guest_bath/gb_14_espresso_travertine_brass_cam3.jpg",
+          swatches: ["#6d5242", "#e3d6c3", "#4c3224", "#c3a063"],
+          specs: {
+            walls: "לימסטון חולי בהיר 120×120 עד H=2.70 מ'",
+            feature: "טרוורטין קקאו־אספרסו בעורקים טבעיים במקלחון ובנישה ימנית",
+            floor: "לימסטון חולי מט R10",
+            vanity: "ארון 80 ס\"מ אגוז כהה",
+            sink: "משטח וכיור מונח מאבן טרוורטין מפוסלת",
+            hardware: "פליז עתיק מוברש"
+          }
+        },
+        {
+          id: "gb_15",
+          family: "japandi_zen",
+          badge: "15 · גל 4 · ג'פנדי ושחור דק",
+          title: "זן יפני, אריחי פס טאופי ושחור דק (Japandi Zen)",
+          desc: "מקלחת אורחים מרגיעה וייחודית: אבן־טיח חמימה בקיר שטוח, מקלחון ונישה ימנית בחיפוי פסי טאופי דקים, ארון אלון טבעי עם כיור מונח ופרזול שחור דקיק.",
+          image: "renders/guest_bath/gb_15_japandi_zen_slim_black_cam1.jpg",
+          imageCam2: "renders/guest_bath/gb_15_japandi_zen_slim_black_cam3.jpg",
+          swatches: ["#d6cec2", "#b8aa99", "#b78d5e", "#1c1917"],
+          specs: {
+            walls: "מיקרוצמנט שיבולת־גרייז' 120×120 עד H=2.70 מ'",
+            feature: "אריחי קיט־קאט טאופי אנכיים במקלחון ובנישה ימנית (ללא לד)",
+            floor: "מיקרוצמנט גרייז'-חול R10",
+            vanity: "ארון 80 ס\"מ אלון טבעי מינימליסטי",
+            sink: "משטח עץ/אבן + כיור קרמי עגול אוף-ווייט",
+            hardware: "שחור מט אולטרה־דק"
+          }
+        },
+        {
+          id: "gb_16",
+          family: "nordic_microcement",
+          badge: "16 · גל 4 · בטון גרפיט וגנמטל",
+          title: "מיקרוצמנט מינרלי, ארון גרפיט וגנמטל (Stone Microcement)",
+          desc: "שפה אדריכלית חדה ואורבנית לאורחים: בטון מינרלי בהיר על הקירות, ארון שלייפלק גרפיט־פחם חלק (ללא עץ) עם כיור מונח וברזי גנמטל.",
+          image: "renders/guest_bath/gb_16_stone_microcement_gunmetal_cam1.jpg",
+          imageCam2: "renders/guest_bath/gb_16_stone_microcement_gunmetal_cam3.jpg",
+          swatches: ["#cfd0ce", "#3b3f45", "#ffffff", "#54585f"],
+          specs: {
+            walls: "מיקרוצמנט מינרלי בהיר 120×120 עד H=2.70 מ'",
+            feature: "מקלחון ונישה ימנית רציפים באותו בטון בהיר (ללא לד)",
+            floor: "מיקרוצמנט מינרלי R10",
+            vanity: "ארון 80 ס\"מ שלייפלק גרפיט־פחם מט חלק (ללא עץ)",
+            sink: "משטח לבן + כיור אובלי מונח לבן",
+            hardware: "גנמטל־גרפיט מוברש"
+          }
+        },
+        {
+          id: "gb_17",
+          family: "geometric_pattern",
+          badge: "17 · גל 4 · אדרת חול וקשמיר",
+          title: "אדרת חול מבריקה, ארון קשמיר ופליז (Sand Herringbone)",
+          desc: "קיר כוח מתוכשט במקלחון האורחים: אריחי Herringbone אנכיים בגוון שמפניה־חול חמים מול שמנת חלקה, ארון קשמיר מט (ללא עץ) וברזי פליז.",
+          image: "renders/guest_bath/gb_17_sand_herringbone_cashmere_cam1.jpg",
+          imageCam2: "renders/guest_bath/gb_17_sand_herringbone_cashmere_cam3.jpg",
+          swatches: ["#dac7ad", "#f2eee6", "#c6b7a4", "#c29e5e"],
+          specs: {
+            walls: "שנהב חמים חלק 120×120 מט עד H=2.70 מ'",
+            feature: "אריחי Herringbone בגוון חול־שמפניה במקלחון ובנישה ימנית (ללא לד)",
+            floor: "שנהב חם R10",
+            vanity: "ארון 80 ס\"מ שלייפלק קשמיר מט חלק (ללא עץ)",
+            sink: "משטח שנהב + כיור אובלי מונח לבן",
+            hardware: "פליז עתיק מוברש"
+          }
+        },
+        {
+          id: "gb_18",
+          family: "mediterranean_mocha",
+          badge: "18 · גל 4 · זליג׳ שמפניה ומוקה",
+          title: "זליג׳ שמפניה, ארון מוקה ופליז (Champagne Zellige & Mocha)",
+          desc: "טעם יוקרתי ורך שמקבל את האורחים בחום: זליג׳ שמפניה־פנינה מזוגג במקלחון והנישה הימנית, לימסטון חול בהיר וארון מוקה חלק.",
+          image: "renders/guest_bath/gb_18_champagne_zellige_mocha_cam1.jpg",
+          imageCam2: "renders/guest_bath/gb_18_champagne_zellige_mocha_cam3.jpg",
+          swatches: ["#e6dac5", "#e2d7c5", "#967e6d", "#c09960"],
+          specs: {
+            walls: "לימסטון חולי בהיר 120×120 עד H=2.70 מ'",
+            feature: "זליג׳ שמפניה־פנינה בעבודת יד במקלחון ובנישה ימנית (ללא לד)",
+            floor: "לימסטון חולי מט R10",
+            vanity: "ארון 80 ס\"מ שלייפלק מוקה־טאופי חלק (ללא עץ)",
+            sink: "משטח חולי + כיור עגול מונח לבן",
+            hardware: "פליז מוברש חם"
+          }
+        },
+        {
+          id: "gb_19",
+          family: "smoked_marble",
+          badge: "19 · גל 5 · פיאטרה גריי + זכוכית מחורצת",
+          title: "פיאטרה גריי, כיור מונוליטי וזכוכית מחורצת (Pietra Grey Boutique)",
+          desc: "מקלחת אורחים של מלון בוטיק 5 כוכבים: שיש פיאטרה גריי עד 2.70 מ׳ עם טיח אפרפר תואם, ארון אגוז וכיור מונוליטי עבה, ברז משטח פליז וזכוכית מקלחון מחורצת (התקנת מקלחונים).",
+          image: "renders/guest_bath/gb_19_pietra_grey_fluted_glass_brass_cam1.jpg",
+          imageCam2: "renders/guest_bath/gb_19_pietra_grey_fluted_glass_brass_cam3.jpg",
+          swatches: ["#5b6065", "#d1d5db", "#5a3d2b", "#c29e5e"],
+          specs: {
+            walls: "פיאטרה גריי 120×120 עד H=2.70 מ׳ + טיח אפרפר תואם (ללא מדרגה)",
+            feature: "נישה ימנית משיש תואם + דלת ודופן מקלחון בזכוכית מחורצת Fluted",
+            floor: "פיאטרה גריי מט R10",
+            vanity: "ארון 80 ס\"מ אגוז אמריקאי כהה",
+            sink: "כיור מונוליטי בנוי מפיאטרה גריי עם סינר עבה",
+            hardware: "פליז מוברש (ברז משטח, לחצן סטנדרטי, צירי מקלחון דקים)"
+          }
+        },
+        {
+          id: "gb_20",
+          family: "soft_parisian",
+          badge: "20 · גל 5 · סלים שייקר + זכוכית מחורצת",
+          title: "קלקטה גולד, סלים־שייקר וזכוכית מחורצת (Parisian Fluted)",
+          desc: "כוכב הקו של ורד בק״ק: שיש קלקטה גולד, ארון שלייפלק קשמיר במסגרת Slim Shaker דקה (ללא עץ), כיור מונוליטי מאבן קלקטה, ברז משטח שמפניה וזכוכית מחורצת.",
+          image: "renders/guest_bath/gb_20_calacatta_slim_shaker_fluted_glass_cam1.jpg",
+          imageCam2: "renders/guest_bath/gb_20_calacatta_slim_shaker_fluted_glass_cam3.jpg",
+          swatches: ["#f4efe6", "#d2c1ab", "#cab8a3", "#c4aa7e"],
+          specs: {
+            walls: "קלקטה גולד מט 120×120 עד H=2.70 מ׳ + טיח שנהב תואם למעלה",
+            feature: "דופן מקלחון בזכוכית מחורצת Fluted (התקנה מאוחרת, ללא קבלן)",
+            floor: "קלקטה גולד מט R10",
+            vanity: "ארון 80 ס\"מ שלייפלק קשמיר במסגרת Slim Shaker דקה (ללא עץ)",
+            sink: "כיור מונוליטי מאבן קלקטה גולד עם סינר עבה",
+            hardware: "שמפניה־זהב מוברשת (ברז משטח, לחצן סטנדרטי, צירים דקים)"
+          }
+        },
+        {
+          id: "gb_21",
+          family: "alpine_wood_spa",
+          badge: "21 · גל 5 · ספא אלפיני ואבן",
+          title: "סרגלי אגוז פורצלן, לימסטון וכיור מונוליטי (Alpine Walnut Spa)",
+          desc: "מקלחון מחופה סרגלי עץ אגוז מפורצלן ונישה ימנית תואמת מול לימסטון חם וטיח תואם מעל 2.70 מ׳, ארון אגוז עם כיור אבן מונוליטי ופרזול שחור דק.",
+          image: "renders/guest_bath/gb_21_alpine_walnut_slats_limestone_black_cam1.jpg",
+          imageCam2: "renders/guest_bath/gb_21_alpine_walnut_slats_limestone_black_cam3.jpg",
+          swatches: ["#7b573f", "#e3d6c3", "#563b2b", "#1c1917"],
+          specs: {
+            walls: "לימסטון חול חם 120×120 עד H=2.70 מ׳ + טיח שמנת־חול תואם למעלה",
+            feature: "אריח 3D פורצלן דמוי סרגלי אגוז במקלחון ובנישה ימנית (ללא לד)",
+            floor: "לימסטון חולי R10",
+            vanity: "ארון 80 ס\"מ אגוז כהה",
+            sink: "כיור מונוליטי מלימסטון חם עם סינר עבה",
+            hardware: "שחור מט אולטרה־דק (ברז משטח, לחצן סטנדרטי, זכוכית Extra-Clear)"
+          }
+        },
+        {
+          id: "gb_22",
+          family: "tactile_wave_3d",
+          badge: "22 · גל 5 · גלי 3D + זכוכית מחורצת",
+          title: "גלי טאופי 3D, כיור מונוליטי וזכוכית מחורצת (Tactile Fluted)",
+          desc: "שיא היוקרה השקטה: גרייז׳־טאופי חם בקיר חלק + מקלחון גלי 3D באותו גוון, טיח תואם למעלה, כיור אבן מונוליטי, ברז משטח פליז וזכוכית מחורצת מרהיבה.",
+          image: "renders/guest_bath/gb_22_tactile_wave_taupe_fluted_glass_cam1.jpg",
+          imageCam2: "renders/guest_bath/gb_22_tactile_wave_taupe_fluted_glass_cam3.jpg",
+          swatches: ["#cfc6b9", "#bfb4a6", "#b6aa9b", "#c29e5e"],
+          specs: {
+            walls: "גרייז׳־טאופי חלק 120×120 עד H=2.70 מ׳ + טיח גרייז׳ תואם למעלה",
+            feature: "גלי 3D באותו גוון במקלחון ובנישה ימנית + זכוכית מחורצת Fluted",
+            floor: "גרייז׳־טאופי מט R10",
+            vanity: "ארון 80 ס\"מ שלייפלק גרייז׳ חלק (ללא עץ)",
+            sink: "כיור מונוליטי מאבן גרייז׳ עם סינר עבה",
+            hardware: "פליז מוברש חם (ברז משטח, לחצן סטנדרטי)"
+          }
+        }
+      ]
+    },
+    {
+      id: "laundry_room",
+      title: "חדר כביסה ושירותים (קומה א')",
+      shortTitle: "חדר כביסה",
+      icon: "🧺",
+      dims: "פנים 140×254 ס\"מ (ארון גבוה + קיפול + אסלה 82 ס\"מ)",
+      ceiling: "תקרת עץ משופעת דו-גוונית (קורות אגוז + שטיפת לבן)",
+      tileStop: "חיפוי עד H=2.70 מ'",
+      lighting: "ספוט תקרה מרכזי (ללא פסי לד מתחת למדפים/ארונות)",
+      plumbingNote: "ארון שירות גבוה 46×65×268 (חנוכייה + דלי, מגבים, סולם וקרש גיהוץ) + פלטת קיפול 124 ס\"מ (~100 גובה) על מגירת סולם 12 ס\"מ + 2 מדפים 18 ס\"מ + 2 ארונות (2.00–2.68 מ') + נישת אסלה 82 ס\"מ",
+      anchorCam1: "anchors/laundry_room_cam1.jpg",
+      anchorCam3: "anchors/laundry_room_cam3.jpg",
+      anchorTop: "anchors/laundry_room_cam4_top.jpg",
+      camLabels: { cam1: "🧺 פנים כביסה (Cam1)", cam3: "🔍 מבט פנימי לדלת (Cam3)", top: "🏠 חתך עילי (Cam4)" },
+      designs: [
+        {
+          id: "lr_01",
+          badge: "01 · רך וחמים",
+          title: "פשתן חם ואלון טבעי (Warm Linen & Oak)",
+          desc: "ארון שירות גבוה 46×65×268 לחנוכיה, דלי, מגבים, סולם וקרש גיהוץ + 2 ארונות עליונים (2.00–2.68 מ') בקשמיר מט, משטח קיפול 124 ס\"מ (~100 גובה) ומדפים צפים באלון טבעי.",
+          image: "renders/laundry_room/lr_01_warm_linen_oak_cam1.jpg",
+          imageCam3: "renders/laundry_room/lr_01_warm_linen_oak_cam3.jpg",
+          imageTop: "renders/laundry_room/lr_01_warm_linen_oak_cam4_top.jpg",
+          swatches: ["#d2c7b8", "#b98b5b", "#e6dfd5", "#cfa968"],
+          specs: {
+            walls: "פורצלן חול-גרייז' 120×120 מט עד H=2.70 מ' (קיר אמצע 1.00–2.00 מ' פתוח)",
+            feature: "2 מדפים צפים באלון (עומק 18 ס\"מ) + אזור אסלה תלויה 82 ס\"מ נטו מימין",
+            floor: "פורצלן חול-גרייז' 120×120 מט רציף",
+            vanity: "ארון גבוה 46×65×268 + פלטת קיפול אלון 124 ס\"מ + מגירת סולם 12 ס\"מ",
+            sink: "משטח עץ אלון טבעי רציף מעל מכונה ומייבש",
+            hardware: "פליז שמפניה מוברש (ידית דלת ולחצן הדחה)"
+          }
+        },
+        {
+          id: "lr_02",
+          badge: "02 · רענן ונקי",
+          title: "מרווה נורדית ולבן נקי (Nordic Sage)",
+          desc: "ירוק מרווה נורדי מרגיע: ארון שירות גבוה 46×65×268 (חנוכייה, דלי, מגבים, סולם וקרש גיהוץ) + 2 ארונות עליונים 2.00–2.68 מ' ומגירת סולם 12 ס\"מ עם פלטת קיפול 124 ס\"מ ומדפי אלון בהיר.",
+          image: "renders/laundry_room/lr_02_nordic_sage_white_cam1.jpg",
+          imageCam3: "renders/laundry_room/lr_02_nordic_sage_white_cam3.jpg",
+          swatches: ["#8c9c8b", "#efece6", "#d7d2c8", "#9ca3af"],
+          specs: {
+            walls: "פורצלן אבן גיר אוף-ווייט בהירה 120×120 עד H=2.70 מ'",
+            feature: "2 מדפי אלון בהיר (עומק 18 ס\"מ) + ארון גבוה 46×65 + אזור אסלה 82 ס\"מ",
+            floor: "גרייז'-אבן בהיר מט רציף",
+            vanity: "משטח קיפול אלון בהיר 124 ס\"מ + חזיתות מרווה מט (גבוה + עליונים)",
+            sink: "משטח עבודה אלון בהיר חלק מעל המכונות",
+            hardware: "ניקל / כרום מוברש"
+          }
+        },
+        {
+          id: "lr_03",
+          badge: "03 · אדריכלי מוקפד",
+          title: "גרייז' בטון ואגוז מעושן (Greige & Walnut)",
+          desc: "אדריכלי ומרווח: ארון שירות גבוה 46×65×268 + 2 ארונות עליונים בטואפ-גרייז', פלטת קיפול 124 ס\"מ ומדפים צפים באגוז מעושן תואמים לקורות התקרה, עם איבזור שחור מט.",
+          image: "renders/laundry_room/lr_03_greige_smoked_walnut_cam1.jpg",
+          imageCam3: "renders/laundry_room/lr_03_greige_smoked_walnut_cam3.jpg",
+          swatches: ["#8f887f", "#543d2e", "#d3cec6", "#18181b"],
+          specs: {
+            walls: "פורצלן בטון-גרייז' חמים 120×120 עד H=2.70 מ'",
+            feature: "2 מדפי אגוז מעושן (עומק 18 ס\"מ) + ארון שירות גבוה 46×65 בטואפ + אסלה 82 ס\"מ",
+            floor: "בטון-גרייז' 120×120 מט רציף",
+            vanity: "משטח אגוז מעושן 124 ס\"מ + ארונות טואפ מט",
+            sink: "פלטת אגוז מעושן בעובי מלא",
+            hardware: "שחור מט (ידיות ולחצן אסלה)"
+          }
+        },
+        {
+          id: "lr_04",
+          badge: "04 · צבע אלגנטי",
+          title: "כחול פטרול ואבן קרמית (Petrol Blue & Cream)",
+          desc: "ארון שירות גבוה 46×65×268 (חנוכייה + ציוד ניקיון מלא) ו־2 ארונות מעל הראש 2.00–2.68 מ' בכחול-פטרול עמוק, עם משטח קיפול 124 ס\"מ ומדפים רדודים באלון טבעי.",
+          image: "renders/laundry_room/lr_04_petrol_blue_cream_cam1.jpg",
+          imageCam3: "renders/laundry_room/lr_04_petrol_blue_cream_cam3.jpg",
+          swatches: ["#436475", "#e7dfd1", "#b58b5c", "#c8a363"],
+          specs: {
+            walls: "אבן לימסטון קרמית 120×120 עד H=2.70 מ'",
+            feature: "2 מדפי אלון (18 ס\"מ) + ארון גבוה 46×65 בכחול פטרול + אזור אסלה 82 ס\"מ",
+            floor: "לימסטון קרמי חם מט רציף",
+            vanity: "משטח אלון טבעי 124 ס\"מ + חזיתות פטרול מט",
+            sink: "פלטת אלון טבעי",
+            hardware: "פליז מוברש חם"
+          }
+        }
+      ]
+    },
+    {
+      id: "hallway_robot",
+      title: "מסדרון ק\"א + עמדת רובוט",
+      shortTitle: "מסדרון + רובוט",
+      icon: "🤖",
+      dims: "מסדרון 140 ס\"מ נטו · ארון כיור 50×35 ס\"מ",
+      ceiling: "תקרת עץ משופעת דו-גוונית (קומה א')",
+      tileStop: "קיר טיח לבן חלק + מראה מוארת (114–198 ס\"מ)",
+      lighting: "מראה מוארת LED 3000K + ספוט תקרה",
+      plumbingNote: "ארון 50×35 ס\"מ על הקיר השטוח משמאל לדלת נג-2, מסתיר עמדת שואב-שוטף רובוטי עם פתח תחתון 14 ס\"מ + כיור נטילת ידיים מעליו",
+      anchorCam1: "anchors/laundry_hallway_cam2.jpg",
+      designs: [
+        {
+          id: "hw_01",
+          badge: "01 · אלון מחורץ",
+          title: "אלון טבעי מחורץ וכיור אובלי (Fluted Oak)",
+          desc: "ארון נטילת ידיים 50×35 באלון מחורץ חמים הבולט מהקיר מעל פתח 14 ס\"מ לרובוט, עם משטח קוורץ שמנת, כיור אובלי וברז פליז שמפניה.",
+          image: "renders/hallway_robot/hw_01_warm_linen_oak.jpg",
+          swatches: ["#b98b5b", "#e6dfd5", "#cfa968", "#f4f1ea"],
+          specs: {
+            walls: "קיר מסדרון לבן חלק + ריצוף חמים רציף לתוך חדר הכביסה",
+            feature: "מראה מוארת LED בהילה חמה (114–198 ס\"מ) על הקיר החלק",
+            floor: "פורצלן חול-גרייז' 120×120 מט רציף",
+            vanity: "ארון עץ אלון טבעי מחורץ (50×35 ס\"מ) על רגליים עם מפתח 14 ס\"מ לרובוט",
+            sink: "משטח קוורץ שמנת דק + כיור מונח אובלי קומפקטי",
+            hardware: "פליז שמפניה מוברש"
+          }
+        },
+        {
+          id: "hw_02",
+          badge: "02 · מרווה נורדית",
+          title: "מרווה חלקה וכיור אינטגרלי (Nordic Sage)",
+          desc: "ארון 50×35 חלק ורגוע בגוון ירוק מרווה מט מעל פתח השואב-שוטף, משולב בכיור אינטגרלי לבן נקי וברז ניקל מוברש.",
+          image: "renders/hallway_robot/hw_02_nordic_sage_white.jpg",
+          swatches: ["#8c9c8b", "#efece6", "#9ca3af", "#f8fafc"],
+          specs: {
+            walls: "טיח צבוע לבן נקי סביב דלת נג-2 ואומנת נג-1",
+            feature: "מראה אנכית מוארת LED ללא מסגרת בולטת",
+            floor: "גרייז'-אבן בהיר מט רציף",
+            vanity: "ארון שלייפלק חלק 50×35 במרווה נורדית מט + פתח תחתון 14 ס\"מ",
+            sink: "משטח וכיור אינטגרלי לבן חלק",
+            hardware: "ניקל / כרום מוברש"
+          }
+        },
+        {
+          id: "hw_03",
+          badge: "03 · אגוז ושחור",
+          title: "אגוז מעושן מחורץ וכיור אבן (Smoked Walnut)",
+          desc: "חזיתות אגוז מעושן מחורצות התואמות לקורות התקרה ולמדפי הכביסה, עם כיור אבן אינטגרלי מונוליטי וברז שחור מט.",
+          image: "renders/hallway_robot/hw_03_greige_smoked_walnut.jpg",
+          swatches: ["#543d2e", "#8f887f", "#d3cec6", "#18181b"],
+          specs: {
+            walls: "טיח לבן נקי + מסגרת עץ/דלת נג-2 בהלבשה צרה",
+            feature: "מראה מוארת LED + התאמה ישירה לגוון קורות הגג",
+            floor: "בטון-גרייז' 120×120 מט רציף",
+            vanity: "ארון אגוז מעושן מחורץ 50×35 מעל חריץ רובוט 14 ס\"מ",
+            sink: "כיור מונוליטי באבן גרייז'",
+            hardware: "שחור מט (Matte Black)"
+          }
+        },
+        {
+          id: "hw_04",
+          badge: "04 · כחול פטרול",
+          title: "כחול פטרול, שיש בהיר ופליז (Petrol Blue)",
+          desc: "נגיעה של צבע עמוק במסדרון: ארון 50×35 חלק בגוון כחול-פטרול, משטח שיש בהיר עם כיור מונח לבן וברז פליז מוברש.",
+          image: "renders/hallway_robot/hw_04_petrol_blue_cream.jpg",
+          swatches: ["#436475", "#e7dfd1", "#f4f1eb", "#c8a363"],
+          specs: {
+            walls: "קיר לבן חלק + מבט עומק נקי לתוך חלון הכביסה",
+            feature: "מראה מוארת עם תאורת קונטור חמה 3000K",
+            floor: "לימסטון קרמי חם מט רציף",
+            vanity: "ארון שלייפלק 50×35 כחול פטרול מט + פתח רובוט 14 ס\"מ",
+            sink: "משטח שיש שמנת + כיור אובלי מונח לבן",
+            hardware: "פליז מוברש חם"
+          }
+        }
+      ]
+    }
+  ]
+};
+
+const STORAGE_KEY = "h440_wet_rooms_studio_v1";
+
+function loadSavedState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return {
+        favs: Array.isArray(parsed.favs) ? parsed.favs : [],
+        notes: parsed.notes && typeof parsed.notes === "object" ? parsed.notes : {},
+        roomNotes: parsed.roomNotes && typeof parsed.roomNotes === "object" ? parsed.roomNotes : {},
+        updatedAt: typeof parsed.updatedAt === "number" ? parsed.updatedAt : 0,
+        lastSyncedAt: typeof parsed.lastSyncedAt === "number" ? parsed.lastSyncedAt : 0
+      };
+    }
+  } catch (e) {}
+  return { favs: [], notes: {}, roomNotes: {}, updatedAt: 0, lastSyncedAt: 0 };
+}
+
+function writeLocalOnly() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      favs: state.favs,
+      notes: state.notes,
+      roomNotes: state.roomNotes,
+      updatedAt: state.updatedAt || 0,
+      lastSyncedAt: state.lastSyncedAt || 0
+    }));
+  } catch (e) {}
+}
+
+let cloudMode = false;
+let cloudPutTimer = null;
+
+function setCloudUi(text, kind) {
+  const btn = document.getElementById("cloudSyncBtn");
+  if (!btn) return;
+  btn.textContent = text;
+  btn.classList.remove("cloud-ok", "cloud-local");
+  if (kind === "ok") btn.classList.add("cloud-ok");
+  else if (kind === "local") btn.classList.add("cloud-local");
+}
+
+function mergeTextMaps(a, b) {
+  const out = { ...(a || {}) };
+  for (const [k, v] of Object.entries(b || {})) {
+    if (typeof v === "string" && v.trim() && !(out[k] && String(out[k]).trim())) {
+      out[k] = v;
+    } else if (typeof v === "string" && v.trim()) {
+      out[k] = v;
+    }
+  }
+  return out;
+}
+
+async function pushCloudState() {
+  if (window.location.protocol === "file:" || !cloudMode) return false;
+  setCloudUi("⏳ שומר בענן...", "syncing");
+  try {
+    const resp = await fetch("/api/state?scope=wet_rooms", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        favs: state.favs,
+        notes: state.notes,
+        roomNotes: state.roomNotes,
+        updatedAt: state.updatedAt || Date.now()
+      })
+    });
+    if (!resp.ok) throw new Error("HTTP " + resp.status);
+    const data = await resp.json();
+    if (data && data.cloud) {
+      state.lastSyncedAt = Date.now();
+      if (data.updatedAt) state.updatedAt = data.updatedAt;
+      writeLocalOnly();
+      setCloudUi("☁️ מסונכרן בענן", "ok");
+      return true;
+    } else {
+      cloudMode = false;
+      setCloudUi("💾 שמירה מקומית (טרם חובר KV)", "local");
+    }
+  } catch (e) {
+    setCloudUi("⚠️ שגיאת סנכרון (שמור מקומית)", "local");
+  }
+  return false;
+}
+
+function saveState() {
+  state.updatedAt = Date.now();
+  writeLocalOnly();
+  if (cloudMode && window.location.protocol !== "file:") {
+    setCloudUi("⏳ שומר בענן...", "syncing");
+    clearTimeout(cloudPutTimer);
+    cloudPutTimer = setTimeout(() => { pushCloudState(); }, 450);
+  }
+}
+
+async function syncCloudFromServer(manual) {
+  if (window.location.protocol === "file:") return;
+  try {
+    const resp = await fetch("/api/state?scope=wet_rooms", { cache: "no-store" });
+    if (!resp.ok) throw new Error("HTTP " + resp.status);
+    const data = await resp.json();
+    if (!data || !data.cloud) {
+      cloudMode = false;
+      setCloudUi("💾 שמירה מקומית (טרם חובר KV)", "local");
+      if (manual) showToast("אחסון ענן KV טרם חובר בהגדרות Cloudflare — נשמר מקומית בינתיים");
+      return;
+    }
+    cloudMode = true;
+    const srv = data.state;
+    const hasLocal = state.favs.length > 0 || Object.keys(state.notes).length > 0 || Object.keys(state.roomNotes).length > 0;
+    if (!state.lastSyncedAt && hasLocal) {
+      const mergedFavs = Array.from(new Set([...(srv && Array.isArray(srv.favs) ? srv.favs : []), ...state.favs]));
+      const mergedNotes = mergeTextMaps(srv && srv.notes, state.notes);
+      const mergedRoomNotes = mergeTextMaps(srv && srv.roomNotes, state.roomNotes);
+      state.favs = mergedFavs;
+      state.notes = mergedNotes;
+      state.roomNotes = mergedRoomNotes;
+      state.updatedAt = Math.max(state.updatedAt || 0, (srv && srv.updatedAt) || 0, Date.now());
+      writeLocalOnly();
+      await pushCloudState();
+      renderAll();
+      if (manual) showToast("מועדפים והערות ממוזגים וסונכרנו לענן ☁️");
+      return;
+    }
+    if (srv && typeof srv === "object" && (srv.updatedAt || 0) > (state.updatedAt || 0)) {
+      state.favs = Array.isArray(srv.favs) ? srv.favs : [];
+      state.notes = srv.notes && typeof srv.notes === "object" ? srv.notes : {};
+      state.roomNotes = srv.roomNotes && typeof srv.roomNotes === "object" ? srv.roomNotes : {};
+      state.updatedAt = srv.updatedAt || Date.now();
+      state.lastSyncedAt = Date.now();
+      writeLocalOnly();
+      renderAll();
+      if (manual) showToast("נטענו עדכונים מהענן ☁️");
+    } else if (srv === null && hasLocal) {
+      await pushCloudState();
+      if (manual) showToast("נשמר בענן בפעם הראשונה ☁️");
+    } else {
+      state.lastSyncedAt = Date.now();
+      writeLocalOnly();
+      if (manual) showToast("הנתונים כבר מעודכנים מול הענן ☁️");
+    }
+    setCloudUi("☁️ מסונכרן בענן", "ok");
+  } catch (e) {
+    setCloudUi("💾 שמירה מקומית", "local");
+    if (manual) showToast("לא ניתן לבדוק ענן כרגע — נשמר מקומית");
+  }
+}
+
+const saved = loadSavedState();
+const state = {
+  activeTab: "master_bath",
+  viewerMode: "hero", // "hero" | "compare" | "slider"
+  camByRoom: {
+    master_bath: "cam1",
+    kids_bath: "cam1",
+    guest_bath: "cam1",
+    laundry_room: "cam1",
+    hallway_robot: "cam1"
+  },
+  familyByRoom: {
+    master_bath: "all",
+    kids_bath: "all",
+    guest_bath: "all"
+  },
+  onlyFavs: false,
+  onlyNotes: false,
+  expandedGrid: false,
+  selectedByRoom: {
+    master_bath: "mb_01",
+    kids_bath: "kb_01",
+    guest_bath: "gb_01",
+    laundry_room: "lr_01",
+    hallway_robot: "hw_01"
+  },
+  compareA: {
+    master_bath: "mb_01",
+    kids_bath: "kb_01",
+    guest_bath: "gb_01",
+    laundry_room: "lr_01",
+    hallway_robot: "hw_01"
+  },
+  compareB: {
+    master_bath: "mb_02",
+    kids_bath: "kb_02",
+    guest_bath: "gb_02",
+    laundry_room: "lr_02",
+    hallway_robot: "hw_02"
+  },
+  sliderPos: 52,
+  favs: saved.favs,
+  notes: saved.notes,
+  roomNotes: saved.roomNotes,
+  updatedAt: saved.updatedAt,
+  lastSyncedAt: saved.lastSyncedAt
+};
+
+if (window.location.protocol !== "file:") {
+  const isGitHubPages = window.location.hostname.endsWith("github.io");
+  const sb = document.getElementById("cloudSyncBtn");
+  if (isGitHubPages) {
+    if (sb) {
+      sb.style.display = "inline-flex";
+      setCloudUi("💾 שמור בדפדפן", "local");
+    }
+    const ta = document.querySelector(".top-actions");
+    if (ta) {
+      const portalLink = document.createElement("a");
+      portalLink.className = "logout-btn";
+      portalLink.style.cssText = "text-decoration:none;border-color:rgba(20,184,166,0.5);color:#5eead4;";
+      portalLink.href = "../design/";
+      portalLink.textContent = "🏡 פורטל העיצוב";
+      ta.insertBefore(portalLink, ta.firstChild);
+    }
+  } else {
+    const lf = document.getElementById("logoutForm");
+    if (lf) lf.style.display = "block";
+    if (sb) {
+      sb.style.display = "inline-flex";
+      sb.addEventListener("click", () => syncCloudFromServer(true));
+    }
+    syncCloudFromServer(false);
+  }
+}
+
+function esc(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove("show"), 2400);
+}
+
+function getRoom(id) {
+  return STUDIO_DATA.rooms.find(r => r.id === id) || STUDIO_DATA.rooms[0];
+}
+
+function getDesign(room, did) {
+  return room.designs.find(d => d.id === did) || room.designs[0];
+}
+
+function getRoomCams(room) {
+  const cams = [];
+  if (room.anchorCam1) cams.push("cam1");
+  if (room.anchorCam2) cams.push("cam2");
+  if (room.anchorCam3) cams.push("cam3");
+  if (room.anchorTop) cams.push("top");
+  return cams;
+}
+
+function getCamNow(room) {
+  const cur = state.camByRoom[room.id] || "cam1";
+  return cur === "pair" ? "cam1" : cur;
+}
+
+function getDesignImage(room, design, camOverride) {
+  const cam = camOverride || getCamNow(room);
+  if (cam === "cam2") return design.imageCam2 || room.anchorCam2 || design.image;
+  if (cam === "cam3") return design.imageCam3 || room.anchorCam3 || design.image;
+  if (cam === "top") return design.imageTop || room.anchorTop || design.image;
+  return design.image;
+}
+
+function getAnchorImage(room, camOverride) {
+  const cam = camOverride || getCamNow(room);
+  if (cam === "cam2" && room.anchorCam2) return room.anchorCam2;
+  if (cam === "cam3" && room.anchorCam3) return room.anchorCam3;
+  if (cam === "top" && room.anchorTop) return room.anchorTop;
+  return room.anchorCam1;
+}
+
+function toggleFav(did) {
+  const idx = state.favs.indexOf(did);
+  if (idx >= 0) {
+    state.favs.splice(idx, 1);
+    showToast("הוסר מרשימת המועדפים");
+  } else {
+    state.favs.push(did);
+    showToast("נשמר למועדפים ⭐");
+  }
+  saveState();
+  renderAll();
+}
+
+function openLightbox(src, caption) {
+  const lb = document.getElementById("lightbox");
+  document.getElementById("lightboxImg").src = src;
+  document.getElementById("lightboxCaption").textContent = caption;
+  lb.classList.add("open");
+}
+
+function closeLightbox() {
+  document.getElementById("lightbox").classList.remove("open");
+}
+
+document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+document.getElementById("lightbox").addEventListener("click", (e) => {
+  if (e.target.id === "lightbox") closeLightbox();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeLightbox();
+});
+
+function hasDesignNote(did) {
+  return Boolean((state.notes[did] || "").trim());
+}
+
+function countRoomNotes(room) {
+  return room.designs.filter(d => hasDesignNote(d.id)).length;
+}
+
+function renderTabs() {
+  const nav = document.getElementById("roomTabs");
+  let html = "";
+  let totalNotes = 0;
+  for (const room of STUDIO_DATA.rooms) {
+    const favCount = room.designs.filter(d => state.favs.includes(d.id)).length;
+    const noteCount = countRoomNotes(room);
+    const hasRoomTxt = Boolean((state.roomNotes[room.id] || "").trim());
+    totalNotes += noteCount + (hasRoomTxt ? 1 : 0);
+    const isAct = state.activeTab === room.id;
+    const countLabel = room.anchorTop ? `${room.designs.length} · רב־זוויתי` : `${room.designs.length}`;
+    html += `<button type="button" class="room-tab ${isAct ? "active" : ""}" data-tab="${esc(room.id)}">
+      <span>${room.icon} ${esc(room.shortTitle)}</span>
+      <span class="tab-count">${countLabel}</span>
+      ${favCount > 0 ? `<span class="tab-star">★ ${favCount}</span>` : ""}
+      ${noteCount > 0 ? `<span class="tab-note" title="${noteCount} עיצובים עם הערה">📝 ${noteCount}</span>` : (hasRoomTxt ? `<span class="tab-note" title="יש הערת חדר">📝</span>` : "")}
+    </button>`;
+  }
+  const totalFavs = state.favs.length;
+  html += `<button type="button" class="room-tab summary-tab ${state.activeTab === "summary" ? "active" : ""}" data-tab="summary">
+    <span>⭐ סיכום בחירות לגוטשטיין</span>
+    <span class="tab-star">${totalFavs} נבחרו</span>
+    ${totalNotes > 0 ? `<span class="tab-note">📝 ${totalNotes}</span>` : ""}
+  </button>`;
+  nav.innerHTML = html;
+
+  nav.querySelectorAll(".room-tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.activeTab = btn.dataset.tab;
+      renderAll();
+    });
+  });
+}
+
+function renderSummaryView(root) {
+  let html = `<div class="summary-panel">
+    <div class="summary-header">
+      <div>
+        <h2>⭐ סיכום בחירות והערות לפגישה בגוטשטיין</h2>
+        <p>סמנו בכוכב (⭐) עיצובים אהובים מכל חדר, הוסיפו הערות משלכם, והעתיקו את הסיכום ישירות לווטסאפ או הדפיסו ל־PDF.</p>
+      </div>
+      <div class="btn-group">
+        <button type="button" class="primary-btn" id="copySummaryBtn">📋 העתק סיכום לווטסאפ / לגוטשטיין</button>
+        <button type="button" class="btn-action" id="exportJsonBtn">📤 העתק גיבוי (למחשב אחר)</button>
+        <button type="button" class="btn-action" id="importJsonBtn">📥 שחזר מגיבוי</button>
+        <button type="button" class="btn-action" id="printSummaryBtn">🖨️ הדפסה / PDF</button>
+        <button type="button" class="danger-btn" id="resetAllBtn">🗑️ איפוס סימונים והערות</button>
+      </div>
+    </div>`;
+
+  for (const room of STUDIO_DATA.rooms) {
+    const starred = room.designs.filter(d => state.favs.includes(d.id));
+    const notedOnly = room.designs.filter(d => !state.favs.includes(d.id) && hasDesignNote(d.id));
+    html += `<div class="summary-room-block">
+      <div class="summary-room-head">
+        <h3>${room.icon} ${esc(room.title)} <small style="color:#94a3b8;font-weight:500;">(${esc(room.dims)})</small></h3>
+        <button type="button" class="pill-btn" data-jump-room="${esc(room.id)}">עבור לחדר ←</button>
+      </div>`;
+
+    if (starred.length === 0 && notedOnly.length === 0) {
+      html += `<div class="sum-empty">עדיין לא נבחרו עיצובים או הערות בחדר זה — לחצו על ⭐ או הוסיפו הערה בכרטיסי החדר.</div>`;
+    }
+    if (starred.length > 0) {
+      html += `<div class="summary-cards">`;
+      for (const d of starred) {
+        const noteText = (state.notes[d.id] || "").trim();
+        const imgPath = d.image;
+        html += `<div class="sum-card">
+          <img src="${esc(imgPath)}" alt="${esc(d.title)}" data-lb-src="${esc(imgPath)}" data-lb-cap="${esc(room.shortTitle + " — " + d.title)}" />
+          <div class="sum-card-info">
+            <h4>${esc(d.title)}</h4>
+            <p><b>קיר/כוח:</b> ${esc(d.specs.feature)}</p>
+            <p><b>נגרות/כיור:</b> ${esc(d.specs.vanity)} · ${esc(d.specs.sink)}</p>
+            <p><b>ברזים:</b> ${esc(d.specs.hardware)}</p>
+            ${noteText ? `<p style="color:#fde68a;"><b>📝 הערה:</b> ${esc(noteText)}</p>` : ""}
+          </div>
+        </div>`;
+      }
+      html += `</div>`;
+    }
+    if (notedOnly.length > 0) {
+      html += `<div style="margin-top:10px;padding:10px;border-radius:10px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.35);">
+        <div style="font-size:0.82rem;font-weight:700;color:#fde68a;margin-bottom:8px;">📝 עיצובים נוספים עם הערות (${notedOnly.length}, ללא ★):</div>
+        <div class="summary-cards">`;
+      for (const d of notedOnly) {
+        const noteText = (state.notes[d.id] || "").trim();
+        const imgPath = d.image;
+        html += `<div class="sum-card" style="border-color:rgba(245,158,11,0.5);">
+          <img src="${esc(imgPath)}" alt="${esc(d.title)}" data-lb-src="${esc(imgPath)}" data-lb-cap="${esc(room.shortTitle + " — " + d.title)}" />
+          <div class="sum-card-info">
+            <h4>${esc(d.title)}</h4>
+            <p style="color:#fde68a;"><b>📝 הערה:</b> ${esc(noteText)}</p>
+            <button type="button" class="pill-btn" style="margin-top:6px;padding:3px 9px;font-size:0.74rem;" data-jump-room="${esc(room.id)}" data-jump-design="${esc(d.id)}">פתח עיצוב זה ←</button>
+          </div>
+        </div>`;
+      }
+      html += `</div></div>`;
+    }
+
+    html += `<div class="notes-box" style="margin-top:8px;">
+        <label for="rnote_${esc(room.id)}">הערה כללית לחדר (${esc(room.shortTitle)}):</label>
+        <textarea id="rnote_${esc(room.id)}" data-room-note="${esc(room.id)}" placeholder="למשל: לבקש הצעת מחיר לאסלה, לבדוק גימור ברז...">${esc(state.roomNotes[room.id] || "")}</textarea>
+      </div>
+    </div>`;
+  }
+
+  html += `<div class="locked-rules-box">
+      <b>📌 כללי מפרט נעולים לכל הבית (בית 440 קדומים):</b><br>
+      • גובה חיפוי קירות בכל החדרים הרטובים: <b>H = 2.70 מ'</b> בלבד (ללא הגעה לתקרה; מעליו פס טיח צבוע לבן).<br>
+      • תאורה: גוף תאורה מרכזי בתקרה + תאורה היקפית בגב המראה — <b>ללא פסי לד בתוך נישות מקלחת/אמבטיה</b>.<br>
+      • חומרים: <b>ללא טראצו / צ'פו (Terrazzo / Ceppo)</b> בכל החדרים.<br>
+      • אינסטלציה ונגרות: קירות אינסטלציה שטוחים במקלחת הורים ואורחים ק"ק; מדרגת ניאגרה <code>H=120</code> באמבטיית ילדים וכביסה; בחדר כביסה ארון שירות גבוה (<code>46×65×268 ס"מ</code> לחנוכייה, דלי, מגבים, סולם וקרש גיהוץ) + פלטת קיפול <code>124 ס"מ</code> (גובה <code>~100 ס"מ</code>) על מגירת סולם <code>12 ס"מ</code> + 2 מדפים <code>18 ס"מ</code> + 2 ארונות מעל הראש (<code>2.00–2.68 מ'</code>) + אזור אסלה <code>82 ס"מ</code> נטו; במסדרון ק"א ארון כיור <code>50×35 ס"מ</code> הבולט מהקיר מעל פתח הרובוט (<code>14 ס"מ</code>).
+    </div>
+  </div>`;
+
+  root.innerHTML = html;
+
+  root.querySelectorAll("[data-jump-room]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const rid = btn.dataset.jumpRoom;
+      state.activeTab = rid;
+      if (btn.dataset.jumpDesign) {
+        state.selectedByRoom[rid] = btn.dataset.jumpDesign;
+        state.onlyFavs = false;
+        state.onlyNotes = false;
+        if (state.familyByRoom[rid]) state.familyByRoom[rid] = "all";
+      }
+      renderAll();
+    });
+  });
+
+  root.querySelectorAll("[data-lb-src]").forEach(img => {
+    img.addEventListener("click", () => openLightbox(img.dataset.lbSrc, img.dataset.lbCap));
+  });
+
+  root.querySelectorAll("[data-room-note]").forEach(ta => {
+    ta.addEventListener("input", () => {
+      state.roomNotes[ta.dataset.roomNote] = ta.value;
+      saveState();
+    });
+  });
+
+  document.getElementById("printSummaryBtn").addEventListener("click", () => window.print());
+
+  document.getElementById("exportJsonBtn").addEventListener("click", async () => {
+    const payload = JSON.stringify({
+      scope: "wet_rooms",
+      favs: state.favs,
+      notes: state.notes,
+      roomNotes: state.roomNotes,
+      exportedAt: new Date().toISOString()
+    });
+    try {
+      await navigator.clipboard.writeText(payload);
+      showToast("קוד הגיבוי הועתק ללוח — הדביקו ב'שחזר מגיבוי' במחשב השני 📤");
+    } catch {
+      prompt("העתיקו את קוד הגיבוי (Ctrl+C):", payload);
+    }
+  });
+
+  document.getElementById("importJsonBtn").addEventListener("click", () => {
+    const raw = prompt("הדביקו כאן את קוד הגיבוי מהמחשב האחר (ממוזג בבטחה עם המועדפים הקיימים):");
+    if (!raw || !raw.trim()) return;
+    try {
+      const parsed = JSON.parse(raw.trim());
+      if (!parsed || typeof parsed !== "object" || (!Array.isArray(parsed.favs) && !parsed.notes && !parsed.roomNotes)) {
+        throw new Error("Invalid backup");
+      }
+      state.favs = Array.from(new Set([...state.favs, ...(Array.isArray(parsed.favs) ? parsed.favs : [])]));
+      state.notes = mergeTextMaps(state.notes, parsed.notes);
+      state.roomNotes = mergeTextMaps(state.roomNotes, parsed.roomNotes);
+      saveState();
+      renderAll();
+      showToast("המועדפים וההערות שוחזרו ומוזגו בהצלחה 📥");
+    } catch {
+      alert("קוד הגיבוי אינו תקין — ודאו שהעתקתם את כל המחרוזת מ־{ עד }.");
+    }
+  });
+
+  document.getElementById("resetAllBtn").addEventListener("click", () => {
+    if (!confirm("למחוק את כל הסימונים והערות החדרים ששמרתם בדפדפן?")) return;
+    state.favs = [];
+    state.notes = {};
+    state.roomNotes = {};
+    saveState();
+    showToast("הבחירות וההערות אופסו");
+    renderAll();
+  });
+
+  document.getElementById("copySummaryBtn").addEventListener("click", async () => {
+    const lines = [
+      "🛁 סיכום בחירות חדרי רחצה וכביסה — בית 440",
+      "מפרט נעול: חיפוי H=2.70 מ', ללא לד בנישות, ללא טראצו.",
+      ""
+    ];
+    for (const room of STUDIO_DATA.rooms) {
+      lines.push(`▸ ${room.title} (${room.dims}):`);
+      const starred = room.designs.filter(d => state.favs.includes(d.id));
+      const notedOnly = room.designs.filter(d => !state.favs.includes(d.id) && hasDesignNote(d.id));
+      if (starred.length === 0) {
+        lines.push("  - טרם סומן עיצוב מועדף");
+      } else {
+        for (const d of starred) {
+          lines.push(`  ★ ${d.title}`);
+          lines.push(`    קיר/כוח: ${d.specs.feature} | נגרות: ${d.specs.vanity} | ברזים: ${d.specs.hardware}`);
+          if (state.notes[d.id] && state.notes[d.id].trim()) lines.push(`    הערה: ${state.notes[d.id].trim()}`);
+        }
+      }
+      if (notedOnly.length > 0) {
+        lines.push("  📝 עיצובים נוספים עם הערות:");
+        for (const d of notedOnly) {
+          lines.push(`  • ${d.title}: ${state.notes[d.id].trim()}`);
+        }
+      }
+      if (state.roomNotes[room.id] && state.roomNotes[room.id].trim()) lines.push(`  הערת חדר: ${state.roomNotes[room.id].trim()}`);
+      lines.push("");
+    }
+    const text = lines.join("\n");
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast("הסיכום הועתק ללוח 📋");
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast("הסיכום הועתק ללוח 📋");
+    }
+  });
+}
+
+function renderRoomView(root, room) {
+  const hasFamilies = room.designs.some(d => Boolean(d.family));
+  const activeFamily = hasFamilies ? (state.familyByRoom[room.id] || "all") : "all";
+  const roomNoteCount = countRoomNotes(room);
+  let designsToShow = room.designs;
+  if (hasFamilies && activeFamily !== "all") {
+    designsToShow = designsToShow.filter(d => d.family === activeFamily);
+  }
+  if (state.onlyFavs) {
+    designsToShow = designsToShow.filter(d => state.favs.includes(d.id));
+  }
+  if (state.onlyNotes) {
+    designsToShow = designsToShow.filter(d => hasDesignNote(d.id));
+  }
+
+  let activeId = state.selectedByRoom[room.id];
+  if (designsToShow.length > 0 && !designsToShow.some(d => d.id === activeId)) {
+    activeId = designsToShow[0].id;
+    state.selectedByRoom[room.id] = activeId;
+  }
+  const activeDesign = getDesign(room, activeId);
+  const compA = getDesign(room, state.compareA[room.id]);
+  const compB = getDesign(room, state.compareB[room.id]);
+
+  let html = `
+    <div class="spec-banner">
+      <div class="spec-banner-main">
+        <h2>${room.icon} ${esc(room.title)}</h2>
+        <p>${esc(room.plumbingNote)}</p>
+      </div>
+      <div class="spec-chips">
+        <span class="spec-chip">📐 ${esc(room.dims)}</span>
+        <span class="spec-chip">${esc(room.ceiling)}</span>
+        <span class="spec-chip lock">✓ ${esc(room.tileStop)}</span>
+        <span class="spec-chip lock">💡 ${esc(room.lighting)}</span>
+      </div>
+    </div>
+
+    ${hasFamilies ? `
+      <div class="family-bar" aria-label="סינון לפי משפחת עיצוב">
+        ${BATH_FAMILIES.map(f => {
+          const cnt = f.id === "all" ? room.designs.length : room.designs.filter(d => d.family === f.id).length;
+          if (f.id !== "all" && cnt === 0) return "";
+          const isAct = activeFamily === f.id;
+          return `<button type="button" class="family-pill ${isAct ? "active" : ""}" data-family="${esc(f.id)}">
+            <span>${esc(f.label)}</span>
+            <span class="f-cnt">${cnt}</span>
+          </button>`;
+        }).join("")}
+      </div>
+    ` : ""}
+
+    <div class="controls-bar">
+      <div class="btn-group">
+        <button type="button" class="pill-btn ${state.viewerMode === "hero" ? "active" : ""}" data-mode="hero">🖼️ תצוגה מלאה</button>
+        <button type="button" class="pill-btn ${state.viewerMode === "compare" ? "active" : ""}" data-mode="compare">⚖️ השוואה צד־לצד (A מול B)</button>
+        <button type="button" class="pill-btn ${state.viewerMode === "slider" ? "active" : ""}" data-mode="slider">🪄 סליידר נאמנות 3D ↔ AI</button>
+      </div>
+      ${getRoomCams(room).length > 1 ? `
+        <div class="btn-group">
+          ${getRoomCams(room).map(ck => `<button type="button" class="pill-btn cam-pill ${(state.camByRoom[room.id] || "cam1") === ck ? "active" : ""}" data-cam="${ck}">${esc((room.camLabels && room.camLabels[ck]) || ck)}</button>`).join("")}
+          ${state.viewerMode === "hero" && (activeDesign.imageCam2 || activeDesign.imageCam3) ? `<button type="button" class="pill-btn cam-pill ${(state.camByRoom[room.id] || "cam1") === "pair" ? "active" : ""}" data-cam="pair">◫ כל הזוויות יחד</button>` : ""}
+        </div>
+      ` : ""}
+      <div class="btn-group">
+        <button type="button" class="pill-btn fav-pill ${state.onlyFavs ? "active" : ""}" id="toggleOnlyFavs">⭐ מועדפים בלבד</button>
+        <button type="button" class="pill-btn note-pill ${state.onlyNotes ? "active" : ""}" id="toggleOnlyNotes">📝 עם הערות (${roomNoteCount})</button>
+        <button type="button" class="pill-btn ${state.expandedGrid ? "active" : ""}" id="toggleExpandGrid">${state.expandedGrid ? "▤ פס גלילה" : "⊞ הרחב גריד"}</button>
+      </div>
+    </div>
+
+    <div class="concept-strip ${state.expandedGrid ? "expanded" : ""}" id="conceptStrip">
+  `;
+
+  if (designsToShow.length === 0) {
+    const emptyMsg = state.onlyNotes
+      ? "עדיין לא נכתבו הערות לעיצובים בחדר זה."
+      : "לא סומנו מועדפים בחדר זה עדיין. בטלו את הסינון או לחצו על ⭐ כדי להוסיף.";
+    html += `<div style="padding:16px;color:#94a3b8;font-size:0.86rem;">${emptyMsg}</div>`;
+  } else {
+    for (const d of designsToShow) {
+      const isFaved = state.favs.includes(d.id);
+      const noteText = (state.notes[d.id] || "").trim();
+      const hasNote = Boolean(noteText);
+      const isSel = d.id === activeDesign.id;
+      const isA = state.viewerMode === "compare" && d.id === compA.id;
+      const isB = state.viewerMode === "compare" && d.id === compB.id;
+      const thumbImg = getDesignImage(room, d, (state.camByRoom[room.id] || "cam1") === "pair" ? "cam1" : undefined);
+
+      let cls = "c-card";
+      if (hasNote) cls += " has-note";
+      if (isA) cls += " is-right";
+      else if (isB) cls += " is-left";
+      else if (isSel) cls += " active";
+
+      html += `<article class="${cls}" data-pick-design="${esc(d.id)}">
+        <div class="c-thumb-wrap">
+          <img src="${esc(thumbImg)}" alt="${esc(d.title)}" loading="lazy" />
+          <button type="button" class="fav-btn ${isFaved ? "faved" : ""}" data-fav="${esc(d.id)}" title="סמן כמועדף">${isFaved ? "★" : "☆"}</button>
+          <span class="note-tag-pill">📝 הערה</span>
+          ${isA ? `<span class="side-pill right">ימין A</span>` : ""}
+          ${isB ? `<span class="side-pill left">שמאל B</span>` : ""}
+        </div>
+        <div class="c-card-body">
+          <span class="c-badge">${esc(d.badge)}</span>
+          <div class="c-title">${esc(d.title)}</div>
+          <div class="swatches">${d.swatches.map(c => `<span class="swatch" style="background:${esc(c)}"></span>`).join("")}</div>
+          <div class="c-note-preview">${hasNote ? `📝 ${esc(noteText)}` : ""}</div>
+        </div>
+        <div class="card-pick-row">
+          <button type="button" class="pick-btn ${d.id === compA.id ? "active-a" : ""}" data-set-a="${esc(d.id)}">ימין A</button>
+          <button type="button" class="pick-btn ${d.id === compB.id ? "active-b" : ""}" data-set-b="${esc(d.id)}">שמאל B</button>
+        </div>
+      </article>`;
+    }
+  }
+  html += `</div><div class="viewer-panel" id="viewerPanel">`;
+
+  if (state.viewerMode === "hero") {
+    const isFaved = state.favs.includes(activeDesign.id);
+    const curCamRaw = state.camByRoom[room.id] || "cam1";
+    const camNow = curCamRaw === "pair" ? "cam1" : curCamRaw;
+    const camLbl = (room.camLabels && room.camLabels[camNow]) || "זווית ראשית (Cam1)";
+    const hasAiForCam = camNow === "cam1" || (camNow === "cam2" && activeDesign.imageCam2) || (camNow === "cam3" && activeDesign.imageCam3) || (camNow === "top" && activeDesign.imageTop);
+    const camCaption = hasAiForCam ? camLbl : `${camLbl} · עוגן 3D (הדמיה זמינה בגל 2 / עיצובים חדשים)`;
+    const pairShots = [];
+    pairShots.push({ src: activeDesign.image, cap: `${activeDesign.title} — ${((room.camLabels && room.camLabels.cam1) || "Cam1")}`, lbl: "זווית 1 (Cam1)" });
+    if (activeDesign.imageCam2) pairShots.push({ src: activeDesign.imageCam2, cap: `${activeDesign.title} — ${((room.camLabels && room.camLabels.cam2) || "Cam2")}`, lbl: "זווית 2 (Cam2)" });
+    if (activeDesign.imageCam3) pairShots.push({ src: activeDesign.imageCam3, cap: `${activeDesign.title} — ${((room.camLabels && room.camLabels.cam3) || "Cam3")}`, lbl: "זווית 2 (Cam3)" });
+    if (activeDesign.imageTop) pairShots.push({ src: activeDesign.imageTop, cap: `${activeDesign.title} — חתך עילי (Top)`, lbl: "מבט על (Top)" });
+    html += `<div class="hero-layout">
+      <div class="hero-media">
+        ${curCamRaw === "pair" && pairShots.length > 1 ? `
+          <div class="hero-img-box pair-grid">
+            ${pairShots.map(ps => `
+              <div class="hero-shot">
+                <img src="${esc(ps.src)}" alt="${esc(ps.lbl)}" data-lb-src="${esc(ps.src)}" data-lb-cap="${esc(ps.cap)}" />
+                <div class="shot-caption">${esc(ps.lbl)}</div>
+              </div>
+            `).join("")}
+          </div>
+        ` : `
+          <div class="hero-img-box">
+            <div class="hero-shot">
+              <img src="${esc(getDesignImage(room, activeDesign, camNow))}" alt="${esc(activeDesign.title)}" data-lb-src="${esc(getDesignImage(room, activeDesign, camNow))}" data-lb-cap="${esc(room.shortTitle + " — " + activeDesign.title)}" />
+              <div class="shot-caption">לחצו על התמונה להגדלה למסך מלא · ${esc(camCaption)}</div>
+            </div>
+          </div>
+        `}
+      </div>
+
+      <div class="detail-card">
+        <div class="detail-top">
+          <div>
+            <span class="c-badge">${esc(activeDesign.badge)}</span>
+            <h3>${esc(activeDesign.title)}</h3>
+          </div>
+          <div class="swatches" style="margin-top:4px;">${activeDesign.swatches.map(c => `<span class="swatch" style="width:20px;height:20px;background:${esc(c)}"></span>`).join("")}</div>
+        </div>
+        <p class="detail-desc">${esc(activeDesign.desc)}</p>
+
+        <div class="action-row">
+          <button type="button" class="btn-action ${isFaved ? "fav-on" : ""}" id="heroFavBtn">${isFaved ? "⭐ שמור במועדפים" : "☆ הוסף למועדפים"}</button>
+          <button type="button" class="btn-action" id="heroSetABtn">הצמד ל־ימין A</button>
+          <button type="button" class="btn-action" id="heroSetBBtn">הצמד ל־שמאל B</button>
+          <button type="button" class="btn-action" id="heroToSliderBtn">🪄 בדוק מול מודל 3D</button>
+        </div>
+
+        <div class="spec-table">
+          <div class="spec-row"><span class="spec-key">קירות ראשיים</span><span class="spec-val">${esc(activeDesign.specs.walls)}</span></div>
+          <div class="spec-row"><span class="spec-key">קיר כוח / רטוב</span><span class="spec-val">${esc(activeDesign.specs.feature)}</span></div>
+          <div class="spec-row"><span class="spec-key">ריצוף</span><span class="spec-val">${esc(activeDesign.specs.floor)}</span></div>
+          <div class="spec-row"><span class="spec-key">נגרות / ארון</span><span class="spec-val">${esc(activeDesign.specs.vanity)}</span></div>
+          <div class="spec-row"><span class="spec-key">כיור ומשטח</span><span class="spec-val">${esc(activeDesign.specs.sink)}</span></div>
+          <div class="spec-row"><span class="spec-key">ברזים ואביזרים</span><span class="spec-val">${esc(activeDesign.specs.hardware)}</span></div>
+        </div>
+
+        <div class="notes-box">
+          <label for="designNoteInput">הערות אישיות לעיצוב זה (נשמר אוטומטית):</label>
+          <textarea id="designNoteInput" placeholder="למשל: ורד אהבה את האריח, לשנות ברז לניקל, לבדוק דגם בגוטשטיין...">${esc(state.notes[activeDesign.id] || "")}</textarea>
+        </div>
+      </div>
+    </div>`;
+  } else if (state.viewerMode === "compare") {
+    const camNow = getCamNow(room);
+    const optsA = room.designs.map(d => `<option value="${esc(d.id)}" ${d.id === compA.id ? "selected" : ""}>${esc(d.title)}</option>`).join("");
+    const optsB = room.designs.map(d => `<option value="${esc(d.id)}" ${d.id === compB.id ? "selected" : ""}>${esc(d.title)}</option>`).join("");
+    html += `
+      <div class="compare-bar">
+        <div class="compare-selects">
+          <label>ימין (A):</label>
+          <select id="selCompA">${optsA}</select>
+          <label>מול שמאל (B):</label>
+          <select id="selCompB">${optsB}</select>
+        </div>
+        <button type="button" class="pill-btn" id="swapCompareBtn">⇄ החלף צדדים</button>
+      </div>
+      <div class="compare-grid">
+        <div class="compare-col col-a">
+          <div class="compare-col-hdr">
+            <span class="compare-tag a">ימין A · ${esc(compA.title)}</span>
+            <button type="button" class="fav-btn ${state.favs.includes(compA.id) ? "faved" : ""}" style="position:static;" data-fav="${esc(compA.id)}">${state.favs.includes(compA.id) ? "★" : "☆"}</button>
+          </div>
+          <img src="${esc(getDesignImage(room, compA, camNow))}" alt="${esc(compA.title)}" data-lb-src="${esc(getDesignImage(room, compA, camNow))}" data-lb-cap="${esc("ימין A: " + compA.title)}" />
+          <div class="compare-mini-specs">
+            <b>קיר כוח:</b> ${esc(compA.specs.feature)}<br>
+            <b>נגרות וכיור:</b> ${esc(compA.specs.vanity)} · ${esc(compA.specs.sink)}<br>
+            <b>ברזים:</b> ${esc(compA.specs.hardware)}
+          </div>
+        </div>
+        <div class="compare-col col-b">
+          <div class="compare-col-hdr">
+            <span class="compare-tag b">שמאל B · ${esc(compB.title)}</span>
+            <button type="button" class="fav-btn ${state.favs.includes(compB.id) ? "faved" : ""}" style="position:static;" data-fav="${esc(compB.id)}">${state.favs.includes(compB.id) ? "★" : "☆"}</button>
+          </div>
+          <img src="${esc(getDesignImage(room, compB, camNow))}" alt="${esc(compB.title)}" data-lb-src="${esc(getDesignImage(room, compB, camNow))}" data-lb-cap="${esc("שמאל B: " + compB.title)}" />
+          <div class="compare-mini-specs">
+            <b>קיר כוח:</b> ${esc(compB.specs.feature)}<br>
+            <b>נגרות וכיור:</b> ${esc(compB.specs.vanity)} · ${esc(compB.specs.sink)}<br>
+            <b>ברזים:</b> ${esc(compB.specs.hardware)}
+          </div>
+        </div>
+      </div>`;
+  } else {
+    const camNow = getCamNow(room);
+    const anchorSrc = getAnchorImage(room, camNow);
+    const aiSrc = getDesignImage(room, activeDesign, camNow);
+    const pct = state.sliderPos;
+    html += `
+      <div class="slider-wrap">
+        <div class="slider-header">
+          <div>
+            <b>🪄 בדיקת נאמנות גאומטרית (אנקור 3D ↔ הדמיית AI):</b>
+            <span style="color:#7dd3fc;">${esc(activeDesign.title)}</span>
+          </div>
+          <span style="font-size:0.8rem;color:#94a3b8;">גררו את הקו או המחוון לבדיקת התאמת קירות, חלונות, דלתות וכלים סניטריים</span>
+        </div>
+        <div class="slider-stage" id="sliderStage" dir="ltr">
+          <img src="${esc(aiSrc)}" alt="AI Render" />
+          <div class="slider-top-layer" id="sliderTopLayer" style="clip-path: inset(0 ${100 - pct}% 0 0);">
+            <img src="${esc(anchorSrc)}" alt="3D Anchor" />
+          </div>
+          <div class="slider-divider" id="sliderDivider" style="left: ${pct}%;">
+            <div class="slider-knob">⇄</div>
+          </div>
+          <span class="slider-badge-label left-tag">3D אנקור</span>
+          <span class="slider-badge-label right-tag">הדמיית AI</span>
+        </div>
+        <input type="range" class="slider-range" id="sliderRange" min="0" max="100" value="${pct}" dir="ltr" aria-label="יחס סליידר 3D מול AI" />
+      </div>`;
+  }
+
+  html += `</div>`;
+  root.innerHTML = html;
+
+  // Bind controls
+  root.querySelectorAll("[data-family]").forEach(b => {
+    b.addEventListener("click", () => {
+      state.familyByRoom[room.id] = b.dataset.family;
+      renderAll();
+    });
+  });
+
+  root.querySelectorAll("[data-mode]").forEach(b => {
+    b.addEventListener("click", () => {
+      state.viewerMode = b.dataset.mode;
+      if (state.viewerMode !== "hero" && state.camByRoom[room.id] === "pair") state.camByRoom[room.id] = "cam1";
+      renderAll();
+    });
+  });
+
+  root.querySelectorAll("[data-cam]").forEach(b => {
+    b.addEventListener("click", () => {
+      state.camByRoom[room.id] = b.dataset.cam;
+      renderAll();
+    });
+  });
+
+  document.getElementById("toggleOnlyFavs").addEventListener("click", () => {
+    state.onlyFavs = !state.onlyFavs;
+    if (state.onlyFavs) state.onlyNotes = false;
+    renderAll();
+  });
+
+  document.getElementById("toggleOnlyNotes").addEventListener("click", () => {
+    state.onlyNotes = !state.onlyNotes;
+    if (state.onlyNotes) {
+      state.onlyFavs = false;
+      if (state.familyByRoom[room.id]) state.familyByRoom[room.id] = "all";
+    }
+    renderAll();
+  });
+
+  document.getElementById("toggleExpandGrid").addEventListener("click", () => {
+    state.expandedGrid = !state.expandedGrid;
+    renderAll();
+  });
+
+  root.querySelectorAll("[data-fav]").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleFav(btn.dataset.fav);
+    });
+  });
+
+  root.querySelectorAll("[data-set-a]").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      state.compareA[room.id] = btn.dataset.setA;
+      state.viewerMode = "compare";
+      if (state.camByRoom[room.id] === "pair") state.camByRoom[room.id] = "cam1";
+      renderAll();
+    });
+  });
+
+  root.querySelectorAll("[data-set-b]").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      state.compareB[room.id] = btn.dataset.setB;
+      state.viewerMode = "compare";
+      if (state.camByRoom[room.id] === "pair") state.camByRoom[room.id] = "cam1";
+      renderAll();
+    });
+  });
+
+  root.querySelectorAll("[data-pick-design]").forEach(card => {
+    card.addEventListener("click", () => {
+      state.selectedByRoom[room.id] = card.dataset.pickDesign;
+      if (state.viewerMode === "compare") state.viewerMode = "hero";
+      renderAll();
+    });
+  });
+
+  root.querySelectorAll("[data-lb-src]").forEach(img => {
+    img.addEventListener("click", () => openLightbox(img.dataset.lbSrc, img.dataset.lbCap));
+  });
+
+  if (state.viewerMode === "hero") {
+    document.getElementById("heroFavBtn").addEventListener("click", () => toggleFav(activeDesign.id));
+    document.getElementById("heroSetABtn").addEventListener("click", () => {
+      state.compareA[room.id] = activeDesign.id;
+      state.viewerMode = "compare";
+      if (state.camByRoom[room.id] === "pair") state.camByRoom[room.id] = "cam1";
+      renderAll();
+    });
+    document.getElementById("heroSetBBtn").addEventListener("click", () => {
+      state.compareB[room.id] = activeDesign.id;
+      state.viewerMode = "compare";
+      if (state.camByRoom[room.id] === "pair") state.camByRoom[room.id] = "cam1";
+      renderAll();
+    });
+    document.getElementById("heroToSliderBtn").addEventListener("click", () => {
+      state.viewerMode = "slider";
+      if (state.camByRoom[room.id] === "pair") state.camByRoom[room.id] = "cam1";
+      renderAll();
+    });
+    const noteEl = document.getElementById("designNoteInput");
+    noteEl.addEventListener("input", () => {
+      state.notes[activeDesign.id] = noteEl.value;
+      saveState();
+      const trimmed = noteEl.value.trim();
+      const card = root.querySelector(`.c-card[data-pick-design="${activeDesign.id}"]`);
+      if (card) {
+        card.classList.toggle("has-note", Boolean(trimmed));
+        const prev = card.querySelector(".c-note-preview");
+        if (prev) prev.textContent = trimmed ? `📝 ${trimmed}` : "";
+      }
+      const nBtn = document.getElementById("toggleOnlyNotes");
+      if (nBtn) nBtn.textContent = `📝 עם הערות (${countRoomNotes(room)})`;
+      renderTabs();
+    });
+  } else if (state.viewerMode === "compare") {
+    document.getElementById("selCompA").addEventListener("change", (e) => {
+      state.compareA[room.id] = e.target.value;
+      renderAll();
+    });
+    document.getElementById("selCompB").addEventListener("change", (e) => {
+      state.compareB[room.id] = e.target.value;
+      renderAll();
+    });
+    document.getElementById("swapCompareBtn").addEventListener("click", () => {
+      const tmp = state.compareA[room.id];
+      state.compareA[room.id] = state.compareB[room.id];
+      state.compareB[room.id] = tmp;
+      renderAll();
+    });
+  } else if (state.viewerMode === "slider") {
+    const stage = document.getElementById("sliderStage");
+    const topLayer = document.getElementById("sliderTopLayer");
+    const divider = document.getElementById("sliderDivider");
+    const range = document.getElementById("sliderRange");
+
+    const applyPct = (p) => {
+      const clamped = Math.max(0, Math.min(100, p));
+      state.sliderPos = clamped;
+      topLayer.style.clipPath = `inset(0 ${100 - clamped}% 0 0)`;
+      divider.style.left = `${clamped}%`;
+      range.value = String(Math.round(clamped));
+    };
+
+    range.addEventListener("input", () => applyPct(Number(range.value)));
+
+    let dragging = false;
+    const onPointer = (clientX) => {
+      const rect = stage.getBoundingClientRect();
+      if (rect.width <= 0) return;
+      const pct = ((clientX - rect.left) / rect.width) * 100;
+      applyPct(pct);
+    };
+    stage.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      stage.setPointerCapture(e.pointerId);
+      onPointer(e.clientX);
+    });
+    stage.addEventListener("pointermove", (e) => {
+      if (dragging) onPointer(e.clientX);
+    });
+    stage.addEventListener("pointerup", () => { dragging = false; });
+    stage.addEventListener("pointercancel", () => { dragging = false; });
+  }
+}
+
+function renderAll() {
+  renderTabs();
+  const root = document.getElementById("studioRoot");
+  if (state.activeTab === "summary") {
+    renderSummaryView(root);
+  } else {
+    renderRoomView(root, getRoom(state.activeTab));
+  }
+}
+
+renderAll();
+</script>
+</body>
+</html>

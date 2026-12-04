@@ -54,3 +54,17 @@
 !/תמונות/26.11.26/20261126_120856.jpg
 !/תמונות/26.11.26/20261126_121236.jpg
 !/תמונות/26.11.26/20261126_122233.jpg
+
+# Allow Wet Rooms AI Studio & Inspiration Gallery web assets only (exclude qa/, scripts/, functions/)
+!/wet-rooms-440-studio/
+/wet-rooms-440-studio/*
+!/wet-rooms-440-studio/index.html
+!/wet-rooms-440-studio/anchors/
+!/wet-rooms-440-studio/anchors/**
+!/wet-rooms-440-studio/renders/
+!/wet-rooms-440-studio/renders/**
+!/wet-rooms-440-studio/inspiration/
+/wet-rooms-440-studio/inspiration/*
+!/wet-rooms-440-studio/inspiration/index.html
+!/wet-rooms-440-studio/inspiration/media/
+!/wet-rooms-440-studio/inspiration/media/**
