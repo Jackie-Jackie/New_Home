@@ -68,3 +68,7 @@
 !/wet-rooms-440-studio/inspiration/index.html
 !/wet-rooms-440-studio/inspiration/media/
 !/wet-rooms-440-studio/inspiration/media/**
+
+# Allow encrypted standalone expenses & equity plan page (AES-256-GCM)
+!/plan/
+!/plan/index.html
